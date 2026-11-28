@@ -1727,6 +1727,14 @@ function AppRoutes() {
           </PrivateRoute>
         }
       />
+      <Route
+        path="/admin/config/sedes"
+        element={
+          <PrivateRoute requiredTypes={['ADMINISTRADOR', 'SECRETARIA', 'PROMOTORIA', 'CONTADOR', 'DIRECTOR']}>
+            <Dashboard />
+          </PrivateRoute>
+        }
+      />
       <Route path="/admin/config/anio-escolar" element={<Navigate to="/admin/config" replace />} />
       <Route path="/admin/config/general" element={<Navigate to="/admin/config" replace />} />
       <Route path="/admin/config/temas" element={<Navigate to="/admin/config" replace />} />
