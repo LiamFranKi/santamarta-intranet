@@ -21,6 +21,7 @@ import AdminModulos from './AdminModulos';
 import AdminApertura from './AdminApertura';
 import AdminConfigCumpleanos from './AdminConfigCumpleanos';
 import AdminConfigIndicadores from './AdminConfigIndicadores';
+import AdminSedes from './AdminSedes';
 import AdminMatriculas from './AdminMatriculas';
 import AdminAcademico from './AdminAcademico';
 import AdminCnebPiloto from './AdminCnebPiloto';
@@ -339,6 +340,11 @@ function Dashboard() {
       description: 'Plantillas de criterios para niveles cuantitativos',
       icon: '📊'
     },
+    '/admin/config/sedes': {
+      title: '🏢 Sedes',
+      description: 'Sedes del colegio y series de boleta o nota de débito',
+      icon: '🏢'
+    },
     '/admin/auditoria': {
       title: '🧾 Auditoría',
       description: 'Visualiza los logs de auditoría del sistema',
@@ -493,6 +499,15 @@ function Dashboard() {
         <DashboardLayout>
           <div className="dashboard-container">
             <AdminConfigIndicadores />
+          </div>
+        </DashboardLayout>
+      );
+    }
+    if (location.pathname === '/admin/config/sedes') {
+      return (
+        <DashboardLayout>
+          <div className="dashboard-container">
+            <AdminSedes />
           </div>
         </DashboardLayout>
       );

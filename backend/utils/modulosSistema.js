@@ -87,6 +87,7 @@ const MODULOS = [
   { clave: 'config.libreta', grupo: 'Configuración', nombre: 'Documento de libreta', defecto: true },
   { clave: 'config.cumpleanos', grupo: 'Configuración', nombre: 'Cumpleaños', defecto: true },
   { clave: 'config.indicadores', grupo: 'Configuración', nombre: 'Indicadores', defecto: true },
+  { clave: 'config.sedes', grupo: 'Configuración', nombre: 'Sedes', defecto: true },
 ];
 
 const POR_CLAVE = new Map(MODULOS.map((m) => [m.clave, m]));

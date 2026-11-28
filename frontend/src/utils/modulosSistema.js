@@ -82,6 +82,7 @@ export const MODULOS = [
   { clave: 'config.libreta', grupo: 'Configuración', nombre: 'Documento de libreta', defecto: true, rutas: [] },
   { clave: 'config.cumpleanos', grupo: 'Configuración', nombre: 'Cumpleaños', defecto: true, rutas: ['/admin/config/cumpleanos'] },
   { clave: 'config.indicadores', grupo: 'Configuración', nombre: 'Indicadores', defecto: true, rutas: ['/admin/config/indicadores'] },
+  { clave: 'config.sedes', grupo: 'Configuración', nombre: 'Sedes', defecto: true, rutas: ['/admin/config/sedes'] },
 ];
 
 const FABRICA = Object.fromEntries(MODULOS.map((m) => [m.clave, m.defecto !== false]));
@@ -113,6 +114,7 @@ export function claveDeRuta(pathname) {
   if (!path || path === '/admin/modulos' || path === '/admin/apertura') return null;
   if (path === '/admin/config/cumpleanos' || path.startsWith('/admin/config/cumpleanos/')) return 'config.cumpleanos';
   if (path === '/admin/config/indicadores' || path.startsWith('/admin/config/indicadores/')) return 'config.indicadores';
+  if (path === '/admin/config/sedes' || path.startsWith('/admin/config/sedes/')) return 'config.sedes';
   if (path === '/admin/config' || path.startsWith('/admin/config/')) return 'config.pagina';
   if (path === '/admin/comunicaciones/web' || path.startsWith('/admin/comunicaciones/web/')) return 'web.pagina';
   for (const item of RUTAS) {

@@ -47,7 +47,7 @@ export function ModulosProvider({ children }) {
     recargar,
     setEstados,
     webActiva: alguno(CLAVES_WEB),
-    configActiva: alguno([...CLAVES_CONFIG_PAGINA, 'config.cumpleanos', 'config.indicadores']),
+    configActiva: alguno([...CLAVES_CONFIG_PAGINA, 'config.cumpleanos', 'config.indicadores', 'config.sedes']),
   }), [estados, listo, activo, alguno, recargar]);
 
   return <ModulosContext.Provider value={value}>{children}</ModulosContext.Provider>;

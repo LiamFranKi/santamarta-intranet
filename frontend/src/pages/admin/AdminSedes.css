@@ -1,0 +1,265 @@
+.as-page {
+  padding-bottom: 2rem;
+}
+
+.as-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.as-filtro {
+  min-width: min(100%, 240px);
+}
+
+.as-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+  padding: 1rem 1.1rem 1.15rem;
+}
+
+.as-card__title {
+  margin: 0 0 0.85rem;
+  font-size: 1.05rem;
+  color: #0f172a;
+}
+
+.as-empty {
+  margin: 1rem 0;
+  color: #64748b;
+  text-align: center;
+}
+
+.as-table-wrap {
+  overflow-x: auto;
+}
+
+.as-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.as-table th,
+.as-table td {
+  padding: 0.75rem 0.85rem;
+  border-bottom: 1px solid #eef2f7;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.as-table thead th {
+  background: #f8fafc;
+  color: #475569;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.as-table tbody tr:hover {
+  background: #f8fbff;
+}
+
+.as-meta {
+  display: block;
+  margin-top: 0.15rem;
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.as-col-opciones {
+  width: 150px;
+  text-align: right;
+}
+
+.as-menu-wrap {
+  position: relative;
+  display: inline-flex;
+  justify-content: flex-end;
+}
+
+.as-opciones-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #334155;
+  border-radius: 8px;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.as-opciones-btn:hover {
+  border-color: #94a3b8;
+  background: #f8fafc;
+}
+
+.as-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 20;
+  min-width: 210px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+  padding: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.as-menu button {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #0f172a;
+  text-align: left;
+  padding: 0.55rem 0.65rem;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.as-menu button:hover {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.as-count {
+  margin: 0.75rem 0 0;
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.as-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.as-modal {
+  width: min(560px, 100%);
+  max-height: min(92vh, 900px);
+  overflow: auto;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+}
+
+.as-modal--wide {
+  width: min(720px, 100%);
+}
+
+.as-modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.as-modal__head h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #0f172a;
+}
+
+.as-modal__body {
+  padding: 1rem;
+}
+
+.as-modal__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem;
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.as-form-grid {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.as-help {
+  margin: 0 0 1rem;
+  color: #64748b;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.as-panel {
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 0.9rem;
+}
+
+.as-panel h3 {
+  margin: 0;
+  padding: 0.65rem 0.9rem;
+  background: #1d4ed8;
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.as-panel--debito {
+  border-color: #c7d2fe;
+}
+
+.as-panel--debito h3 {
+  background: #4338ca;
+}
+
+.as-serie-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 1.1fr) 1fr 1fr;
+  gap: 0.65rem;
+  align-items: center;
+  padding: 0.75rem 0.9rem;
+  border-top: 1px solid #eef2ff;
+  background: #fff;
+}
+
+.as-serie-row__label {
+  color: #334155;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .as-serie-row {
+    grid-template-columns: 1fr;
+  }
+
+  .as-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .as-filtro {
+    min-width: 0;
+  }
+}

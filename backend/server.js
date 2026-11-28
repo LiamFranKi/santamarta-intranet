@@ -355,6 +355,8 @@ const adminPagosRoutes = require('./routes/admin.pagos.routes');
 const adminFacturacionRoutes = require('./routes/admin.facturacion.routes');
 app.use('/api/admin/pagos', adminPagosRoutes);
 app.use('/api/admin/facturacion', adminFacturacionRoutes);
+const adminSedesRoutes = require('./routes/admin.sedes.routes');
+app.use('/api/admin/sedes', adminSedesRoutes);
 app.use('/api/admin/academico', adminAcademicoRoutes);
 app.use('/api/admin/cneb', adminCnebRoutes);
 app.use('/api/admin/indicadores-plantillas', adminIndicadoresPlantillasRoutes);
