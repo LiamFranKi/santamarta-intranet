@@ -4,13 +4,13 @@ import {
   colorIncidenciaPorIndice,
   formatearFechaIncidencia,
   ordenarIncidenciasRecientes,
-  idNumericoIncidenciaEliminable,
+  parseIncidenciaEliminable,
 } from '../../utils/incidenciasAlumnoUi';
 import './AlumnoIncidenciasModal.css';
 
 function IncidenciaResumenCard({ incidencia, index, onVer, puedeEliminar, onEliminar, eliminando }) {
   const color = colorIncidenciaPorIndice(index);
-  const mostrarEliminar = Boolean(puedeEliminar && idNumericoIncidenciaEliminable(incidencia));
+  const mostrarEliminar = Boolean(puedeEliminar && parseIncidenciaEliminable(incidencia));
 
   const handleClick = () => onVer(incidencia);
   const handleKeyDown = (e) => {
@@ -73,7 +73,7 @@ function IncidenciaDetalleModal({ incidencia, index, onClose, puedeEliminar, onE
   if (!incidencia) return null;
 
   const color = colorIncidenciaPorIndice(index);
-  const mostrarEliminar = Boolean(puedeEliminar && idNumericoIncidenciaEliminable(incidencia));
+  const mostrarEliminar = Boolean(puedeEliminar && parseIncidenciaEliminable(incidencia));
 
   return createPortal(
     <div
@@ -227,7 +227,7 @@ export default function AlumnoIncidenciasModal({
                     {lista.length} {lista.length === 1 ? 'registro' : 'registros'} — haga clic en una
                     tarjeta para ver el detalle
                     {puedeEliminar
-                      ? '. Solo las incidencias de docentes se pueden eliminar; tardanzas y vestimenta se corrigen en su módulo.'
+                      ? '. Puede eliminar un registro: se devolverá el descuento a la nota de conducta del bimestre.'
                       : ''}
                   </p>
                   <div className="incidencias-alumno-grid">

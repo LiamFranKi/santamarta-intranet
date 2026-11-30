@@ -311,8 +311,8 @@ async function borrarDescuentoPresentacionGrupo(query, execute, {
       await execute(
         `DELETE FROM enrollment_incidents
          WHERE enrollment_id = ? AND type = 1 AND assignment_id = ?
-           AND description LIKE ?`,
-        [row.matricula_id, ASSIGNMENT_ID_VESTIMENTA, `%#ped:${id}%`]
+           AND (description LIKE ? OR description LIKE ?)`,
+        [row.matricula_id, ASSIGNMENT_ID_VESTIMENTA, `%#ped:${id}%`, `%#ped.${id}%`]
       );
     } catch (eDel) {
       console.warn('[conducta] borrar espejo vestimenta:', eDel.message);

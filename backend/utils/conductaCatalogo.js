@@ -1052,7 +1052,7 @@ async function sincronizarTrasBorrar(row) {
   });
 }
 
-async function eliminarRegistroDocente({ registroId, colegioId, anio, personalId }) {
+async function eliminarRegistroDocente({ registroId, colegioId, anio, personalId, saltarAccesoDocente = false }) {
   await asegurarTablas();
   const rows = await query(
     `SELECT * FROM conducta_registros WHERE id = ? AND colegio_id = ? LIMIT 1`,
@@ -1064,13 +1064,15 @@ async function eliminarRegistroDocente({ registroId, colegioId, anio, personalId
     err.status = 404;
     throw err;
   }
-  const acceso = await accesoMatriculaDocente({
-    colegioId, anio, personalId, matriculaId: row.matricula_id,
-  });
-  if (!acceso) {
-    const err = new Error('No puedes quitar la conducta de este alumno');
-    err.status = 403;
-    throw err;
+  if (!saltarAccesoDocente) {
+    const acceso = await accesoMatriculaDocente({
+      colegioId, anio, personalId, matriculaId: row.matricula_id,
+    });
+    if (!acceso) {
+      const err = new Error('No puedes quitar la conducta de este alumno');
+      err.status = 403;
+      throw err;
+    }
   }
   await limpiarEspejosRegistro(row);
   const sync = await sincronizarTrasBorrar(row);

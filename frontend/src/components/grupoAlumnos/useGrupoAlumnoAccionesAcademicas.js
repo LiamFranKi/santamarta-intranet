@@ -5,7 +5,7 @@ import Swal from 'sweetalert2';
 import { SwalSobreModal } from '../../utils/swalSobreModal';
 import { exportGrupoCarnetsPdfA4 } from '../../utils/carnetQrPdf';
 import { promptYExportarLibretaAlumno } from '../../utils/exportLibretaAlumnoPdf';
-import { idNumericoIncidenciaEliminable } from '../../utils/incidenciasAlumnoUi';
+import { parseIncidenciaEliminable } from '../../utils/incidenciasAlumnoUi';
 
 function nombreAlumno(a) {
   return [a?.apellido_paterno, a?.apellido_materno, a?.nombres].filter(Boolean).join(' ').trim() || 'Alumno';
@@ -67,18 +67,27 @@ export function useGrupoAlumnoAccionesAcademicas({ grupoId, grupoInfo, puedeElim
 
   const eliminarIncidencia = useCallback(async (incidencia) => {
     if (!puedeEliminarIncidencias || !grupoId || !alumnoSel?.id) return;
-    const incidentId = idNumericoIncidenciaEliminable(incidencia);
-    if (!incidentId) {
+    const parsed = parseIncidenciaEliminable(incidencia);
+    if (!parsed) {
       await SwalSobreModal.fire({
         icon: 'info',
         title: 'No se puede eliminar',
-        text: 'Las tardanzas, vestimenta y olvido de QR se corrigen en su módulo (asistencia o presentación), no desde aquí.',
+        text: 'Este registro no se puede eliminar desde aquí.',
       });
       return;
     }
+    const esOlvido = parsed.origen === 'olvido_qr' || /olvido/i.test(String(incidencia?.curso_nombre || ''));
+    const textoConfirm =
+      parsed.tipo === 'tard'
+        ? 'La tardanza pasará a PRESENTE y se recalculará la nota de conducta del bimestre.'
+        : parsed.tipo === 'ped'
+        ? esOlvido
+          ? 'Se eliminará el descuento por olvido de QR y se devolverá ese puntaje a la conducta.'
+          : 'Se eliminará el descuento de presentación y se devolverá ese puntaje a la conducta.'
+        : 'Se quitará del historial y se recalculará la nota de conducta del bimestre (se devolverá el descuento).';
     const result = await SwalSobreModal.fire({
-      title: '¿Eliminar esta incidencia?',
-      text: 'Se quitará del historial y se recalculará la nota de conducta del bimestre. Esta acción no se puede deshacer.',
+      title: '¿Eliminar este registro?',
+      text: textoConfirm,
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#d33',
@@ -89,20 +98,26 @@ export function useGrupoAlumnoAccionesAcademicas({ grupoId, grupoInfo, puedeElim
     if (!result.isConfirmed) return;
     setEliminandoIncidenciaId(incidencia.id);
     try {
-      await api.delete(
-        `/admin/academico/grupos/${grupoId}/alumnos/${alumnoSel.id}/incidencias/${incidentId}`
-      );
+      if (parsed.tipo === 'ped') {
+        await api.delete(`/docente/grupos/${grupoId}/presentacion-descuentos/${parsed.id}`);
+      } else if (parsed.tipo === 'tard') {
+        await api.delete(`/docente/grupos/${grupoId}/tardanzas-asistencia/${parsed.id}`);
+      } else {
+        await api.delete(
+          `/admin/academico/grupos/${grupoId}/alumnos/${alumnoSel.id}/incidencias/${parsed.id}`
+        );
+      }
       await cargarIncidenciasAlumno(alumnoSel);
       await SwalSobreModal.fire({
-        title: 'Eliminada',
-        text: 'La incidencia se eliminó y la conducta del bimestre se está actualizando.',
+        title: 'Eliminado',
+        text: 'El registro se eliminó y la conducta del bimestre se está actualizando.',
         icon: 'success',
       });
     } catch (error) {
       console.error(error);
       await SwalSobreModal.fire({
         title: 'Error',
-        text: error.response?.data?.error || 'No se pudo eliminar la incidencia',
+        text: error.response?.data?.error || 'No se pudo eliminar el registro',
         icon: 'error',
       });
     } finally {

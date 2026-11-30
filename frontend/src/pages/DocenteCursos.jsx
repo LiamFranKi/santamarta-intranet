@@ -1086,8 +1086,8 @@ function DocenteCursos() {
 
   const handleEliminarIncidencia = async (incidentId) => {
     const result = await SwalSobreModal.fire({
-      title: '¿Estás seguro?',
-      text: 'Se eliminará esta incidencia. Esta acción no se puede deshacer.',
+      title: '¿Eliminar esta incidencia?',
+      text: 'Se quitará del historial y se recalculará la nota de conducta del bimestre (se devolverá el descuento).',
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#d33',
@@ -1104,11 +1104,10 @@ function DocenteCursos() {
 
         SwalSobreModal.fire({
           title: '¡Eliminado!',
-          text: 'La incidencia ha sido eliminada correctamente',
+          text: 'La incidencia se eliminó y la conducta del bimestre se está actualizando.',
           icon: 'success',
         });
-        
-        // Recargar historial y actualizar lista de alumnos
+
         await cargarHistorialIncidencias(alumnoSeleccionado.id);
         await cargarAlumnos(selectedCurso);
       } catch (error) {
@@ -4518,7 +4517,7 @@ function DocenteCursos() {
                                     <td className="descripcion-cell">{item.description || '-'}</td>
                                     <td>{formatearFecha(item.created_at)}</td>
                                     <td>
-                                      {false && item.puede_eliminar ? (
+                                      {item.puede_eliminar ? (
                                         <button
                                           className="btn-eliminar-incidencia"
                                           onClick={() => handleEliminarIncidencia(item.id)}

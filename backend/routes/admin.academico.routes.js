@@ -1269,10 +1269,22 @@ router.get('/grupos/:grupoId/alumnos/:alumnoId/incidencias', async (req, res) =>
     });
 
     const esAdmin = esAdminOCoordinador(req.user?.tipo);
-    const incidencias = (data.incidencias || []).map((item) => ({
-      ...item,
-      puede_eliminar: esAdmin && String(item.origen || '') === 'incidencia' ? 1 : 0,
-    }));
+    const incidencias = (data.incidencias || []).map((item) => {
+      const origen = String(item.origen || '').toLowerCase();
+      const eliminable =
+        esAdmin &&
+        (origen === 'incidencia' ||
+          origen === 'vestimenta' ||
+          origen === 'olvido_qr' ||
+          origen === 'tardanza' ||
+          /^inc-/i.test(String(item.id || '')) ||
+          /^ped-/i.test(String(item.id || '')) ||
+          /^tard-/i.test(String(item.id || '')));
+      return {
+        ...item,
+        puede_eliminar: eliminable ? 1 : 0,
+      };
+    });
 
     res.json({
       incidencias,
@@ -1337,6 +1349,11 @@ router.delete('/grupos/:grupoId/alumnos/:alumnoId/incidencias/:incidentId', asyn
       });
     }
 
+    try {
+      const { prepararBorradoIncidente } = require('../utils/conductaCatalogo');
+      await prepararBorradoIncidente(incidentId);
+    } catch (_) { /* el borrado de la incidencia sigue */ }
+
     await execute(`DELETE FROM enrollment_incidents WHERE id = ? AND type = 1`, [incidentId]);
     try {
       const { borrarRegistroVinculado } = require('../utils/conductaCatalogo');
@@ -1384,7 +1401,10 @@ router.delete('/grupos/:grupoId/alumnos/:alumnoId/incidencias/:incidentId', asyn
       }
     });
 
-    res.json({ success: true, message: 'Incidencia eliminada correctamente' });
+    res.json({
+      success: true,
+      message: 'Incidencia eliminada correctamente. La conducta del bimestre se está actualizando.',
+    });
   } catch (error) {
     console.error('[admin/academico/grupos/:grupoId/alumnos/:alumnoId/incidencias DELETE]', error);
     res.status(500).json({ error: 'Error al eliminar la incidencia' });

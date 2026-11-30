@@ -2738,8 +2738,10 @@ router.get('/grupos/:grupoId/reporte-incidencias-grupo', async (req, res) => {
  */
 router.delete('/grupos/:grupoId/presentacion-descuentos/:id', async (req, res) => {
   try {
-    if (String(req.user?.tipo || '').toUpperCase() === 'DOCENTE') {
-      return res.status(403).json({ error: 'Solo el administrador puede quitar este registro.' });
+    const tipoUpper = String(req.user?.tipo || '').toUpperCase();
+    const esTg = await esTutoriaGeneralUsuario(req);
+    if (tipoUpper === 'DOCENTE' && !esTg && !esStaffColegio(tipoUpper)) {
+      return res.status(403).json({ error: 'Solo el administrador o Tutoría General pueden quitar este registro.' });
     }
     const acc = await assertAccesoReporteGrupoGeneral(req, req.params.grupoId);
     if (!acc.ok) return res.status(acc.status).json({ error: acc.error });
@@ -2768,8 +2770,10 @@ router.delete('/grupos/:grupoId/presentacion-descuentos/:id', async (req, res) =
  */
 router.delete('/grupos/:grupoId/tardanzas-asistencia/:id', async (req, res) => {
   try {
-    if (String(req.user?.tipo || '').toUpperCase() === 'DOCENTE') {
-      return res.status(403).json({ error: 'Solo el administrador puede quitar este registro.' });
+    const tipoUpper = String(req.user?.tipo || '').toUpperCase();
+    const esTg = await esTutoriaGeneralUsuario(req);
+    if (tipoUpper === 'DOCENTE' && !esTg && !esStaffColegio(tipoUpper)) {
+      return res.status(403).json({ error: 'Solo el administrador o Tutoría General pueden quitar este registro.' });
     }
     const acc = await assertAccesoReporteGrupoGeneral(req, req.params.grupoId);
     if (!acc.ok) return res.status(acc.status).json({ error: acc.error });
@@ -4159,29 +4163,34 @@ router.post('/cursos/:cursoId/alumnos/:alumnoId/incidencias', async (req, res) =
  */
 router.delete('/cursos/:cursoId/alumnos/:alumnoId/incidencias/:incidentId', async (req, res) => {
   try {
-    if (String(req.user?.tipo || '').toUpperCase() === 'DOCENTE') {
-      return res.status(403).json({ error: 'Solo el administrador puede quitar esta incidencia.' });
-    }
     const { cursoId, alumnoId, incidentId } = req.params;
     const { colegio_id, anio_activo, personal_id } = req.user;
+    const tipoUpper = String(req.user?.tipo || '').toUpperCase();
+    const esStaff = esStaffColegio(tipoUpper);
+    const esTg = await esTutoriaGeneralUsuario(req);
+
+    // Docente regular: solo las propias. Staff / Tutoría General: cualquiera del alumno.
+    if (tipoUpper === 'DOCENTE' && !esTg && !esStaff) {
+      // permitido más abajo si worker_id coincide
+    }
 
     const asignaturaOk = await verificarAccesoAsignatura(req, res, cursoId, 'a.id');
     if (!asignaturaOk) return;
 
-    const esStaff = esStaffColegio(req.user.tipo);
-    if (!esStaff && !personal_id) {
+    if (!esStaff && !esTg && !personal_id) {
       return res.status(404).json({ error: 'Docente no encontrado' });
     }
 
-    let incidente = esStaff
+    let incidente = (esStaff || esTg)
       ? await query(
           `SELECT ei.* FROM enrollment_incidents ei
            INNER JOIN matriculas m ON m.id = ei.enrollment_id
            INNER JOIN grupos g ON g.id = m.grupo_id
            WHERE ei.id = ?
              AND ei.type = 1
+             AND m.alumno_id = ?
              AND g.anio = ?`,
-          [incidentId, anio_activo]
+          [incidentId, alumnoId, anio_activo]
         )
       : await query(
           `SELECT ei.* FROM enrollment_incidents ei
@@ -8653,7 +8662,8 @@ router.get('/tutoria/grupos/:grupoId/alumnos', async (req, res) => {
 
 /**
  * GET /api/docente/tutoria/grupos/:grupoId/alumnos/:alumnoId/incidencias
- * Incidencias del alumno (todas las del año); curso_nombre "Tutoría" si assignment_id es sentinel; puede_eliminar si el tutor las registró.
+ * Incidencias del alumno (todas las del año); curso_nombre "Tutoría" si assignment_id es sentinel;
+ * puede_eliminar: tutor las registró / ligada a conducta; Tutoría General o staff → todas.
  */
 router.get('/tutoria/grupos/:grupoId/alumnos/:alumnoId/incidencias', async (req, res) => {
   try {
@@ -8682,11 +8692,16 @@ router.get('/tutoria/grupos/:grupoId/alumnos/:alumnoId/incidencias', async (req,
 
     try { await require('../utils/conductaCatalogo').asegurarTablas(); } catch (_) { /* la lista sigue si la tabla aún no existe */ }
 
+    const puedeBorrarTodas =
+      Boolean(req._tutoriaAccesoGeneral) ||
+      esStaffColegio(req.user?.tipo) ||
+      (await esTutoriaGeneralUsuario(req));
+
     const incidencias = await query(
       `SELECT ei.id, ei.description, ei.created_at, ei.worker_id, ei.assignment_id,
               CONCAT(p.nombres, ' ', p.apellidos) as docente_nombre,
               CASE WHEN ei.assignment_id = ? THEN 'Tutoría' ELSE c.nombre END as curso_nombre,
-              CASE WHEN ei.worker_id = ? OR cr.id IS NOT NULL THEN 1 ELSE 0 END as puede_eliminar
+              CASE WHEN ${puedeBorrarTodas ? '1=1' : '(ei.worker_id = ? OR cr.id IS NOT NULL)'} THEN 1 ELSE 0 END as puede_eliminar
        FROM enrollment_incidents ei
        INNER JOIN matriculas m ON m.id = ei.enrollment_id
        INNER JOIN grupos g ON g.id = m.grupo_id
@@ -8696,7 +8711,9 @@ router.get('/tutoria/grupos/:grupoId/alumnos/:alumnoId/incidencias', async (req,
        LEFT JOIN conducta_registros cr ON cr.enrollment_incident_id = ei.id
        WHERE ei.enrollment_id = ? AND ei.type = 1 AND g.anio = ?
        ORDER BY ei.created_at DESC`,
-      [ASSIGNMENT_ID_TUTORIA, personal_id, matriculaId, anio_activo]
+      puedeBorrarTodas
+        ? [ASSIGNMENT_ID_TUTORIA, matriculaId, anio_activo]
+        : [ASSIGNMENT_ID_TUTORIA, personal_id, matriculaId, anio_activo]
     );
 
     res.json({
@@ -8927,49 +8944,74 @@ router.post('/tutoria/grupos/:grupoId/alumnos/:alumnoId/incidencias', async (req
 
 /**
  * DELETE /api/docente/tutoria/grupos/:grupoId/alumnos/:alumnoId/incidencias/:incidentId
+ * Admin/staff/Tutoría General: cualquier incidencia del alumno. Tutor: las propias o ligadas a conducta.
+ * Recalcula conducta del bimestre.
  */
 router.delete('/tutoria/grupos/:grupoId/alumnos/:alumnoId/incidencias/:incidentId', async (req, res) => {
   try {
-    if (String(req.user?.tipo || '').toUpperCase() === 'DOCENTE') {
-      return res.status(403).json({ error: 'Solo el administrador puede quitar esta incidencia.' });
-    }
     const { grupoId, alumnoId, incidentId } = req.params;
     const { colegio_id, anio_activo, personal_id, usuario_id } = req.user;
+    const tipoUpper = String(req.user?.tipo || '').toUpperCase();
+    const esStaff = esStaffColegio(tipoUpper);
+    const esTg =
+      Boolean(req._tutoriaAccesoGeneral) || (await esTutoriaGeneralUsuario(req));
 
-    if (!personal_id) return res.status(404).json({ error: 'Docente no encontrado' });
+    if (tipoUpper === 'DOCENTE' && !esTg && !esStaff) {
+      return res.status(403).json({
+        error: 'Solo el administrador o Tutoría General pueden quitar esta incidencia.',
+      });
+    }
 
-    const grupoTutor = await query(
-      `SELECT g.id FROM grupos g
-       WHERE g.id = ? AND (g.tutor_id = ? OR (COALESCE(g.tutor_id_2, 0) > 0 AND g.tutor_id_2 = ?)) AND g.colegio_id = ? AND g.anio = ?`,
-      [grupoId, personal_id, personal_id, colegio_id, anio_activo]
-    );
-    if (!req._tutoriaGrupoAccesoOk && grupoTutor.length === 0) return res.status(403).json({ error: 'No eres tutor de este grupo' });
+    if (!personal_id && !esStaff) return res.status(404).json({ error: 'Docente no encontrado' });
 
-    let incidente = await query(
-      `SELECT ei.* FROM enrollment_incidents ei
-       INNER JOIN matriculas m ON m.id = ei.enrollment_id
-       INNER JOIN alumnos al ON al.id = m.alumno_id
-       INNER JOIN grupos g ON g.id = m.grupo_id
-       WHERE ei.id = ? AND ei.worker_id = ? AND ei.type = 1
-         AND m.alumno_id = ? AND m.grupo_id = ? AND g.anio = ?`,
-      [incidentId, personal_id, alumnoId, grupoId, anio_activo]
-    );
+    const grupoTutor = personal_id
+      ? await query(
+          `SELECT g.id FROM grupos g
+           WHERE g.id = ? AND (g.tutor_id = ? OR (COALESCE(g.tutor_id_2, 0) > 0 AND g.tutor_id_2 = ?)) AND g.colegio_id = ? AND g.anio = ?`,
+          [grupoId, personal_id, personal_id, colegio_id, anio_activo]
+        )
+      : [];
+    if (!req._tutoriaGrupoAccesoOk && !esTg && !esStaff && grupoTutor.length === 0) {
+      return res.status(403).json({ error: 'No eres tutor de este grupo' });
+    }
 
-    if (!incidente || incidente.length === 0) {
+    let incidente;
+    if (esStaff || esTg) {
       incidente = await query(
         `SELECT ei.* FROM enrollment_incidents ei
          INNER JOIN matriculas m ON m.id = ei.enrollment_id
          INNER JOIN grupos g ON g.id = m.grupo_id
-         INNER JOIN conducta_registros cr ON cr.enrollment_incident_id = ei.id
          WHERE ei.id = ? AND ei.type = 1
            AND m.alumno_id = ? AND m.grupo_id = ? AND g.anio = ?`,
         [incidentId, alumnoId, grupoId, anio_activo]
       );
+    } else {
+      incidente = await query(
+        `SELECT ei.* FROM enrollment_incidents ei
+         INNER JOIN matriculas m ON m.id = ei.enrollment_id
+         INNER JOIN alumnos al ON al.id = m.alumno_id
+         INNER JOIN grupos g ON g.id = m.grupo_id
+         WHERE ei.id = ? AND ei.worker_id = ? AND ei.type = 1
+           AND m.alumno_id = ? AND m.grupo_id = ? AND g.anio = ?`,
+        [incidentId, personal_id, alumnoId, grupoId, anio_activo]
+      );
+
+      if (!incidente || incidente.length === 0) {
+        incidente = await query(
+          `SELECT ei.* FROM enrollment_incidents ei
+           INNER JOIN matriculas m ON m.id = ei.enrollment_id
+           INNER JOIN grupos g ON g.id = m.grupo_id
+           INNER JOIN conducta_registros cr ON cr.enrollment_incident_id = ei.id
+           WHERE ei.id = ? AND ei.type = 1
+             AND m.alumno_id = ? AND m.grupo_id = ? AND g.anio = ?`,
+          [incidentId, alumnoId, grupoId, anio_activo]
+        );
+      }
     }
 
     if (!incidente || incidente.length === 0) {
       return res.status(403).json({
-        error: 'No puedes eliminar esta incidencia. Solo las que registraste para este alumno en tu grupo de tutoría.'
+        error: 'No puedes eliminar esta incidencia. Solo las que registraste para este alumno en tu grupo de tutoría.',
       });
     }
 
@@ -8977,6 +9019,21 @@ router.delete('/tutoria/grupos/:grupoId/alumnos/:alumnoId/incidencias/:incidentI
       const { prepararBorradoIncidente } = require('../utils/conductaCatalogo');
       await prepararBorradoIncidente(incidentId);
     } catch (_) { /* el borrado de la incidencia sigue */ }
+
+    // Si es espejo de presentación QR (#ped.N / #ped:N), quitar también el descuento fuente.
+    const descInc = String(incidente[0].description || '');
+    const pedMatch = descInc.match(/#ped[.:](\d+)/i);
+    if (pedMatch) {
+      try {
+        await borrarDescuentoPresentacionGrupo(query, execute, {
+          descuentoId: pedMatch[1],
+          grupoId,
+          colegio_id,
+        });
+      } catch (ePed) {
+        console.warn('[INCIDENCIAS TUTORÍA] limpiar ped espejo:', ePed.message);
+      }
+    }
 
     await execute(`DELETE FROM enrollment_incidents WHERE id = ?`, [incidentId]);
     try {
@@ -8987,7 +9044,7 @@ router.delete('/tutoria/grupos/:grupoId/alumnos/:alumnoId/incidencias/:incidentI
     registrarAccion({
       usuario_id,
       colegio_id,
-      tipo_usuario: 'DOCENTE',
+      tipo_usuario: esStaff || esTg ? 'ADMINISTRADOR' : 'DOCENTE',
       accion: 'ELIMINAR',
       modulo: 'INCIDENCIAS',
       entidad: 'enrollment_incidents',
@@ -9021,7 +9078,10 @@ router.delete('/tutoria/grupos/:grupoId/alumnos/:alumnoId/incidencias/:incidentI
       }
     });
 
-    res.json({ success: true, message: 'Incidencia eliminada correctamente' });
+    res.json({
+      success: true,
+      message: 'Incidencia eliminada correctamente. La conducta del bimestre se está actualizando.',
+    });
   } catch (error) {
     console.error('Error eliminando incidencia (tutor):', error);
     res.status(500).json({ error: 'Error al eliminar la incidencia' });

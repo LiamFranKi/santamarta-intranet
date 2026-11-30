@@ -132,8 +132,12 @@ docente.get('/registros', async (req, res) => {
 
 docente.delete('/registros/:id', async (req, res) => {
   try {
-    if (String(req.user?.tipo || '').toUpperCase() === 'DOCENTE') {
-      return res.status(403).json({ error: 'Solo el administrador puede quitar este registro.' });
+    const tipoUpper = String(req.user?.tipo || '').toUpperCase();
+    const { esStaffColegio } = require('../utils/asignaturaAcceso');
+    const { esTutoriaGeneralUsuario } = require('../utils/tutoriaGrupoAcceso');
+    const esTg = await esTutoriaGeneralUsuario(req);
+    if (tipoUpper === 'DOCENTE' && !esTg && !esStaffColegio(tipoUpper)) {
+      return res.status(403).json({ error: 'Solo el administrador o Tutoría General pueden quitar este registro.' });
     }
     const anio = parseInt(req.user?.anio_activo, 10) || new Date().getFullYear();
     const personalId = parseInt(req.user?.personal_id, 10) || 0;
@@ -143,6 +147,7 @@ docente.delete('/registros/:id', async (req, res) => {
       colegioId: req.user.colegio_id,
       anio,
       personalId,
+      saltarAccesoDocente: esTg || esStaffColegio(tipoUpper),
     });
     res.json({
       success: true,

@@ -1,7 +1,7 @@
 import React from 'react';
 import DocenteTutoria from './DocenteTutoria';
 
-/** Tutoría General: supervisión de todos los niveles. Puede quitar presentación, tardanza y olvido QR. */
+/** Tutoría General: supervisión. Puede eliminar incidencias y quitar presentación/tardanza/olvido QR (recalcula conducta). */
 function DocenteTutoriaGeneral() {
   return (
     <DocenteTutoria
@@ -9,6 +9,7 @@ function DocenteTutoriaGeneral() {
       basePath="/docente/tutoria-general"
       soloLectura
       puedeQuitarDescuentosConducta
+      puedeEliminarIncidencias
       titulo="Tutoría General"
       subtitulo="Supervisión de todos los niveles del colegio"
     />

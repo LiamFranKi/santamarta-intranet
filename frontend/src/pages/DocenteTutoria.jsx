@@ -110,11 +110,13 @@ function DocenteTutoria({
   basePath = '/docente/tutoria',
   soloLectura = false,
   puedeQuitarDescuentosConducta,
+  puedeEliminarIncidencias = false,
   titulo = 'Tutoría',
   subtitulo = 'Gestiona tus grupos como tutor',
 } = {}) {
   const puedeQuitarConducta = puedeQuitarDescuentosConducta ?? !soloLectura;
-  const mostrarQuitarConducta = false && puedeQuitarConducta;
+  const mostrarQuitarConducta = Boolean(puedeQuitarConducta);
+  const mostrarEliminarIncidencia = Boolean(puedeEliminarIncidencias || !soloLectura);
   const navigate = useNavigate();
   const location = useLocation();
   const reportesGrupoPrefix = String(apiPrefix || '/docente/tutoria').replace(/^\//, '') + '/grupos';
@@ -998,8 +1000,8 @@ function DocenteTutoria({
     const gid = getGrupoIdTutoria();
     if (!gid || !alumnoSeleccionadoTutoria?.id) return;
     const result = await SwalSobreModal.fire({
-      title: '¿Estás seguro?',
-      text: 'Se eliminará esta incidencia. Esta acción no se puede deshacer.',
+      title: '¿Eliminar esta incidencia?',
+      text: 'Se quitará del historial y se recalculará la nota de conducta del bimestre (se devolverá el descuento).',
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#d33',
@@ -1012,7 +1014,11 @@ function DocenteTutoria({
       await api.delete(
         `${apiPrefix}/grupos/${gid}/alumnos/${alumnoSeleccionadoTutoria.id}/incidencias/${incidentId}`
       );
-      SwalSobreModal.fire({ title: '¡Eliminado!', text: 'La incidencia ha sido eliminada correctamente', icon: 'success' });
+      SwalSobreModal.fire({
+        title: '¡Eliminado!',
+        text: 'La incidencia se eliminó y la conducta del bimestre se está actualizando.',
+        icon: 'success',
+      });
       await recargarIncidenciasTutoria();
     } catch (error) {
       console.error(error);
@@ -5211,7 +5217,7 @@ function DocenteTutoria({
                                   <td className="descripcion-cell">{item.description || '-'}</td>
                                   <td>{formatearFechaIncEstTutoria(item.created_at)}</td>
                                   <td>
-                                    {false && !soloLectura && item.puede_eliminar ? (
+                                    {mostrarEliminarIncidencia && item.puede_eliminar ? (
                                       <button
                                         className="btn-eliminar-incidencia"
                                         onClick={() => handleEliminarIncidenciaTutoria(item.id)}

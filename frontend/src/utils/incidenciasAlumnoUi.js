@@ -42,22 +42,47 @@ export function ordenarIncidenciasRecientes(incidencias) {
 }
 
 /**
- * Solo incidencias docentes (enrollment_incidents type=1).
- * Tardanzas, vestimenta y olvido QR usan ids `tard-` / `ped-` y no se borran aquí.
+ * Incidencias docentes (enrollment_incidents type=1) → { tipo: 'inc', id }.
+ * Presentación / olvido QR (presentacion_escolar_descuentos) → { tipo: 'ped', id }.
+ * Tardanzas (matriculas_asistencias) → { tipo: 'tard', id }.
  */
-export function idNumericoIncidenciaEliminable(incidencia) {
+export function parseIncidenciaEliminable(incidencia) {
   if (!incidencia) return null;
   const origen = String(incidencia.origen || '').toLowerCase();
-  if (origen && origen !== 'incidencia') return null;
   const raw = String(incidencia.id ?? '').trim();
+
+  const ped = raw.match(/^ped-(\d+)$/i);
+  if (ped) {
+    const n = parseInt(ped[1], 10);
+    if (Number.isFinite(n) && n > 0) {
+      return { tipo: 'ped', id: n, origen: origen || 'vestimenta' };
+    }
+    return null;
+  }
+
+  const tard = raw.match(/^tard-(\d+)$/i);
+  if (tard) {
+    const n = parseInt(tard[1], 10);
+    if (Number.isFinite(n) && n > 0) return { tipo: 'tard', id: n, origen: 'tardanza' };
+    return null;
+  }
+
+  if (origen && origen !== 'incidencia') return null;
+
   const prefixed = raw.match(/^inc-(\d+)$/i);
   if (prefixed) {
     const n = parseInt(prefixed[1], 10);
-    return Number.isFinite(n) && n > 0 ? n : null;
+    return Number.isFinite(n) && n > 0 ? { tipo: 'inc', id: n, origen: 'incidencia' } : null;
   }
   if (/^\d+$/.test(raw)) {
     const n = parseInt(raw, 10);
-    return Number.isFinite(n) && n > 0 ? n : null;
+    return Number.isFinite(n) && n > 0 ? { tipo: 'inc', id: n, origen: 'incidencia' } : null;
   }
   return null;
+}
+
+/** @deprecated Preferir parseIncidenciaEliminable; mantiene compat para ids docentes. */
+export function idNumericoIncidenciaEliminable(incidencia) {
+  const p = parseIncidenciaEliminable(incidencia);
+  return p?.tipo === 'inc' ? p.id : null;
 }

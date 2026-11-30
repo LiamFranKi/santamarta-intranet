@@ -67,6 +67,14 @@ async function middlewareTutoriaGeneral(req, res, next) {
 
 function middlewareSoloLectura(req, res, next) {
   if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)) {
+    // Excepción: eliminar incidencias (recalcula conducta). El resto sigue solo lectura.
+    const path = String(req.path || req.url || '');
+    if (
+      req.method === 'DELETE' &&
+      /\/alumnos\/\d+\/incidencias\/\d+\/?$/i.test(path)
+    ) {
+      return next();
+    }
     return res.status(403).json({ error: 'Tutoría General es solo lectura / supervisión' });
   }
   next();
