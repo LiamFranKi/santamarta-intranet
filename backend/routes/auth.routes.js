@@ -9,6 +9,15 @@ const { registrarAccion } = require('../utils/auditoria');
 const { authenticateToken } = require('../middleware/auth');
 const { calcularPensionesAVerificar } = require('../utils/deudaPensiones');
 const { urlStaticFotos } = require('../utils/staticStorage');
+const { fotoNombreDeSesion, fotoParaGuardar } = require('../utils/fotoPerfilDefecto');
+
+function urlFotoSesion(nombre) {
+  if (!nombre) return null;
+  const isProduction = process.env.NODE_ENV === 'production';
+  return isProduction
+    ? urlStaticFotos(nombre)
+    : `http://localhost:5000/Static/Image/Fotos/${nombre}`;
+}
 const { verificarMatriculaPortalLogin, MENSAJE_SIN_MATRICULA, sqlExistePagoMatriculaCancelado } = require('../utils/matriculaAnioActivo');
 const { deudasLog, deudasWarn, deudasError, deudasInfo } = require('../utils/deudasLogger');
 const { tipoSesionPublico, esSuperadmin } = require('../utils/superadminOculto');
@@ -55,7 +64,7 @@ router.post('/login', async (req, res) => {
     }
 
     // Buscar usuario en MySQL
-    // Estructura real según vanguard_intranet_2.sql:
+    // Estructura real de la tabla de usuarios:
     // - alumnos: apellido_paterno, apellido_materno, nombres
     // - personal: nombres, apellidos (un solo campo)
     const usuarios = await query(
@@ -64,12 +73,16 @@ router.post('/login', async (req, res) => {
               a.apellido_paterno as alumno_apellido_paterno,
               a.apellido_materno as alumno_apellido_materno,
               a.foto as alumno_foto,
+              a.sexo as alumno_sexo,
               p.nombres as personal_nombres,
               p.apellidos as personal_apellidos,
               p.foto as personal_foto,
+              p.sexo as personal_sexo,
               ap.nombres as apoderado_nombres,
               ap.apellido_paterno as apoderado_apellido_paterno,
-              ap.apellido_materno as apoderado_apellido_materno
+              ap.apellido_materno as apoderado_apellido_materno,
+              ap.foto as apoderado_foto,
+              ap.parentesco as apoderado_parentesco
        FROM usuarios u
        LEFT JOIN alumnos a ON a.id = u.alumno_id
        LEFT JOIN personal p ON p.id = u.personal_id
@@ -169,25 +182,8 @@ router.post('/login', async (req, res) => {
       apellidos = (apellido_paterno || '') + (apellido_materno ? ' ' + apellido_materno : '');
     }
     
-    // Construir URL de la foto según el entorno (igual que en /docente/perfil y /alumno/perfil)
-    let fotoUrl = null;
-    let fotoNombre = null;
-    
-    // Obtener foto según el tipo de usuario
-    if (usuarioDB.alumno_id && usuarioDB.alumno_foto) {
-      fotoNombre = usuarioDB.alumno_foto;
-    } else if (usuarioDB.personal_id && usuarioDB.personal_foto) {
-      fotoNombre = usuarioDB.personal_foto;
-    }
-    // Los apoderados no tienen columna 'foto' en la tabla apoderados
-    // Por lo tanto, no se puede obtener foto para apoderados
-    
-    if (fotoNombre && fotoNombre !== '') {
-      const isProduction = process.env.NODE_ENV === 'production';
-      fotoUrl = isProduction
-        ? urlStaticFotos(fotoNombre)
-        : `http://localhost:5000/Static/Image/Fotos/${fotoNombre}`;
-    }
+    const fotoNombre = fotoNombreDeSesion(usuarioDB);
+    const fotoUrl = urlFotoSesion(fotoNombre);
     
     const userData = {
       id: usuarioDB.id,
@@ -246,7 +242,7 @@ router.get('/me', authenticateToken, async (req, res) => {
     const { usuario_id, colegio_id, anio_activo } = req.user;
 
     // Obtener datos actualizados del usuario
-    // Estructura real según vanguard_intranet_2.sql:
+    // Estructura real de la tabla de usuarios:
     // - alumnos: apellido_paterno, apellido_materno, nombres
     // - personal: nombres, apellidos (un solo campo)
     // - apoderados: apellido_paterno, apellido_materno, nombres
@@ -256,12 +252,16 @@ router.get('/me', authenticateToken, async (req, res) => {
               a.apellido_paterno as alumno_apellido_paterno,
               a.apellido_materno as alumno_apellido_materno,
               a.foto as alumno_foto,
+              a.sexo as alumno_sexo,
               p.nombres as personal_nombres,
               p.apellidos as personal_apellidos,
               p.foto as personal_foto,
+              p.sexo as personal_sexo,
               ap.nombres as apoderado_nombres,
               ap.apellido_paterno as apoderado_apellido_paterno,
-              ap.apellido_materno as apoderado_apellido_materno
+              ap.apellido_materno as apoderado_apellido_materno,
+              ap.foto as apoderado_foto,
+              ap.parentesco as apoderado_parentesco
        FROM usuarios u
        LEFT JOIN alumnos a ON a.id = u.alumno_id
        LEFT JOIN personal p ON p.id = u.personal_id
@@ -312,23 +312,8 @@ router.get('/me', authenticateToken, async (req, res) => {
       }
     }
 
-    // Construir URL de la foto según el entorno (igual que en /docente/perfil y /alumno/perfil)
-    let fotoUrl = null;
-    let fotoNombre = null;
-    
-    // Obtener foto según el tipo de usuario
-    if (usuarioDB.alumno_id && usuarioDB.alumno_foto) {
-      fotoNombre = usuarioDB.alumno_foto;
-    } else if (usuarioDB.personal_id && usuarioDB.personal_foto) {
-      fotoNombre = usuarioDB.personal_foto;
-    }
-    
-    if (fotoNombre && fotoNombre !== '') {
-      const isProduction = process.env.NODE_ENV === 'production';
-      fotoUrl = isProduction
-        ? urlStaticFotos(fotoNombre)
-        : `http://localhost:5000/Static/Image/Fotos/${fotoNombre}`;
-    }
+    const fotoNombre = fotoNombreDeSesion(usuarioDB);
+    const fotoUrl = urlFotoSesion(fotoNombre);
 
     const userData = {
       id: usuarioDB.id,
@@ -1109,6 +1094,44 @@ router.get('/diagnostico-deudas/:dni', authenticateToken, async (req, res) => {
   } catch (error) {
     console.error('[DIAGNOSTICO] Error:', error);
     res.status(500).json({ error: 'Error en diagnóstico', details: error.message });
+  }
+});
+
+router.get('/mi-carnet', authenticateToken, async (req, res) => {
+  try {
+    const { usuario_id, colegio_id, tipo } = req.user || {};
+    if (tipo === 'ALUMNO' || tipo === 'APODERADO' || tipo === 'KIOSCO') {
+      return res.status(403).json({ error: 'Este carné es solo del personal.' });
+    }
+    const filas = await query(
+      `SELECT p.id, p.nombres, p.apellidos, p.cargo, p.foto, p.sexo, p.email,
+              p.telefono_celular, p.telefono_fijo, p.nro_documento, u.usuario AS login_usuario
+       FROM personal p
+       INNER JOIN usuarios u ON u.personal_id = p.id
+       WHERE u.id = ? AND u.colegio_id = ? AND u.estado = 'ACTIVO'
+       LIMIT 1`,
+      [usuario_id, colegio_id]
+    );
+    if (!filas.length) {
+      return res.status(404).json({ error: 'No hay ficha de personal para este usuario.' });
+    }
+    const persona = filas[0];
+    const dni = String(persona.login_usuario || persona.nro_documento || '').trim();
+    const colegio = await getColegioData(colegio_id);
+    res.json({
+      nombres: persona.nombres || '',
+      apellidos: persona.apellidos || '',
+      cargo: persona.cargo || tipo || 'Personal',
+      dni,
+      qr: dni || `DOCENTE-${persona.id}`,
+      foto_url: urlFotoSesion(fotoParaGuardar(persona.foto, 'maestro', persona.sexo)),
+      email: String(persona.email || '').trim(),
+      telefono: String(persona.telefono_celular || persona.telefono_fijo || '').trim(),
+      colegio_nombre: colegio?.nombre || 'Santa Marta Schools'
+    });
+  } catch (error) {
+    console.error('Error en mi carnet:', error);
+    res.status(500).json({ error: 'No se pudo preparar el carné.' });
   }
 });
 

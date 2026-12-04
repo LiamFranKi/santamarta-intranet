@@ -74,6 +74,12 @@ backend/Static/Archivos/*
 !backend/Static/Archivos/.gitkeep
 backend/Static/Image/Fotos/*
 !backend/Static/Image/Fotos/.gitkeep
+!backend/Static/Image/Fotos/perfil-alumno-femenino.png
+!backend/Static/Image/Fotos/perfil-alumno-masculino.png
+!backend/Static/Image/Fotos/perfil-maestro-femenino.png
+!backend/Static/Image/Fotos/perfil-maestro-masculino.png
+!backend/Static/Image/Fotos/perfil-apoderado-femenino.png
+!backend/Static/Image/Fotos/perfil-apoderado-masculino.png
 backend/Static/Image/Fondos/*
 !backend/Static/Image/Fondos/.gitkeep
 backend/Static/Image/Publicaciones/*

@@ -51,7 +51,7 @@ export const ColegioProvider = ({ children, colegioId = 1 }) => {
           logo: null,
           color_principal: null,
           color_secundario: null,
-          mascota_nombre: 'Vanguarcito',
+          mascota_nombre: 'Santa Marta',
           mascota_imagen: null,
         });
       } finally {
@@ -170,7 +170,7 @@ export const ColegioProvider = ({ children, colegioId = 1 }) => {
     loginFondoModo: colegioData?.login_fondo_modo || 'color',
     loginFondo: colegioData?.login_fondo || null,
     anioActivo: colegioData?.anio_activo || null,
-    mascotaNombre: String(colegioData?.mascota_nombre || '').trim() || 'Vanguarcito',
+    mascotaNombre: String(colegioData?.mascota_nombre || '').trim() || 'Santa Marta',
     mascotaImagen: colegioData?.mascota_imagen || null,
     recargarColegio,
   };

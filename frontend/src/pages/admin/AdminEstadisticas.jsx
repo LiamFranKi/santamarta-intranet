@@ -1,3 +1,4 @@
+import BannerQueryStatsOutlined from '@mui/icons-material/QueryStatsOutlined';
 import React, { useState, useEffect } from 'react';
 import DashboardLayout from '../../components/DashboardLayout';
 import api from '../../services/api';
@@ -54,7 +55,8 @@ function AdminEstadisticas() {
     <DashboardLayout>
       <div className="admin-estadisticas">
         <div className="admin-estadisticas-header">
-          <h1 className="admin-estadisticas-title">📈 Estadísticas</h1>
+          <span className="sms-banner-icon sms-banner-icon--added" aria-hidden="true"><BannerQueryStatsOutlined /></span>
+          <h1 className="admin-estadisticas-title"><span className="sms-banner-icon-legacy">📈 </span>Estadísticas</h1>
           <p className="admin-estadisticas-desc">
             Estadísticas de pagos y pensiones. Resumen por año (solo alumnos con matrícula pagada).
           </p>
@@ -89,7 +91,7 @@ function AdminEstadisticas() {
                   <div className="admin-estadisticas-table-wrapper">
                     <h2 className="admin-estadisticas-subtitle">Estadísticas por matrícula y meses</h2>
                     <p className="admin-estadisticas-lead">
-                      Tarifa total y pagado (solo monto tarifario, sin mora). Saldo pendiente: suma por alumno del faltante (mínimo 0).
+                      Pagado cuenta solo hasta la tarifa de cada alumno. Si pagó de más, el excedente no se muestra y el saldo queda en cero.
                     </p>
                     <div className="admin-estadisticas-table-card">
                       <table className="admin-estadisticas-table">

@@ -14,6 +14,7 @@ const { DEFAULT_COLEGIO_ID, DEFAULT_SEDE_ID } = require('../utils/defaultColegio
 const { fechaMySQLLima } = require('../utils/fechaHoraLima');
 const { etiquetaSeguro } = require('../utils/seguroOpciones');
 const { joinStaticFs } = require('../utils/staticStorage');
+const { archivoPerfilDefecto, archivoApoderado } = require('../utils/fotoPerfilDefecto');
 
 function sha1Password(plain) {
   return crypto.createHash('sha1').update(String(plain), 'utf8').digest('hex');
@@ -348,7 +349,7 @@ router.post('/inscripcion-matricula', async (req, res) => {
         ALUMNO_DEFAULTS.distrito_nacimiento_id,
         sexoAl,
         emailAl,
-        ALUMNO_DEFAULTS.foto,
+        archivoPerfilDefecto('alumno', sexoAl),
         fechaIns,
         ALUMNO_DEFAULTS.observaciones,
         ALUMNO_DEFAULTS.nro_hermanos,
@@ -477,7 +478,7 @@ router.post('/inscripcion-matricula', async (req, res) => {
             fnAp,
             0,
             emailAp,
-            null,
+            archivoApoderado({ parentesco, nombres: nNom }),
             '',
           ]
         );
@@ -1200,6 +1201,108 @@ router.get('/inscripcion-matricula/con-firma', async (req, res) => {
   } catch (e) {
     console.error('GET inscripcion-matricula/con-firma', e);
     res.status(500).json({ error: e.message || 'No se pudo cargar el reporte' });
+  }
+});
+
+function montoTarifa(v) {
+  const n = Number(String(v ?? '').replace(',', '.'));
+  if (!Number.isFinite(n) || n < 0) return null;
+  return Math.round(n * 100) / 100;
+}
+
+router.get('/costos-generales', async (req, res) => {
+  try {
+    const { colegio_id } = req.user;
+    const rows = await query(
+      `SELECT id, descripcion, matricula, pension, tipo
+       FROM costos
+       WHERE colegio_id = ? AND UPPER(TRIM(COALESCE(tipo, ''))) = 'GENERAL'
+       ORDER BY descripcion ASC, id ASC`,
+      [colegio_id]
+    );
+    res.json({ costos: rows || [] });
+  } catch (e) {
+    console.error('GET costos-generales', e);
+    res.status(500).json({ error: 'No se pudo cargar la lista de tarifas' });
+  }
+});
+
+router.post('/costos-generales', async (req, res) => {
+  try {
+    const { colegio_id } = req.user;
+    const descripcion = String(req.body?.descripcion || '').trim().slice(0, 255);
+    const matricula = montoTarifa(req.body?.matricula);
+    const pension = montoTarifa(req.body?.pension);
+    if (!descripcion) return res.status(400).json({ error: 'Escriba el nombre de la tarifa' });
+    if (matricula == null || pension == null) return res.status(400).json({ error: 'Matrícula y pensión deben ser montos válidos' });
+    let result;
+    try {
+      result = await execute(
+        `INSERT INTO costos (colegio_id, descripcion, matricula, pension, agenda, tipo) VALUES (?, ?, ?, ?, 0, 'GENERAL')`,
+        [colegio_id, descripcion, matricula, pension]
+      );
+    } catch (e) {
+      result = await execute(
+        `INSERT INTO costos (colegio_id, descripcion, matricula, pension, tipo) VALUES (?, ?, ?, ?, 'GENERAL')`,
+        [colegio_id, descripcion, matricula, pension]
+      );
+    }
+    res.json({ id: result.insertId, descripcion, matricula, pension, tipo: 'GENERAL' });
+  } catch (e) {
+    console.error('POST costos-generales', e);
+    res.status(500).json({ error: 'No se pudo crear la tarifa' });
+  }
+});
+
+router.put('/costos-generales/:id', async (req, res) => {
+  try {
+    const { colegio_id } = req.user;
+    const id = parseInt(req.params.id, 10);
+    const descripcion = String(req.body?.descripcion || '').trim().slice(0, 255);
+    const matricula = montoTarifa(req.body?.matricula);
+    const pension = montoTarifa(req.body?.pension);
+    if (!id || !descripcion) return res.status(400).json({ error: 'Escriba el nombre de la tarifa' });
+    if (matricula == null || pension == null) return res.status(400).json({ error: 'Matrícula y pensión deben ser montos válidos' });
+    const [row] = await query(
+      `SELECT id FROM costos WHERE id = ? AND colegio_id = ? AND UPPER(TRIM(COALESCE(tipo, ''))) = 'GENERAL' LIMIT 1`,
+      [id, colegio_id]
+    );
+    if (!row) return res.status(404).json({ error: 'Esa tarifa no está en la lista' });
+    await execute(
+      `UPDATE costos SET descripcion = ?, matricula = ?, pension = ? WHERE id = ? AND colegio_id = ?`,
+      [descripcion, matricula, pension, id, colegio_id]
+    );
+    res.json({ id, descripcion, matricula, pension, tipo: 'GENERAL' });
+  } catch (e) {
+    console.error('PUT costos-generales', e);
+    res.status(500).json({ error: 'No se pudo guardar la tarifa' });
+  }
+});
+
+router.delete('/costos-generales/:id', async (req, res) => {
+  try {
+    const { colegio_id } = req.user;
+    const id = parseInt(req.params.id, 10);
+    if (!id) return res.status(400).json({ error: 'Tarifa no válida' });
+    const [row] = await query(
+      `SELECT id FROM costos WHERE id = ? AND colegio_id = ? AND UPPER(TRIM(COALESCE(tipo, ''))) = 'GENERAL' LIMIT 1`,
+      [id, colegio_id]
+    );
+    if (!row) return res.status(404).json({ error: 'Esa tarifa no está en la lista' });
+    const [uso] = await query(
+      `SELECT COUNT(*) AS n FROM matriculas WHERE costo_id = ? AND colegio_id = ?`,
+      [id, colegio_id]
+    );
+    if (parseInt(uso?.n, 10) > 0) {
+      return res.status(400).json({
+        error: 'Esta tarifa ya está en matrículas. Puede cambiar el nombre o el monto; no se elimina.',
+      });
+    }
+    await execute(`DELETE FROM costos WHERE id = ? AND colegio_id = ?`, [id, colegio_id]);
+    res.json({ ok: true });
+  } catch (e) {
+    console.error('DELETE costos-generales', e);
+    res.status(500).json({ error: 'No se pudo eliminar la tarifa' });
   }
 });
 

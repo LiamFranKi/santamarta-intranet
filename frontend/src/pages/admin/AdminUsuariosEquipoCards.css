@@ -12,7 +12,7 @@
   background: rgba(241, 245, 249, 0.9);
   padding: 0.12rem 0.4rem;
   border-radius: 6px;
-  color: #475569;
+  color: var(--sms-muted, #475569);
 }
 
 .admin-usu-cards-wrap {
@@ -21,16 +21,19 @@
 
 .admin-usu-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(220px, calc((100% - 3rem) / 4))), 1fr));
+  gap: 1rem;
   padding: 0.25rem 0 1rem;
 }
 
 .admin-usu-person-card {
   border-radius: 18px;
-  padding: 1.25rem 1.1rem 1.1rem;
-  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
-  border: 1px solid rgba(15, 23, 42, 0.06);
+  padding: 1rem 0.85rem 0.75rem;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-shadow: 0 5px 14px rgba(20, 83, 155, 0.12);
+  border: 1px solid var(--sms-line, #cee0f8);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -44,38 +47,71 @@
   transform: translateY(-2px);
 }
 
-.admin-usu-person-card--0 {
-  background: linear-gradient(160deg, #e8f4fc 0%, #dbeafe 100%);
-}
-.admin-usu-person-card--1 {
-  background: linear-gradient(160deg, #ecfdf5 0%, #d1fae5 100%);
-}
-.admin-usu-person-card--2 {
-  background: linear-gradient(160deg, #fff7ed 0%, #ffedd5 100%);
-}
-.admin-usu-person-card--3 {
-  background: linear-gradient(160deg, #f5f3ff 0%, #e9d5ff 100%);
-}
-.admin-usu-person-card--4 {
-  background: linear-gradient(160deg, #fefce8 0%, #fef08a2e 100%);
-}
-.admin-usu-person-card--5 {
-  background: linear-gradient(160deg, #fdf2f8 0%, #fbcfe855 100%);
-}
-.admin-usu-person-card--6 {
-  background: linear-gradient(160deg, #f0f9ff 0%, #bae6fd55 100%);
-}
-.admin-usu-person-card--7 {
-  background: linear-gradient(160deg, #f0fdf4 0%, #bbf7d055 100%);
+.admin-usu-person-card--0 { --person-accent: #0867df; }
+.admin-usu-person-card--1 { --person-accent: #f5bb08; }
+.admin-usu-person-card--2 { --person-accent: #10a73b; }
+.admin-usu-person-card--3 { --person-accent: #ec2855; }
+
+.admin-usu-person-card::before,
+.admin-usu-person-card::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
 }
 
+.admin-usu-person-card::before {
+  top: 0;
+  left: 0;
+  width: 6.5rem;
+  height: 1rem;
+  background: var(--person-accent);
+  clip-path: ellipse(100% 100% at 0 0);
+}
+
+.admin-usu-person-card::after {
+  bottom: 0;
+  right: 0;
+  width: 58%;
+  height: 28%;
+  background: linear-gradient(155deg, transparent, rgb(70 155 245 / 24%));
+  clip-path: ellipse(100% 100% at 100% 100%);
+}
+
+.admin-usu-person-status {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.18rem 0.45rem;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 0.67rem;
+  font-weight: 700;
+}
+
+.admin-usu-person-status::before {
+  content: '';
+  width: 0.36rem;
+  height: 0.36rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.admin-usu-person-status--inactive {
+  background: #fee2e2;
+  color: #991b1b;
+}
 .admin-usu-person-photo-wrap {
-  width: 140px;
-  height: 140px;
+  width: 94px;
+  height: 94px;
   border-radius: 50%;
   overflow: hidden;
   flex-shrink: 0;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.5rem;
   box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.85), 0 0 0 5px rgba(251, 191, 36, 0.35);
   background: #fff;
 }
@@ -100,13 +136,13 @@
 }
 
 .admin-usu-person-name {
-  margin: 0 0 0.35rem;
-  font-size: 1.05rem;
+  margin: 0 0 0.2rem;
+  font-size: 0.91rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--sms-text, #0e2348);
   line-height: 1.35;
   max-width: 100%;
-  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .admin-usu-person-meta {
@@ -118,16 +154,19 @@
 }
 
 .admin-usu-person-dni {
-  margin: 0 0 0.65rem;
-  font-size: 0.9rem;
-  color: #475569;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 0.35rem;
+  font-size: 0.78rem;
+  color: var(--sms-muted, #475569);
   font-weight: 600;
   letter-spacing: 0.02em;
 }
 
 .admin-usu-person-badge-wrap {
-  margin-bottom: 1rem;
-  min-height: 1.75rem;
+  margin-bottom: 0.65rem;
+  min-height: 1.4rem;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -137,7 +176,11 @@
 
 .admin-usu-person-card .admin-usu-actions-btn {
   width: 100%;
-  max-width: 220px;
+  min-width: 0;
+  min-height: 2rem;
+  gap: 0.35rem;
+  background: linear-gradient(135deg, #155ca9, #084581);
+  font-size: 0.76rem;
   margin-top: auto;
 }
 
@@ -149,9 +192,50 @@
   font-size: 1rem;
 }
 
-@media (max-width: 480px) {
+.admin-usu-person-dni svg,
+.admin-usu-person-card .admin-usu-actions-btn svg {
+  font-size: 1rem;
+}
+
+.admin-usu-person-badge-wrap :is(.admin-usu-badge, .admin-usu-badge-muted) {
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.admin-usu-person-badge-wrap .admin-usu-badge {
+  color: #17458f;
+  background: #e0ebff;
+}
+
+@media (max-width: 520px) {
+  .admin-usu-cards-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 148px), 1fr));
+    gap: 0.65rem;
+  }
+
+  .admin-usu-person-card {
+    padding: 2rem 0.55rem 0.65rem;
+  }
+
   .admin-usu-person-photo-wrap {
-    width: 120px;
-    height: 120px;
+    width: 78px;
+    height: 78px;
+  }
+
+  .admin-usu-person-card .admin-usu-actions-btn {
+    min-height: 44px;
+    padding-inline: 0.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-usu-person-card {
+    transition: none;
+  }
+
+  .admin-usu-person-card:hover {
+    transform: none;
   }
 }

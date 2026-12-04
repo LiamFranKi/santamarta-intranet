@@ -6,7 +6,7 @@
 -- INSTRUCCIONES:
 -- 1. Revisa y ajusta el valor de @colegio_id abajo (por defecto: 1)
 -- 2. Ejecuta este script completo en phpMyAdmin
--- 3. Todas las actividades se insertarán con lugar "Colegio Vanguard"
+-- 3. Todas las actividades se insertarán con lugar "Santa Marta"
 -- 4. El script evita duplicados automáticamente
 --
 -- ============================================================
@@ -15,7 +15,7 @@
 SET @colegio_id = 1;  -- ⚠️ CAMBIA ESTE VALOR SEGÚN TU BASE DE DATOS
 SET @usuario_id = (SELECT id FROM usuarios WHERE tipo IN ('ADMINISTRADOR', 'DOCENTE', 'DIRECTOR') AND estado = 'ACTIVO' AND colegio_id = @colegio_id LIMIT 1);
 SET @año = 2026;
-SET @lugar = 'Colegio Vanguard';
+SET @lugar = 'Santa Marta';
 
 -- Verificar que tenemos usuario_id
 SELECT IF(@usuario_id IS NULL, 'ERROR: No se encontró usuario válido', CONCAT('OK: Usuario ID = ', @usuario_id)) as verificacion;
@@ -45,11 +45,11 @@ WHERE NOT EXISTS (
 );
 
 INSERT INTO actividades (colegio_id, descripcion, lugar, detalles, fecha_inicio, fecha_fin, usuario_id)
-SELECT @colegio_id, "PRIMER DIA EN\nVANGUARD SCHOOLS", @lugar, "inicio", "2026-03-06 00:00:00", "2026-03-06 23:59:59", @usuario_id
+SELECT @colegio_id, "PRIMER DIA EN\nSANTA MARTA", @lugar, "inicio", "2026-03-06 00:00:00", "2026-03-06 23:59:59", @usuario_id
 WHERE NOT EXISTS (
     SELECT 1 FROM actividades 
     WHERE colegio_id = @colegio_id 
-    AND descripcion = "PRIMER DIA EN\nVANGUARD SCHOOLS" 
+    AND descripcion = "PRIMER DIA EN\nSANTA MARTA" 
     AND DATE(fecha_inicio) = DATE("2026-03-06 00:00:00") 
     AND DATE(fecha_fin) = DATE("2026-03-06 23:59:59")
 );
@@ -635,11 +635,11 @@ WHERE NOT EXISTS (
 );
 
 INSERT INTO actividades (colegio_id, descripcion, lugar, detalles, fecha_inicio, fecha_fin, usuario_id)
-SELECT @colegio_id, "INAGURACIÓN\nOLIMPIADAS\nVANGUARDINAS", @lugar, "evento", "2026-07-04 00:00:00", "2026-07-04 23:59:59", @usuario_id
+SELECT @colegio_id, "INAUGURACIÓN\nOLIMPIADAS\nSANTA MARTA", @lugar, "evento", "2026-07-04 00:00:00", "2026-07-04 23:59:59", @usuario_id
 WHERE NOT EXISTS (
     SELECT 1 FROM actividades 
     WHERE colegio_id = @colegio_id 
-    AND descripcion = "INAGURACIÓN\nOLIMPIADAS\nVANGUARDINAS" 
+    AND descripcion = "INAUGURACIÓN\nOLIMPIADAS\nSANTA MARTA" 
     AND DATE(fecha_inicio) = DATE("2026-07-04 00:00:00") 
     AND DATE(fecha_fin) = DATE("2026-07-04 23:59:59")
 );
@@ -1075,11 +1075,11 @@ WHERE NOT EXISTS (
 );
 
 INSERT INTO actividades (colegio_id, descripcion, lugar, detalles, fecha_inicio, fecha_fin, usuario_id)
-SELECT @colegio_id, "OLIMPIADAS VANGUARD", @lugar, "evento", "2026-09-26 00:00:00", "2026-09-26 23:59:59", @usuario_id
+SELECT @colegio_id, "OLIMPIADAS SANTA MARTA", @lugar, "evento", "2026-09-26 00:00:00", "2026-09-26 23:59:59", @usuario_id
 WHERE NOT EXISTS (
     SELECT 1 FROM actividades 
     WHERE colegio_id = @colegio_id 
-    AND descripcion = "OLIMPIADAS VANGUARD" 
+    AND descripcion = "OLIMPIADAS SANTA MARTA" 
     AND DATE(fecha_inicio) = DATE("2026-09-26 00:00:00") 
     AND DATE(fecha_fin) = DATE("2026-09-26 23:59:59")
 );
@@ -1245,11 +1245,11 @@ WHERE NOT EXISTS (
 );
 
 INSERT INTO actividades (colegio_id, descripcion, lugar, detalles, fecha_inicio, fecha_fin, usuario_id)
-SELECT @colegio_id, "ANIVERSARIO\nVANGUARD INICIAL-\nPRIMARIA Y SECUNDARIA", @lugar, "evento", "2026-11-14 00:00:00", "2026-11-14 23:59:59", @usuario_id
+SELECT @colegio_id, "ANIVERSARIO\nSANTA MARTA INICIAL-\nPRIMARIA Y SECUNDARIA", @lugar, "evento", "2026-11-14 00:00:00", "2026-11-14 23:59:59", @usuario_id
 WHERE NOT EXISTS (
     SELECT 1 FROM actividades 
     WHERE colegio_id = @colegio_id 
-    AND descripcion = "ANIVERSARIO\nVANGUARD INICIAL-\nPRIMARIA Y SECUNDARIA" 
+    AND descripcion = "ANIVERSARIO\nSANTA MARTA INICIAL-\nPRIMARIA Y SECUNDARIA" 
     AND DATE(fecha_inicio) = DATE("2026-11-14 00:00:00") 
     AND DATE(fecha_fin) = DATE("2026-11-14 23:59:59")
 );

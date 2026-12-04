@@ -640,6 +640,7 @@ export default function NuevaMatriculaAlumnoExistenteModal({
                           </option>
                         ))}
                       </select>
+                      <small>Esta lista se arma en Configuración → Pagos, en «Tarifas del colegio».</small>
                     </div>
                   </div>
                 )}

@@ -14,13 +14,13 @@ async function cargar() {
     .get('/colegio/1')
     .then(({ data }) => {
       cache = {
-        titulo: String(data?.nombre_intranet || data?.nombre || 'Vanguard Schools').trim() || 'Vanguard Schools',
-        marca: String(data?.texto_intranet || '').trim() || 'VanguardNet',
+        titulo: String(data?.nombre_intranet || data?.nombre || 'Santa Marta Schools').trim() || 'Santa Marta Schools',
+        marca: String(data?.texto_intranet || '').trim() || 'SantaMartaNet',
       };
       return cache;
     })
     .catch(() => {
-      cache = { titulo: 'Vanguard Schools', marca: 'VanguardNet' };
+      cache = { titulo: 'Santa Marta Schools', marca: 'SantaMartaNet' };
       return cache;
     })
     .finally(() => {

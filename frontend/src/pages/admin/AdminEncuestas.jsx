@@ -1,3 +1,4 @@
+import BannerPollOutlined from '@mui/icons-material/PollOutlined';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -72,6 +73,7 @@ export default function AdminEncuestas() {
     <DashboardLayout>
       <div className="admin-encuestas-wrap">
         <div className="admin-encuestas-hero">
+          <span className="sms-banner-icon sms-banner-icon--added" aria-hidden="true"><BannerPollOutlined /></span>
           <h1>Encuestas</h1>
           <p>
             Crea encuestas con varias audiencias, tipos de pregunta (marcar, lista, texto, escala) y revisa estadísticas

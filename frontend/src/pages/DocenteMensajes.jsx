@@ -1,3 +1,4 @@
+import BannerChatBubbleOutline from '@mui/icons-material/ChatBubbleOutline';
 import React, { useState, useEffect, useCallback } from 'react';
 import { getPublicStaticBaseUrl, urlDeEsteColegio } from '../utils/staticUrl';
 import { createPortal } from 'react-dom';
@@ -801,8 +802,11 @@ function DocenteMensajes() {
     <DashboardLayout>
       <div className="docente-mensajes">
         <header className="msg-hero">
-          <div className="msg-hero-icon" aria-hidden="true">
-            ✉
+          <div className="msg-hero-icon sms-banner-icon-host" aria-hidden="true">
+            <span className="sms-banner-icon" aria-hidden="true"><BannerChatBubbleOutline /></span>
+            <span className="sms-banner-icon-legacy">
+              ✉
+            </span>
           </div>
           <div className="msg-hero-text">
             <h1>Mensajes</h1>

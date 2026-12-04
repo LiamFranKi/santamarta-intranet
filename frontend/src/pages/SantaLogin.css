@@ -1,0 +1,383 @@
+.santa-login {
+  --santa-campus: url('./santa-login/campus-dia.jpg');
+  --santa-photo-height: clamp(320px, 72svh, 620px);
+  --santa-photo-fade: clamp(60px, 12svh, 105px);
+  --santa-heading: #0c1d48;
+  --santa-text: #384563;
+  --santa-field: #fff9;
+  --santa-border: #b6c3da;
+  --santa-accent: #064594;
+  --santa-card: linear-gradient(150deg, #fff 8%, #f7faff 62%, #e7effd 100%);
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 16px clamp(16px, 5vw, 96px) 30px;
+  background: #0b437e linear-gradient(135deg, #1a70b7, #0b437e 72%, #072a57);
+  color: var(--santa-heading);
+  font-family: system-ui, sans-serif;
+}
+
+.santa-login[data-theme='night'] {
+  --santa-campus: url('./santa-login/campus-noche.jpg');
+  --santa-heading: #f4f8ff;
+  --santa-text: #d2dff6;
+  --santa-field: #091a36bb;
+  --santa-border: #5b759b;
+  --santa-accent: #afceff;
+  --santa-card: linear-gradient(150deg, #142a4b, #0b1d39 68%, #102a50);
+  color-scheme: dark;
+}
+
+.santa-login::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 22% 0 0;
+  background-image: linear-gradient(155deg, #052c60b8, #072e6210 65%), var(--santa-campus);
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  background-size: 100% 100%, auto var(--santa-photo-height);
+  mask-image:
+    linear-gradient(to right, #000 78%, transparent),
+    linear-gradient(to top, #000 calc(var(--santa-photo-height) - var(--santa-photo-fade)), transparent var(--santa-photo-height));
+  mask-composite: intersect;
+}
+
+.santa-login__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, min(38vw, 450px));
+  grid-template-rows: auto 1fr;
+  align-items: center;
+  gap: 12px clamp(20px, 3vw, 56px);
+  min-height: calc(100svh - 46px);
+  width: 100%;
+  max-width: 1370px;
+  margin-inline: auto;
+}
+
+.santa-login__intro {
+  color: white;
+  align-self: start;
+  padding-top: clamp(24px, 8svh, 92px);
+  text-shadow: 0 2px 18px #052652b0;
+}
+
+.santa-login__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 10px;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  font-size: clamp(.69rem, .98vw, .9rem);
+  font-weight: 700;
+}
+
+.santa-login__eyebrow::before {
+  content: '';
+  width: 34px;
+  height: 4px;
+  background: #ffcf13;
+}
+
+.santa-login__intro h1 {
+  margin: 0;
+  font-size: clamp(1.95rem, 3.35vw, 3.85rem);
+  line-height: .99;
+  letter-spacing: -.045em;
+  font-weight: 850;
+}
+
+.santa-login__intro h1 span {
+  display: block;
+  color: #ffcf13;
+  font-style: italic;
+}
+
+.santa-login__description {
+  margin: 11px 0 14px;
+  font-size: clamp(.95rem, 1.4vw, 1.48rem);
+  line-height: 1.24;
+}
+
+.santa-login__levels {
+  display: inline-flex;
+  padding: 6px 12px;
+  font-size: .9rem;
+  gap: 12px;
+  border: 1px solid #c8e1ffbd;
+  border-radius: 28px;
+  background: #064283a6;
+}
+
+.santa-login__levels span {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  font-weight: 650;
+}
+
+.santa-login__levels span + span {
+  padding-left: 12px;
+  border-left: 1px solid #c8e1ffbd;
+}
+
+.santa-login__theme,
+.santa-login__field button {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.santa-login__theme {
+  grid-column: 2;
+  justify-self: center;
+  z-index: 1;
+  width: 48px;
+  height: 44px;
+  border: 1px solid #d4e5ff;
+  border-radius: 30px;
+  background: #082f73;
+  color: white;
+}
+
+.santa-login__theme svg { font-size: 22px; }
+
+.santa-login__card {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: clamp(24px, 2.25vw, 40px) clamp(16px, 2vw, 32px) clamp(44px, 4vw, 72px);
+  border: 3px solid #f9fcff;
+  border-radius: clamp(20px, 2vw, 34px);
+  background: var(--santa-card);
+  box-shadow: 0 14px 45px #0626524a;
+}
+
+.santa-login[data-theme='night'] .santa-login__card { border-color: #6e91bd; }
+
+.santa-login__brand {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.santa-login__brand img {
+  display: block;
+  width: min(100%, 280px);
+  height: clamp(86px, 9vw, 118px);
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.santa-login__brand p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 7px 0 0;
+  letter-spacing: .02em;
+  font-size: clamp(.9rem, 1.1vw, 1.05rem);
+  font-weight: 800;
+  color: var(--santa-heading, var(--santa-text));
+}
+
+.santa-login__brand p::before,
+.santa-login__brand p::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--santa-border);
+}
+
+.santa-login__card h2 {
+  margin: 0;
+  font-size: clamp(1.35rem, 1.8vw, 1.85rem);
+  letter-spacing: -.045em;
+  line-height: 1.12;
+  text-align: center;
+}
+
+.santa-login__subtitle {
+  margin: 7px 0 21px;
+  font-size: .9rem;
+  color: var(--santa-text);
+  text-align: center;
+}
+
+.santa-login__form {
+  display: grid;
+  gap: 13px;
+}
+
+.santa-login__field {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 51px;
+  padding: 0 14px;
+  gap: 12px;
+  color: var(--santa-accent);
+  border: 1px solid var(--santa-border);
+  border-radius: 14px;
+  background: var(--santa-field);
+}
+
+.santa-login__field:focus-within {
+  border-color: var(--santa-accent);
+  box-shadow: 0 0 0 2px var(--santa-accent);
+}
+
+.santa-login__field input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 49px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--santa-heading);
+  font: inherit;
+}
+
+.santa-login__field input::placeholder { color: var(--santa-text); opacity: 1; }
+
+.santa-login__field button {
+  width: 40px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--santa-text);
+}
+
+.santa-login__help {
+  color: var(--santa-accent);
+  text-align: center;
+  font-size: .88rem;
+}
+
+.santa-login__help summary {
+  display: list-item;
+  width: fit-content;
+  margin-inline: auto;
+  list-style-position: inside;
+  cursor: pointer;
+}
+.santa-login__help p, .santa-login__status { margin: 6px 0 0; color: var(--santa-text); text-align: center; }
+.santa-login__status { font-size: .85rem; }
+.santa-login__status a { color: var(--santa-accent); }
+
+.santa-login__submit {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+  margin-top: 4px;
+  padding: 10px;
+  border: 0;
+  border-radius: 18px;
+  background: linear-gradient(155deg, #006df8, #04388d 78%, #09265b);
+  box-shadow: 0 4px 10px #014ab32b;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 750;
+}
+
+.santa-login__submit:hover:not(:disabled) { filter: brightness(1.1); }
+.santa-login__submit:disabled { opacity: .75; cursor: wait; }
+
+.santa-login :is(button, summary, a):focus-visible {
+  outline: 2px solid #eeaa00;
+  outline-offset: 3px;
+}
+
+.santa-login__card::after,
+.santa-login__ribbon {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: auto 0 0;
+  height: clamp(24px, 3.5vw, 48px);
+  background: url('./santa-login/ondas.svg') center bottom / 100% 100% no-repeat;
+}
+
+.santa-login__ribbon {
+  height: clamp(17px, 3vw, 44px);
+  transform: scaleX(-1);
+}
+
+@media (max-width: 760px) {
+  .santa-login {
+    --santa-photo-height: clamp(160px, 33svh, 260px);
+    --santa-photo-fade: 48px;
+    padding: 12px 14px 28px;
+  }
+  .santa-login::before {
+    inset: 0 0 auto;
+    height: clamp(235px, 45svh, 350px);
+    mask-image:
+      linear-gradient(#000 76%, transparent),
+      linear-gradient(to top, #000 calc(var(--santa-photo-height) - var(--santa-photo-fade)), transparent var(--santa-photo-height));
+    background-image: linear-gradient(180deg, #07346faa, #061b4433), var(--santa-campus);
+    background-position: center, right bottom;
+    background-size: 100% 100%, auto var(--santa-photo-height);
+  }
+  .santa-login__layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    align-content: start;
+    gap: 10px;
+    min-height: calc(100svh - 40px);
+  }
+  .santa-login__intro { padding: 0; text-align: center; }
+  .santa-login__eyebrow { justify-content: center; margin-bottom: 6px; }
+  .santa-login__intro h1 br { display: none; }
+  .santa-login__description { margin: 6px 0 8px; }
+  .santa-login__theme { grid-column: 1; }
+  .santa-login__card {
+    width: min(100%, 390px);
+    margin-inline: auto;
+    padding-top: 21px;
+    padding-bottom: 40px;
+  }
+  .santa-login__brand { margin-bottom: 18px; }
+  .santa-login__subtitle { margin-bottom: 16px; }
+  .santa-login__form { gap: 10px; }
+}
+
+
+.santa-login__wordmark {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(8px, 1vw, 16px);
+  color: var(--santa-heading);
+}
+
+.santa-login__wordmark img {
+  width: clamp(42px, 4vw, 66px);
+  margin: 0;
+}
+
+.santa-login__wordmark strong {
+  font-size: clamp(1.28rem, 1.7vw, 1.82rem);
+  letter-spacing: -.06em;
+  line-height: .99;
+  text-align: left;
+}
+
+.santa-login__wordmark span {
+  display: block;
+  padding-left: 3px;
+  font-size: .86em;
+  font-weight: 450;
+  letter-spacing: .23em;
+}

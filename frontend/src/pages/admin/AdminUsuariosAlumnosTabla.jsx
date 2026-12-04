@@ -1,3 +1,4 @@
+import BannerSchoolOutlined from '@mui/icons-material/SchoolOutlined';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { QRCodeSVG } from 'qrcode.react';
@@ -18,6 +19,7 @@ import {
   mensajeErrorGuardar,
   payloadAlumnoEdit,
 } from '../../utils/adminUsuariosAlumnoGuardar';
+import CarnetQrPersonalModal from '../../components/admin/CarnetQrPersonalModal';
 import './AdminUsuarios.css';
 
 /**
@@ -86,6 +88,7 @@ export default function AdminUsuariosAlumnosTabla() {
   const [menuAnchorRect, setMenuAnchorRect] = useState(null);
   const menuPortalRef = useRef(null);
   const [menuRow, setMenuRow] = useState(null);
+  const [modalCarnet, setModalCarnet] = useState(null);
 
   const [modalCreate, setModalCreate] = useState(false);
   const [modalEdit, setModalEdit] = useState(null);
@@ -684,8 +687,11 @@ export default function AdminUsuariosAlumnosTabla() {
   return (
     <div className="admin-usu-wrap" onClick={cerrarMenus}>
       <div className="admin-usu-header">
-        <div className="admin-usu-header-icon" aria-hidden="true">
-          🎓
+        <div className="admin-usu-header-icon sms-banner-icon-host" aria-hidden="true">
+          <span className="sms-banner-icon" aria-hidden="true"><BannerSchoolOutlined /></span>
+          <span className="sms-banner-icon-legacy">
+            🎓
+          </span>
         </div>
         <div className="admin-usu-header-text">
           <h1>Alumnos</h1>
@@ -782,6 +788,15 @@ export default function AdminUsuariosAlumnosTabla() {
         </div>
       </div>
 
+      {modalCarnet && (
+        <CarnetQrPersonalModal
+          key={modalCarnet.id}
+          persona={modalCarnet}
+          perfil="alumno"
+          onClose={() => setModalCarnet(null)}
+        />
+      )}
+
       {openMenu && menuRow && createPortal(
         <div
           ref={menuPortalRef}
@@ -791,6 +806,9 @@ export default function AdminUsuariosAlumnosTabla() {
         >
           <button type="button" onClick={() => { verInfo(menuRow); cerrarMenus(); }}>
             ℹ️ Ver Información
+          </button>
+          <button type="button" onClick={() => { setModalCarnet(menuRow); cerrarMenus(); }}>
+            📱 Carnet QR
           </button>
           <button type="button" onClick={() => { abrirModalMensaje(menuRow); cerrarMenus(); }}>
             ✉️ Enviar Mensaje

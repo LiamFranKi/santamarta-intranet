@@ -1,8 +1,8 @@
 module.exports = {
   apps: [{
-    name: 'intranet2026-backend',
+    name: 'santamarta-backend',
     script: './backend/server.js',
-    cwd: '/home/vanguard/intranet2026',
+    cwd: '/home/vanguard/santamarta',
     instances: 1,
     exec_mode: 'fork',
     env: {

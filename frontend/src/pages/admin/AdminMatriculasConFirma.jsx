@@ -1,3 +1,4 @@
+import BannerAssignmentOutlined from '@mui/icons-material/AssignmentOutlined';
 import React, { useEffect, useMemo, useState } from 'react';
 import api from '../../services/api';
 
@@ -141,8 +142,11 @@ export default function AdminMatriculasConFirma() {
   return (
     <div className="admin-mat-page admin-mat-firma-page">
       <header className="admin-mat-hero admin-mat-hero--banner">
-        <div className="admin-mat-hero-icon" aria-hidden="true">
-          ✒️
+        <div className="admin-mat-hero-icon sms-banner-icon-host" aria-hidden="true">
+          <span className="sms-banner-icon" aria-hidden="true"><BannerAssignmentOutlined /></span>
+          <span className="sms-banner-icon-legacy">
+            ✒️
+          </span>
         </div>
         <div className="admin-mat-hero-intro">
           <p className="admin-mat-kicker">Administración · Matrículas</p>

@@ -62,7 +62,7 @@ function sortAlumnosByApellido(list) {
  */
 export default function EventoPublicoAsistencia() {
   const { token } = useParams();
-  const [marcaColegio, setMarcaColegio] = useState('Vanguard Schools');
+  const [marcaColegio, setMarcaColegio] = useState('Santa Marta Schools');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [evento, setEvento] = useState(null);

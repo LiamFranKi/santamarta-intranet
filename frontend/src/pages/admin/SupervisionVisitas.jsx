@@ -1,3 +1,4 @@
+import BannerVisibilityOutlined from '@mui/icons-material/VisibilityOutlined';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import Swal from 'sweetalert2';
@@ -273,6 +274,7 @@ function FormularioVisita({ onCancel, onCreada }) {
   return (
     <div className="reuniones-page" style={{ maxWidth: 720 }}>
       <div className="re-hero">
+        <span className="sms-banner-icon sms-banner-icon--added" aria-hidden="true"><BannerVisibilityOutlined /></span>
         <div>
           <h1>Nueva supervisión</h1>
           <p>Se crea como aviso: las personas elegidas reciben notificación y lo ven en el calendario.</p>
@@ -465,6 +467,7 @@ function DetalleVisita({ pack, setPack, onVolver }) {
   return (
     <div className="reuniones-page" style={{ maxWidth: 860 }}>
       <div className="re-hero">
+        <span className="sms-banner-icon sms-banner-icon--added" aria-hidden="true"><BannerVisibilityOutlined /></span>
         <div>
           <h1>{v.titulo}</h1>
           <p>

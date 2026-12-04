@@ -27,7 +27,7 @@ const PLACEHOLDERS_AYUDA = [
 const FOOTER_COLEGIO = {
   direccion: 'Jr. Toribio de Luzuriaga Mz F lote 18 y 19 - SMP.',
   telefonos: 'Tel: 045 502 100 / 022 084 833',
-  email: 'admin@vanguardschools.edu.pe',
+  email: 'admin@santamartaschools.com',
 };
 
 function escapeHtml(s) {
@@ -105,13 +105,13 @@ function marcoEmailHtml({
   camposHtml = '',
   cuerpoExtraHtml = '',
   notaPie = '',
-  colegioNombre = 'Vanguard Schools',
+  colegioNombre = 'Santa Marta Schools',
   anioCopyright = new Date().getFullYear(),
   logoUrl = '',
   footer,
 } = {}) {
   const logo = logoUrl || `${getPublicStaticBaseUrl()}/assets/logos/logo.png`;
-  const nombrePie = escapeHtml(colegioNombre || 'Vanguard Schools');
+  const nombrePie = escapeHtml(colegioNombre || 'Santa Marta Schools');
   const sub = String(subtitulo || '').trim();
   const nota = String(notaPie || '').trim();
 
@@ -227,7 +227,7 @@ function buildVarsEmail(ctx) {
     nivel_grado_subtitulo: nivelGrado,
     anio_matricula: String(ctx.anioMatricula || ''),
     fecha_registro: ctx.fechaRegistro || '',
-    colegio: ctx.colegioNombre || 'Vanguard Schools',
+    colegio: ctx.colegioNombre || 'Santa Marta Schools',
     seguro: etiquetaSeguro(ctx.alumno.seguro_id),
     email_apoderado: emailAp,
     telefono_apoderado: ctx.apoderado.telefono_celular || '',
@@ -331,7 +331,7 @@ async function enviarEmailsMatriculaOnline({
 }) {
   const vars = buildVarsEmail(ctx);
   const identidad = await leerIdentidadColegio(1);
-  const colegioNombre = identidad.titulo || config.remitente_emails || vars.colegio || 'Vanguard Schools';
+  const colegioNombre = identidad.titulo || config.remitente_emails || vars.colegio || 'Santa Marta Schools';
   const subtitulo = vars.nivel_grado_subtitulo || vars.nivel_grado;
   const resultados = { apoderado: null, internos: [] };
   const logoUrl = await logoEmailUrl();

@@ -1,5 +1,5 @@
 -- PDFs de referencia en contexto del examen (Herramientas / Exámenes)
--- Ejecutar UNA VEZ en vanguard_intranet.
+-- Ejecutar UNA VEZ en santamarta.
 
 ALTER TABLE herramientas_examenes
   ADD COLUMN bloque_archivos_json JSON NULL

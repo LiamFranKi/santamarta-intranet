@@ -1,4 +1,4 @@
--- Banner principal de la portada (foto grande al abrir vanguardschools.com).
+-- Banner principal de la portada.
 -- phpMyAdmin → SQL → pegar y Continuar.
 
 SET NAMES utf8mb4;

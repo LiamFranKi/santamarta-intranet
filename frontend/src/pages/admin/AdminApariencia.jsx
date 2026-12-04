@@ -21,7 +21,7 @@ const WEBS = [
   { id: 'editorial', nombre: 'Editorial', texto: 'Logo al centro, menú debajo y un banner más bajo.' },
   { id: 'tarjetas', nombre: 'Tarjetas', texto: 'El banner queda dentro de un marco, con el menú arriba.' },
   { id: 'sobrio', nombre: 'Sobrio', texto: 'Menú compacto y un banner corto, con más texto a la vista.' },
-  { id: 'bilingue', nombre: 'Bilingüe', texto: 'La portada de Santa Marta: una página en español e inglés. No la uses en Vanguard.' },
+  { id: 'bilingue', nombre: 'Bilingüe', texto: 'La portada de Santa Marta Schools: una página en español e inglés.' },
 ];
 
 const VACIO = {
@@ -357,7 +357,7 @@ export default function AdminApariencia() {
           />
           <small>
             Es el texto de la pestaña de la página web. Si escribes una frase, sale exactamente esa.
-            Si lo dejas vacío, sale el Título / Nombre del Colegio. En Vanguard, vacío, sigue la frase de siempre.
+            Si lo dejas vacío, sale el Título / Nombre del Colegio.
           </small>
         </div>
 
@@ -369,7 +369,7 @@ export default function AdminApariencia() {
               type="text"
               maxLength={140}
               value={datos.web_lema}
-              placeholder="A la vanguardia"
+              placeholder="Santa Marta School"
               onChange={(e) => setDatos((p) => ({ ...p, web_lema: e.target.value }))}
             />
           </div>
@@ -386,7 +386,7 @@ export default function AdminApariencia() {
         </div>
         <small>
           Es la línea chica debajo del nombre, en el menú de la página web. El segundo recuadro sale en verde.
-          Si los dos quedan vacíos, Vanguard sigue con «A la vanguardia de la tecnología» y el otro colegio no muestra frase.
+          Si los dos quedan vacíos, la página no muestra esa frase.
         </small>
 
         <h3 className="ap-titulo">Botón Intranet de la página web</h3>
@@ -399,8 +399,7 @@ export default function AdminApariencia() {
             onChange={(e) => setDatos((p) => ({ ...p, web_intranet_url: e.target.value }))}
           />
           <small>
-            El botón Intranet de la página abre esta dirección. En Santa Marta es http://89.117.52.9:8080.
-            Si el recuadro está vacío, la web de Vanguard sigue yendo a su intranet de siempre.
+            El botón Intranet de la página abre esta dirección. Si queda vacío, el botón no apunta a otra intranet.
           </small>
         </div>
 

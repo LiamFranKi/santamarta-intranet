@@ -1,0 +1,812 @@
+/* El diseño se aplica dentro del área de trabajo del Administrador. */
+.sms-admin-shell .dashboard-main {
+  min-width: 0;
+  background: var(--sms-bg);
+}
+
+.sms-admin-page .dashboard-main {
+  --sms-page-soft: var(--sms-bg);
+  --sms-page-heading: linear-gradient(115deg, #173f43, #275d4d);
+  --sms-page-heading-line: #3b7866;
+  --sms-banner-icon-size: clamp(38px, 5vw, 52px);
+  --sms-banner-icon-inset: clamp(12px, 2vw, 24px);
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--sms-text);
+}
+
+.sms-admin-page[data-sms-theme='night'] .dashboard-main {
+  --sms-page-heading: linear-gradient(115deg, #102e56, #1a5694);
+  --sms-page-heading-line: #24598f;
+}
+
+/* Las acciones principales y las selecciones comparten el azul del administrador. */
+:is(
+  .sms-admin-shell .dashboard-main,
+  body:has(.sms-admin-shell) :is(.MuiDialog-root, .modal-mensaje-container, .admin-evento-modal, .swal2-popup)
+) :is(button, a, [role='tab'], [role='button']):is(
+  .btn-primary, .btn-submit-card, .btn-save, .btn-change-password, .btn-add,
+  .btn-nuevo-item, .btn-crear-actividad, .btn-enviar-conexion, .btn-responder-mensaje,
+  .foto-upload-btn, .msg-btn-nuevo, .hex-disp-btn-go, .admin-enc-add-preg-btn,
+  .admin-usu-btn-search, .admin-usu-btn-new, .admin-conexiones-btn-nuevo,
+  .admin-publicaciones-btn, .admin-ind-btn-nueva, .admin-sup-btn-nuevo,
+  .admin-mat-btn--context, .admin-pagos-imprimir-confirm-btn--ok,
+  .psi-pend-btn-abrir, .psi-reu-btn-pdf, .psi-btn-mensaje-psicologa,
+  .admin-avatares-btn.primary, .cneb-btn.primary,
+  [class$='-btn-primary'], [class*='-btn-primary '],
+  [class$='-btn--primary'], [class*='-btn--primary '],
+  [class$='-btn-primario'], [class*='-btn-primario '],
+  .MuiButton-containedPrimary, .MuiButton-containedSecondary, .MuiButton-containedInfo,
+  .swal2-confirm, .modal-mensaje-container button[type='submit'],
+  .docente-actividades button[type='submit'], .docente-comunicados .page-header button
+):not(:disabled, [aria-disabled='true'], .Mui-disabled) {
+  background: var(--sms-page-action) !important;
+  border-color: var(--sms-page-action-line) !important;
+  color: #fff !important;
+}
+
+.sms-admin-shell .dashboard-main :is(button, a, [role='tab'], [role='button']):is(
+  [aria-selected='true'], [aria-current='page'], .MuiPaginationItem-root.Mui-selected,
+  .MuiToggleButton-root.Mui-selected,
+  [class*='-tab'].is-active, [class*='-tab'].is-on, [class*='-tab'].active,
+  [class*='-tab--active'], [class*='-tab--selected'],
+  .cneb-nivel-switch button.is-active, .cneb-edad-switch button.is-active,
+  .cneb-seg button.is-active, .cneb-subtabs button.is-active, .cneb-area-btn.is-active,
+  .cneb-seccion-head .cneb-btn.is-active, .admin-mat-costo-modo-btn.is-active,
+  .admin-deudores-segment button.is-active, .art-ciclo-btn.active, .sgoi-seg-btn.active,
+  .pe-caja-list button.active, .admin-cf-page-btn.is-active, .admin-notif-envio-icon-btn.is-selected,
+  .re-tabs button.active, .admin-mat-tabs button.is-active,
+  [role='tab'].Mui-selected
+):not(:disabled, [aria-disabled='true'], .Mui-disabled) {
+  background: var(--sms-page-action) !important;
+  border-color: var(--sms-page-action-line) !important;
+  color: #fff !important;
+  box-shadow: 0 2px 6px rgb(8 70 164 / 24%) !important;
+
+  :is(svg, small, [class$='-nombre'], [class$='-abr']) {
+    color: inherit !important;
+  }
+}
+
+.sms-admin-shell .dashboard-main :is(
+  .MuiButton-outlinedPrimary, .MuiButton-outlinedSecondary, .MuiButton-outlinedInfo,
+  .MuiButton-textPrimary, .MuiButton-textSecondary, .MuiButton-textInfo,
+  .btn-adjuntar-archivo
+):not(:disabled, .Mui-disabled) {
+  background: var(--sms-surface) !important;
+  color: var(--sms-link) !important;
+  border-color: currentColor !important;
+}
+
+.sms-admin-shell .dashboard-main .MuiTabs-indicator {
+  background: var(--sms-page-action-line);
+}
+
+.sms-admin-shell .dashboard-main :is(
+  .hex-exam-admin-tabs, .pe-tabs, .rs-tabs, .config-tabs,
+  .re-tabs, .fia-tabs, .msg-tabs, .admin-mat-tabs, .cneb-tabs
+) {
+  background: var(--sms-bg);
+  border-color: var(--sms-line);
+}
+
+.sms-admin-shell .dashboard-main :is(
+  .hex-exam-admin-tab, .pe-tab, .rs-tab, .config-tab, .cond-cat-tab,
+  .hg-tab, .admin-sup-tab, .admin-config-cumpleanos__tab
+):not(.active, .is-active, .is-on, [class*='-tab--active'], :disabled) {
+  background: var(--sms-surface);
+  border-color: var(--sms-line);
+  color: var(--sms-link);
+}
+
+.sms-admin-shell .dashboard-main :is(
+  .hex-exam-admin-tab, .pe-tab, .rs-tab, .config-tab, .cond-cat-tab,
+  .hg-tab, .admin-sup-tab, .admin-config-cumpleanos__tab
+):not(.active, .is-active, .is-on, [class*='-tab--active'], :disabled):hover {
+  border-color: var(--sms-page-action-line);
+  color: var(--sms-link);
+  box-shadow: inset 0 0 0 1px var(--sms-page-action-line);
+}
+
+.sms-banner-icon,
+.sms-banner-title,
+.sms-admin-page .dashboard-main .sms-banner-icon-legacy {
+  display: none;
+}
+
+.sms-admin-page .sms-banner-title,
+.sms-banner-icon-legacy {
+  display: contents;
+}
+
+.sms-admin-page .dashboard-main .sms-banner-icon-host {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: var(--sms-banner-icon-size);
+  height: var(--sms-banner-icon-size);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.sms-admin-page .dashboard-main .sms-banner-icon {
+  display: inline-grid;
+  place-items: center;
+  width: var(--sms-banner-icon-size);
+  height: var(--sms-banner-icon-size);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 20%);
+  color: #fff;
+}
+
+.sms-admin-page .dashboard-main .sms-banner-icon > svg {
+  width: 58%;
+  height: 58%;
+  color: inherit;
+}
+
+.sms-admin-page .dashboard-main :has(> .sms-banner-icon--added) {
+  position: relative;
+  min-height: calc(var(--sms-banner-icon-size) + 2 * var(--sms-banner-icon-inset));
+  padding-inline-start: calc(var(--sms-banner-icon-inset) + var(--sms-banner-icon-size) + 12px);
+}
+
+.sms-admin-page .dashboard-main .sms-banner-icon--added {
+  position: absolute;
+  inset-block-start: var(--sms-banner-icon-inset);
+  inset-inline-start: var(--sms-banner-icon-inset);
+  z-index: 1;
+}
+
+.sms-admin-page .dashboard-main :is(button, input, select, textarea) {
+  font-family: inherit;
+}
+
+/* Cabeceras de módulos con una sola paleta institucional. */
+.sms-admin-page .dashboard-main :is(
+  .perfil-hero, .inst-hero, .admin-mat-hero--banner, .admin-aca-hero,
+  .admin-avatares-hero, .cneb-hero, .cond-cat-hero, .admin-ind-hero,
+  .config-hero, .admin-elcc-hero--banner, .admin-encuestas-hero,
+  .hg-hero, .modulos-hero, .psi-hero--banner, .rs-hero,
+  .admin-deudores-hero, .rg-hero, .admin-notas-hero, .art-hero,
+  .admin-sup-hero, .admin-tz-hero, .apertura-hero, .sgoi-hero,
+  .admin-usu-header, .dg-hero, .hex-exam-hero, .hex-exam-realizar-hero,
+  .admin-enc-editor-hero, .admin-enc-stat-hero, .pe-header, .msg-hero,
+  .voc-hero, .fia-hero--banner, .re-hero, .psi-exp-header, .aula-virtual-header,
+  .admin-elcc-panel-hero
+) {
+  background: var(--sms-page-heading);
+  border: 1px solid var(--sms-page-heading-line);
+  border-radius: 18px;
+  box-shadow: var(--sms-shadow);
+  color: #fff;
+}
+
+.sms-admin-page .dashboard-main :is(
+  .perfil-hero, .inst-hero, .admin-mat-hero--banner, .admin-aca-hero,
+  .admin-avatares-hero, .cneb-hero, .cond-cat-hero, .admin-ind-hero,
+  .config-hero, .admin-elcc-hero--banner, .admin-encuestas-hero,
+  .hg-hero, .modulos-hero, .psi-hero--banner, .rs-hero,
+  .admin-deudores-hero, .rg-hero, .admin-notas-hero, .art-hero,
+  .admin-sup-hero, .admin-tz-hero, .apertura-hero, .sgoi-hero,
+  .admin-usu-header, .dg-hero, .hex-exam-hero, .hex-exam-realizar-hero,
+  .admin-enc-editor-hero, .admin-enc-stat-hero, .pe-header, .msg-hero,
+  .voc-hero, .fia-hero--banner, .re-hero, .psi-exp-header, .aula-virtual-header,
+  .admin-elcc-panel-hero
+) :is(h1, h2, .admin-mat-title, .MuiTypography-h5, .MuiTypography-h6) {
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+.sms-admin-page .dashboard-main .perfil-hero-bg {
+  background: radial-gradient(ellipse at 85% 10%, #65aa8f50, transparent 65%);
+}
+
+.sms-admin-page[data-sms-theme='night'] .dashboard-main .perfil-hero-bg {
+  background: radial-gradient(ellipse at 85% 10%, #6aa6e050, transparent 65%);
+}
+
+.sms-admin-page .dashboard-main .perfil-hero :is(.perfil-hero-kicker, .perfil-hero-sub, .foto-hint) {
+  color: #e2f5ed;
+}
+
+.sms-admin-page .dashboard-main :is(
+  .dashboard-container, .perfil-card, .perfil-section, .config-panel-card,
+  .admin-academico-nivel-card, .admin-academico-grupo-card,
+  .admin-mat-card, .admin-avatares-card, .admin-enc-card, .admin-evento-card,
+  .inst-acc-card, .inst-inner-card, .modulos-card, .admin-deudores-card,
+  .admin-usu-person-card, .admin-usu-related-card, .admin-usu-familia-card,
+  .dg-cat-card, .rg-cond-card, .rg-exam-card, .wp-campus-card, .wf-card,
+  [class$='-form-card'], [class*='-form-card '],
+  [class$='-table-card'], [class*='-table-card '],
+  [class$='-table-wrapper'], [class*='-table-wrapper '],
+  [class$='-table-container'], [class*='-table-container '],
+  [class$='-tabla-wrapper'], [class*='-tabla-wrapper ']
+) {
+  border-color: var(--sms-line);
+  border-radius: 16px;
+  box-shadow: var(--sms-shadow);
+}
+
+.sms-admin-page .dashboard-main :is(
+  .dashboard-container, .perfil-card, .perfil-section, .config-panel-card, .admin-mat-card,
+  .inst-acc-card, .inst-inner-card, .modulos-card, .admin-evento-card,
+  .admin-usu-person-card, .admin-usu-related-card, .admin-usu-familia-card,
+  [class$='-form-card'], [class*='-form-card ']
+) {
+  background: var(--sms-surface);
+  color: var(--sms-text);
+}
+
+.sms-admin-page .dashboard-main :is(
+  .admin-academico-nivel-card, .admin-academico-grupo-card,
+  .admin-avatares-card, .admin-enc-card, .admin-deudores-card,
+  .admin-elcc-panel, .admin-elcc-lista-card, .admin-elcc-proceso-card,
+  .dg-cat-card, .rg-active-panel, .rg-panel, .rg-cond-card, .rg-exam-card,
+  .voc-panel, .voc-doc-card, .voc-file-panel, .re-card, .re-arch-card,
+  .wp-campus-card, .wf-card
+) {
+  min-width: 0;
+  background: var(--sms-surface);
+  color: var(--sms-text);
+  border: 1px solid var(--sms-line);
+  border-radius: 16px;
+  box-shadow: var(--sms-shadow);
+}
+
+.sms-admin-page .dashboard-main :is(
+  .voc-hero-text > p, .fia-hero-text > p, .re-hero p,
+  .aula-virtual-header > p, .admin-elcc-panel-hero > p,
+  .admin-enc-stat-hero > .MuiTypography-body2
+) {
+  color: #edf6ff;
+}
+
+.sms-admin-page .dashboard-main :is(
+  .voc-empty, .inst-empty, .dg-empty, .admin-elcc-empty, .cneb-empty,
+  .admin-notas-empty, .art-empty, .as-empty, .admin-usu-cards-empty,
+  .admin-mat-firma-vacio, .rs-empty
+) {
+  padding: clamp(16px, 2.2vw, 28px);
+  border: 1px solid var(--sms-line);
+  border-radius: 12px;
+  background: var(--sms-surface);
+  color: var(--sms-muted);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.sms-admin-page .dashboard-main :is(
+  [class$='-panel'], [class*='-panel '], [class$='-toolbar'], [class*='-toolbar '],
+  [class$='-filters'], [class*='-filters '], [class$='-filtros'], [class*='-filtros ']
+) {
+  border-color: var(--sms-line);
+}
+
+.sms-admin-page .dashboard-main table thead th {
+  background: var(--sms-page-soft);
+  border-bottom-color: var(--sms-line);
+  color: var(--sms-text);
+}
+.sms-admin-page .dashboard-main table :is(th, td) { border-color: var(--sms-line); }
+
+.sms-admin-page .dashboard-main :is(.form-input, .form-select, .form-textarea, .perfil-form input:not([type='file']), .perfil-form select) {
+  border-color: var(--sms-line);
+  border-radius: 9px;
+}
+
+.sms-admin-page .dashboard-main :is(input, select, textarea):not(
+  [type='checkbox'], [type='radio'], [type='range'], [type='color'], [role='combobox']
+):focus-visible {
+  outline: 2px solid var(--sms-royal);
+  outline-offset: 2px;
+}
+
+.sms-admin-page .dashboard-main :is(button, a):is(
+  .btn-primary, .btn-submit-card, .foto-upload-btn, .admin-usu-btn-search, .admin-usu-btn-new,
+  .msg-btn-nuevo, .hex-disp-btn-go, .admin-enc-add-preg-btn,
+  [class$='-btn-primary'], [class*='-btn-primary '],
+  [class$='-btn--primary'], [class*='-btn--primary '],
+  [class$='-btn-primario'], [class*='-btn-primario ']
+):not(:disabled, [aria-disabled='true']) {
+  border-color: #0759c4;
+  border-radius: 10px;
+  background: var(--sms-page-action);
+  color: #fff;
+}
+
+.sms-admin-page .dashboard-main :is(button, a):is(
+  .btn-primary, .btn-submit-card, .foto-upload-btn, .admin-usu-btn-search, .admin-usu-btn-new,
+  .msg-btn-nuevo, .hex-disp-btn-go, .admin-enc-add-preg-btn,
+  [class$='-btn-primary'], [class*='-btn-primary '],
+  [class$='-btn--primary'], [class*='-btn--primary '],
+  [class$='-btn-primario'], [class*='-btn-primario ']
+):not(:disabled, [aria-disabled='true']):hover {
+  background: #0846a4;
+}
+
+.sms-admin-page .dashboard-main :is(.perfil-tab, .admin-tz-tab).is-active {
+  background: var(--sms-page-action);
+  border-color: transparent;
+  color: #fff;
+}
+
+@media (max-width: 767px) {
+  .sms-admin-shell {
+    --sms-fab-clearance: calc(58px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .sms-admin-shell :is(.sgoi-float, .cvf, .crf-fab) {
+    translate: 0 calc(-1 * var(--sms-fab-clearance));
+  }
+
+  .sms-admin-page .dashboard-main :is(
+    .perfil-hero, .inst-hero, .admin-mat-hero--banner, .admin-aca-hero,
+    .config-hero, .admin-evento-page-header, .admin-tz-hero
+  ) { border-radius: 14px; }
+
+  .sms-admin-page .dashboard-main :is(
+    [class$='-table-wrapper'], [class*='-table-wrapper '],
+    [class$='-table-container'], [class*='-table-container '],
+    [class$='-tabla-wrapper'], [class*='-tabla-wrapper ']
+  ):has(> table) {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .sms-admin-page .dashboard-main :is(
+    .admin-academico-table-wrap, .admin-academico-asignaturas-table-wrap,
+    .admin-academico-areas-table-wrap, .voc-table-wrap,
+    .rg-alum-lista-table-wrap, .rg-asist-mes-table-wrap, .rg-asist-personal-table-wrap,
+    .rg-consolidado-table-wrap, .rg-nomina-table-wrap, .rg-hp-table-wrap, .rg-exam-table-wrap,
+    .admin-pagos-lista-table-wrap, .admin-elcc-grid-wrap
+  ) {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+
+.sms-admin-page .dashboard-main :is(.admin-evento-page-header, .admin-academico-asignaturas-page-header) {
+  padding: clamp(12px, 1.6vw, 22px);
+  border: 1px solid var(--sms-line);
+  border-radius: 16px;
+  background: var(--sms-surface);
+  color: var(--sms-text);
+  box-shadow: var(--sms-shadow);
+}
+
+.sms-admin-page .dashboard-main :is(.admin-evento-page-header, .admin-academico-asignaturas-page-header) :is(h1, h2, h3) {
+  color: var(--sms-text);
+}
+
+.sms-admin-page .dashboard-main :is(.admin-evento-page-header, .admin-academico-asignaturas-page-header) p {
+  color: var(--sms-muted);
+}
+
+.sms-admin-page .dashboard-main :is(.perfil-tab, .admin-tz-tab):not(.is-active) {
+  background: var(--sms-surface);
+  color: var(--sms-text);
+  border-color: var(--sms-line);
+}
+/* Las páginas usan la columna de contenido completa. Los diálogos mantienen sus límites. */
+.sms-admin-page .dashboard-main :is(
+  .dashboard-container, .docente-perfil, .admin-mat-page, .admin-mat-shell,
+  .admin-usu-wrap, .admin-academico-wrap, .admin-avatares, .cneb-page,
+  .dg-page, .hex-exam-wrap, .admin-encuestas-wrap, .admin-enc-editor,
+  .admin-estadisticas, .admin-evento-page-wrap, .hg-page, .psi-page,
+  .rs-page, .apertura-page, .sgoi-page, .pe-wrap, .docente-mensajes,
+  .nuevo-mensaje-form, .bib-page, .reuniones-page
+) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+
+.sms-admin-page .dashboard-main :is(.dg-page, .pe-wrap, .admin-encuestas-wrap, .hex-exam-wrap) {
+  background: transparent;
+}
+
+.sms-admin-page .dashboard-main :is(
+  .admin-usu-header p, .dg-hero p, .hex-exam-hero p, .hex-exam-realizar-hero p,
+  .admin-encuestas-hero p, .admin-enc-editor-hero p, .admin-enc-stat-hero p,
+  .pe-header p, .msg-hero p, .psi-hero--banner p
+) {
+  color: #e7f6f0;
+  text-shadow: none;
+}
+
+.sms-admin-page .dashboard-main :is(
+  .dg-section, .hex-exam-card, .hex-q-card, .hex-rev-card, .admin-enc-card,
+  .pe-card, .pe-tab-panel, .msg-main-card, .mensaje-card, .nuevo-mensaje-form,
+  .psi-filter-card, .psi-alumno-card, .psi-piar-card, .admin-academico-grupo-card,
+  .admin-academico-nivel-card, .admin-usu-toolbar
+) {
+  background: var(--sms-surface);
+  color: var(--sms-text);
+  border-color: var(--sms-line);
+  border-radius: 16px;
+  box-shadow: var(--sms-shadow);
+}
+
+.sms-admin-page .dashboard-main :is(
+  .dg-section-title, .pe-card-title, .hex-q-section-title, .msg-compose-head
+) :is(h1, h2, h3),
+.sms-admin-page .dashboard-main :is(.pe-card-title, .hex-q-section-title, .dg-doc-titulo) {
+  color: var(--sms-text);
+}
+
+.sms-admin-page .dashboard-main :is(.dg-table-wrap, .pe-table-wrap, .pe-bcp-detalle-table-wrap) {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--sms-line);
+  border-radius: 12px;
+}
+
+body:has(.sms-admin-page) {
+  --sms-module-dialog-surface: #fff;
+  --sms-module-dialog-text: #172c43;
+  --sms-module-dialog-line: #d5e4ee;
+  --sms-module-dialog-header: #e7f4ec;
+}
+
+body:has(.sms-admin-page) :is(
+  .dg-modal, .pe-modal, .mensaje-modal, .admin-usu-modal, .MuiDialog-paper
+) {
+  background: var(--sms-module-dialog-surface);
+  color: var(--sms-module-dialog-text);
+  border: 1px solid var(--sms-module-dialog-line);
+  border-radius: 16px;
+  box-shadow: 0 16px 48px #0b1e4d55;
+}
+
+body:has(.sms-admin-page) :is(
+  .dg-modal-header, .pe-modal-header, .mensaje-modal-header, .admin-usu-modal-header, .MuiDialogTitle-root
+) {
+  background: var(--sms-module-dialog-header);
+  color: var(--sms-module-dialog-text);
+  border-color: var(--sms-module-dialog-line);
+}
+
+body:has(.sms-admin-page) :is(
+  .dg-modal-header, .pe-modal-header, .mensaje-modal-header, .admin-usu-modal-header
+) :is(h1, h2, h3, p, button) {
+  color: var(--sms-module-dialog-text);
+}
+
+body:has(.sms-admin-page) :is(.dg-modal, .pe-modal, .mensaje-modal, .admin-usu-modal, .MuiDialog-paper) :is(
+  .dg-modal-body, .dg-modal-footer, .pe-modal-body, .pe-modal-footer,
+  .mensaje-modal-body, .mensaje-modal-footer, .MuiDialogContent-root, .MuiDialogActions-root
+) {
+  background: var(--sms-module-dialog-surface);
+  color: var(--sms-module-dialog-text);
+  border-color: var(--sms-module-dialog-line);
+}
+
+@media (max-width: 767px) {
+  .sms-admin-page .dashboard-main :is(.dg-page, .hex-exam-wrap, .admin-encuestas-wrap, .pe-wrap, .psi-page) {
+    padding-inline: 0;
+  }
+  body:has(.sms-admin-page) :is(.dg-modal, .pe-modal, .mensaje-modal, .admin-usu-modal) {
+    max-width: calc(100vw - 20px);
+  }
+}
+
+/* Contenedores de módulos con límites propios. */
+.sms-admin-page .dashboard-main :is(
+  .inst-page, .rg-page, .art-root, .admin-configuracion, .admin-ind-plantillas,
+  .admin-config-cumpleanos, .admin-publicaciones-page, .admin-conexiones-page,
+  .docente-comunicados, .docente-actividades, .notificaciones-widget--page
+) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+
+.sms-admin-page .dashboard-main :is(
+  .admin-publicaciones-page, .admin-conexiones-page, .docente-comunicados, .docente-actividades
+) { padding-inline: 0; }
+
+.sms-admin-page .dashboard-main :is(
+  .admin-publicaciones-page .page-header, .admin-conexiones-page .page-header,
+  .docente-comunicados .page-header, .docente-actividades .actividades-header,
+  .admin-evento-page-header, .notificaciones-page-header, .pe-wrap .pe-header,
+  .admin-config-cumpleanos__hero, .admin-estadisticas-header,
+  .dashboard-welcome:has(> .sms-banner-icon--added)
+) {
+  --sms-banner-icon-inset: clamp(16px, 2.4vw, 30px);
+  padding: var(--sms-banner-icon-inset);
+  margin: 0 0 16px;
+  border: 1px solid var(--sms-page-heading-line);
+  border-radius: 18px;
+  background: var(--sms-page-heading);
+  color: #fff;
+  box-shadow: var(--sms-shadow);
+}
+
+.sms-admin-page .dashboard-main :is(
+  .admin-publicaciones-page .page-header, .admin-conexiones-page .page-header,
+  .docente-comunicados .page-header, .docente-actividades .actividades-header,
+  .admin-evento-page-header, .notificaciones-page-header, .pe-wrap .pe-header,
+  .admin-estadisticas-header, .dashboard-welcome
+):has(> .sms-banner-icon--added) {
+  padding-inline-start: calc(var(--sms-banner-icon-inset) + var(--sms-banner-icon-size) + 12px);
+}
+
+.sms-admin-page .dashboard-main :is(
+  .admin-publicaciones-page .page-header, .admin-conexiones-page .page-header,
+  .docente-comunicados .page-header, .docente-actividades .actividades-header,
+  .admin-evento-page-header, .notificaciones-page-header, .pe-wrap .pe-header,
+  .admin-config-cumpleanos__hero, .admin-estadisticas-header,
+  .dashboard-welcome:has(> .sms-banner-icon--added)
+) h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+  line-height: 1.2;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.sms-admin-page .dashboard-main :is(
+  .admin-publicaciones-page .page-header, .admin-conexiones-page .page-header,
+  .docente-comunicados .page-header, .docente-actividades .actividades-header,
+  .admin-evento-page-header, .notificaciones-page-header, .pe-wrap .pe-header,
+  .admin-config-cumpleanos__hero, .admin-estadisticas-header,
+  .dashboard-welcome:has(> .sms-banner-icon--added)
+) p {
+  margin: 8px 0 0;
+  color: #e8f5ee !important;
+  line-height: 1.5;
+}
+
+.sms-admin-page .dashboard-main :is(
+  .admin-publicaciones-page .grupos-list-section, .admin-conexiones-page .grupos-list-section,
+  .admin-conexiones-card, .comunicado-card, .comunicados-search-bar, .actividad-card,
+  .actividades-content, .notificaciones-page-panel, .admin-config-cumpleanos__card,
+  .as-card, .sms-audit > div:nth-child(2)
+) {
+  background: var(--sms-surface) !important;
+  color: var(--sms-text);
+  border: 1px solid var(--sms-line);
+  border-radius: 16px;
+  box-shadow: var(--sms-shadow);
+}
+
+.sms-admin-page .dashboard-main :is(
+  .section-title-blue, .comunicado-titulo, .actividad-titulo,
+  .admin-config-cumpleanos__card-title, .as-card__title
+) { color: var(--sms-text); }
+
+.sms-admin-page .dashboard-main :is(
+  .admin-conexiones-btn-nuevo, .admin-conexiones-btn-filtro, .btn-crear-actividad,
+  .notificaciones-page-refresh, .admin-publicaciones-btn, .docente-comunicados .page-header button,
+  .sms-audit > div:nth-child(2) > button
+):not(:disabled) {
+  background: var(--sms-page-action) !important;
+  color: #fff;
+  border: 1px solid #0759c4;
+  border-radius: 10px;
+}
+
+.sms-admin-page .dashboard-main .sms-audit > div:nth-child(2) :is(h2, p) {
+  color: var(--sms-text) !important;
+}
+
+.sms-admin-page .dashboard-main .sms-action-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  box-sizing: border-box;
+  width: 100%;
+  text-align: start;
+}
+
+.sms-action-banner-copy {
+  flex: 1 1 24rem;
+  min-width: 0;
+}
+
+.sms-comms-panel {
+  padding: clamp(14px, 2.4vw, 28px);
+  border: 1px solid var(--sms-line, #d9e7fa);
+  border-radius: 18px;
+  background: var(--sms-surface, #fff);
+  color: var(--sms-text, #0b1e4d);
+  box-shadow: var(--sms-shadow);
+  min-width: 0;
+}
+
+.sms-comms-panel > .sms-comms-panel-title {
+  margin: 0 0 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--sms-line, #d9e7fa);
+  font-size: 1.15rem;
+}
+
+.sms-comms-filter-panel {
+  margin-bottom: 12px;
+}
+
+.sms-admin-page .dashboard-main .sms-comms-notices .comunicados-search-bar {
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.sms-comms-panel .historial-mensajes-grid-container {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.sms-comms-filter-panel .admin-cf-filtros {
+  grid-template-columns: repeat(2, minmax(120px, 240px)) repeat(2, minmax(135px, 180px)) auto;
+  gap: 10px;
+  align-items: end;
+  justify-content: start;
+}
+
+.sms-comms-filter-panel .admin-cf-filtros > .form-group {
+  min-width: 0;
+  margin: 0;
+}
+
+.sms-comms-filter-panel .form-group > label {
+  margin: 0 0 4px;
+  font-size: .85rem;
+}
+
+.sms-comms-filter-panel .form-group > :is(input, select),
+.sms-comms-notices .search-form > input {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  box-sizing: border-box;
+  padding: 7px 9px;
+  font-size: .875rem;
+}
+
+.sms-comms-filter-panel .admin-conexiones-btn-filtro,
+.sms-comms-notices .search-btn {
+  min-height: 40px;
+  padding: 7px 16px;
+  font-size: .875rem;
+  background: var(--sms-page-action);
+  transform: none;
+}
+
+.sms-comms-notices .search-form { gap: 10px; }
+.sms-comms-notices .comunicados-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 12px;
+}
+.sms-comms-notices .comunicado-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.sms-comms-notices .sms-comms-action {
+  padding: 7px 12px;
+  border: 1px solid var(--sms-line);
+  border-radius: 8px;
+  background: var(--sms-surface);
+  color: var(--sms-link);
+  font-weight: 650;
+  cursor: pointer;
+}
+.sms-comms-notices .sms-comms-action--delete { color: #b42336; }
+.sms-comms-notices .sms-comms-action:hover { border-color: currentColor; }
+
+.sms-comms-empty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: clamp(20px, 4vw, 36px) 12px;
+  color: var(--sms-muted);
+  text-align: center;
+}
+.sms-comms-empty p { margin: 0; }
+.sms-comms-empty svg {
+  box-sizing: content-box;
+  padding: 10px;
+  border-radius: 12px;
+  background: #e6f0ff;
+  color: #0759bf;
+}
+@media (max-width: 1050px) {
+  .sms-comms-filter-panel .admin-cf-filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.sms-admin-page .dashboard-main .sms-action-banner .actividades-subtitle {
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.sms-admin-page .dashboard-main .sms-action-banner > button {
+  flex: 0 0 auto;
+  width: auto;
+  max-width: 100%;
+  padding: 0.65rem 1.15rem;
+  min-height: 42px;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .sms-action-banner-copy { flex-basis: 100%; }
+}
+
+body:has(.sms-admin-page) :is(.modal-mensaje-container, .admin-evento-modal) {
+  background: var(--sms-module-dialog-surface);
+  color: var(--sms-module-dialog-text);
+  border: 1px solid var(--sms-module-dialog-line);
+  border-radius: 16px;
+}
+body:has(.sms-admin-page) :is(.modal-mensaje-header, .admin-evento-modal__header) {
+  background: var(--sms-module-dialog-header);
+  color: var(--sms-module-dialog-text);
+  border-color: var(--sms-module-dialog-line);
+}
+body:has(.sms-admin-page) :is(.modal-mensaje-header, .admin-evento-modal__header) :is(h1, h2, h3) {
+  color: var(--sms-module-dialog-text);
+}
+
+body:has(.sms-admin-shell[data-sms-theme='night']) :is(
+  .dg-modal, .pe-modal, .mensaje-modal, .admin-usu-modal, .MuiDialog-paper,
+  .modal-mensaje-container, .admin-evento-modal
+) {
+  border-color: #24598f;
+}
+
+body:has(.sms-admin-shell[data-sms-theme='night']) :is(
+  .dg-modal-header, .pe-modal-header, .mensaje-modal-header, .admin-usu-modal-header,
+  .MuiDialogTitle-root, .modal-mensaje-header, .admin-evento-modal__header
+) {
+  background: linear-gradient(115deg, #102e56, #1a5694);
+  color: #fff;
+  border-color: #24598f;
+}
+
+body:has(.sms-admin-shell[data-sms-theme='night']) :is(
+  .dg-modal-header, .pe-modal-header, .mensaje-modal-header, .admin-usu-modal-header,
+  .MuiDialogTitle-root, .modal-mensaje-header, .admin-evento-modal__header
+) :is(h1, h2, h3, p, button, .MuiDialogTitle-root) {
+  color: #fff;
+}
+
+@media (max-width: 767px) {
+  .sms-admin-page .dashboard-main :is(
+    .docente-comunicados .page-header, .admin-evento-page-header, .notificaciones-page-header
+  ) { flex-wrap: wrap; gap: 10px; }
+}
+
+.sms-admin-page .dashboard-main .sms-audit .dashboard-welcome h1 { font-size: clamp(1.45rem, 2.3vw, 1.95rem) !important; }
+.sms-admin-page .dashboard-main .sms-audit > div:nth-child(2) { margin-top: 16px !important; }
+
+.sms-admin-page .dashboard-main .admin-config-cumpleanos__tab.is-active {
+  background: var(--sms-page-action);
+  color: #fff;
+  border-color: transparent;
+}
+.sms-admin-page .dashboard-main .admin-config-cumpleanos__card-head {
+  background: var(--sms-page-soft);
+  color: var(--sms-text);
+  border-color: var(--sms-line);
+}
+
+.sms-admin-page .dashboard-main :is(
+  .admin-publicaciones-page .page-header h1, .admin-conexiones-page .page-header h1,
+  .docente-comunicados .page-header h1, .docente-actividades .actividades-title,
+  .notificaciones-page-title
+) {
+  background: none;
+  -webkit-text-fill-color: #fff;
+}

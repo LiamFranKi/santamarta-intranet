@@ -96,10 +96,6 @@ const allowedOrigins = [
   'http://localhost:3000',
   'http://localhost:3001',
   'http://127.0.0.1:3000',
-  'https://sistema.vanguardschools.edu.pe',
-  'http://sistema.vanguardschools.edu.pe',
-  'https://intranet.vanguardschools.com',
-  'http://intranet.vanguardschools.com'
 ];
 
 if (process.env.FRONTEND_URL) {
@@ -250,6 +246,16 @@ app.get('/api/static/fondos/:filename', (req, res) => {
   const { rutaFondoConfig } = require('./utils/staticStorage');
   const full = rutaFondoConfig(req.params.filename);
   if (!full) return res.status(404).end();
+  res.sendFile(full);
+});
+
+app.get('/api/static/logos/:filename', (req, res) => {
+  const name = path.basename(String(req.params.filename || ''));
+  if (!/^(logo-colegio-|logo-blanco-|logo-minedu-|logo-boleta-|icono-app-).+\.(png|jpe?g)$/i.test(name)) {
+    return res.status(404).end();
+  }
+  const full = path.join(__dirname, 'uploads', 'colegio', name);
+  if (!fs.existsSync(full)) return res.status(404).end();
   res.sendFile(full);
 });
 

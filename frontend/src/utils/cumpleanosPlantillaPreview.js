@@ -23,7 +23,7 @@ export const MUESTRA_CUMPLEANOS = {
   nombreUno: 'Pérez García, Ana María',
   /** Varios nombres como en el push real */
   nombreListaPush: 'Pérez García, Ana María; López Díaz, Carlos',
-  colegio: 'Colegio Vanguard Schools',
+  colegio: 'Colegio Santa Marta Schools',
 };
 
 export function mesActualNombre() {

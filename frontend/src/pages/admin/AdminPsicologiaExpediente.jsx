@@ -1,3 +1,4 @@
+import BannerPsychologyOutlined from '@mui/icons-material/PsychologyOutlined';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
@@ -870,6 +871,7 @@ export default function AdminPsicologiaExpediente({ alumnoId }) {
   return (
     <div className="psi-page">
       <div className="psi-exp-header">
+        <span className="sms-banner-icon sms-banner-icon--added" aria-hidden="true"><BannerPsychologyOutlined /></span>
         <div>
           <button type="button" className="psi-exp-back" onClick={() => navigate('/admin/psicologia')}>
             ← Volver al buscador

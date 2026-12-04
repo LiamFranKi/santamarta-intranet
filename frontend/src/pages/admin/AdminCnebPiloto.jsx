@@ -1,3 +1,4 @@
+import BannerMenuBookOutlined from '@mui/icons-material/MenuBookOutlined';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import api from '../../services/api';
 import Swal from 'sweetalert2';
@@ -321,8 +322,11 @@ export default function AdminCnebPiloto() {
   return (
     <div className="cneb-page">
       <header className="cneb-hero">
-        <div className="cneb-hero-icon">
-          <IconLibro />
+        <div className="cneb-hero-icon sms-banner-icon-host">
+          <span className="sms-banner-icon" aria-hidden="true"><BannerMenuBookOutlined /></span>
+          <span className="sms-banner-icon-legacy">
+            <IconLibro />
+          </span>
         </div>
         <div className="cneb-hero-text">
           <div className="cneb-hero-kicker">

@@ -1,5 +1,5 @@
 /**
- * Encuestas intranet: audiencias múltiples, tipos vanguard-like, respuestas por usuario.
+ * Encuestas intranet: audiencias múltiples, tipos de pregunta, respuestas por usuario.
  * Identidad y grado se toman del JWT / matrícula; no se pide nombre ni grado en el formulario.
  */
 const express = require('express');

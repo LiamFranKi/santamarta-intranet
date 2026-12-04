@@ -43,7 +43,7 @@ export async function exportarExcelNominaGrupo(opts = {}) {
   const notasMap = opts.notasPorMatricula || {};
   const meta = opts.meta || {};
   const wb = new ExcelJS.Workbook();
-  wb.creator = 'Intranet Vanguard';
+  wb.creator = 'Intranet Santa Marta';
   const ws = wb.addWorksheet('Nómina', {
     views: [{ state: 'frozen', ySplit: 4, xSplit: 2, showGridLines: false }],
   });

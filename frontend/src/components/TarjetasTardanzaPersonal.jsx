@@ -7,7 +7,7 @@ const coloresPasteles = [
   'linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%)',
 ];
 
-function TarjetasTardanzaPersonal({ onAbrirDetalle }) {
+function TarjetasTardanzaPersonal({ onAbrirDetalle, renderMetrics }) {
   const [datos, setDatos] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -30,11 +30,11 @@ function TarjetasTardanzaPersonal({ onAbrirDetalle }) {
     };
   }, []);
 
-  if (loading || !datos?.tiene_personal) return null;
+  if ((loading || !datos?.tiene_personal) && !renderMetrics) return null;
 
-  const mesNombre = datos.mes_nombre || 'este mes';
-  const minutos = datos.minutos_tardanza || 0;
-  const descuento = datos.descuento || 0;
+  const mesNombre = datos?.mes_nombre || 'este mes';
+  const minutos = datos?.minutos_tardanza || 0;
+  const descuento = datos?.descuento || 0;
   const fmtSoles = new Intl.NumberFormat('es-PE', {
     style: 'currency',
     currency: 'PEN',
@@ -48,6 +48,17 @@ function TarjetasTardanzaPersonal({ onAbrirDetalle }) {
     }
     window.dispatchEvent(new CustomEvent('vanguard:abrir-asistencias'));
   };
+
+  if (renderMetrics) {
+    const unavailable = !datos?.tiene_personal;
+    const month = datos?.mes_nombre || new Intl.DateTimeFormat('es-PE', {
+      month: 'long', timeZone: 'America/Lima',
+    }).format(new Date());
+    return renderMetrics([
+      { title: 'Mis Tardanzas', month, value: unavailable ? '—' : `${minutos} min`, kind: 'time' },
+      { title: 'Mis Descuentos', month, value: unavailable ? '—' : fmtSoles, kind: 'discount' },
+    ], abrir, loading);
+  }
 
   return (
     <div className="stats-grid" style={{ marginBottom: '1rem' }}>

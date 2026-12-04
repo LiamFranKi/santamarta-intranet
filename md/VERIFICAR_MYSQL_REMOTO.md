@@ -81,7 +81,7 @@ SHOW GRANTS FOR 'vanguard'@'%';
 ### C. Crear o modificar usuario para permitir conexiones remotas:
 ```sql
 -- Crear usuario si no existe (o modificar si ya existe)
-CREATE USER 'vanguard'@'%' IDENTIFIED BY 'QI_jkA]RsHF_gUDN';
+CREATE USER 'vanguard'@'%' IDENTIFIED BY 'cambia_esta_clave';
 
 -- Dar permisos completos (o ajustar según necesidad)
 GRANT ALL PRIVILEGES ON vanguard.* TO 'vanguard'@'%';
@@ -98,7 +98,7 @@ SELECT user, host FROM mysql.user WHERE user = 'vanguard';
 
 **Nota:** El `%` permite conexiones desde cualquier IP. Para más seguridad, puedes usar tu IP específica:
 ```sql
-CREATE USER 'vanguard'@'TU_IP_LOCAL' IDENTIFIED BY 'QI_jkA]RsHF_gUDN';
+CREATE USER 'vanguard'@'TU_IP_LOCAL' IDENTIFIED BY 'cambia_esta_clave';
 GRANT SELECT ON vanguard.* TO 'vanguard'@'TU_IP_LOCAL';
 FLUSH PRIVILEGES;
 ```
@@ -133,14 +133,14 @@ sudo iptables-save
 ```bash
 # Si tienes MySQL client instalado
 mysql -h 89.117.52.9 -u vanguard -p
-# Ingresa la contraseña: QI_jkA]RsHF_gUDN
+# Ingresa la contraseña: cambia_esta_clave
 ```
 
 ### B. O usar herramienta como MySQL Workbench o DBeaver:
 - Host: `89.117.52.9`
 - Port: `3306`
 - User: `vanguard`
-- Password: `QI_jkA]RsHF_gUDN`
+- Password: `cambia_esta_clave`
 - Database: `vanguard` (o el nombre de tu base de datos)
 
 ---
@@ -161,7 +161,7 @@ ssh -L 3306:localhost:3306 root@89.117.52.9
 MYSQL_HOST=localhost
 MYSQL_PORT=3306
 MYSQL_USER=vanguard
-MYSQL_PASSWORD=QI_jkA]RsHF_gUDN
+MYSQL_PASSWORD=cambia_esta_clave
 MYSQL_DATABASE=vanguard
 ```
 
@@ -182,7 +182,7 @@ async function test() {
       host: '89.117.52.9',
       port: 3306,
       user: 'vanguard',
-      password: 'QI_jkA]RsHF_gUDN',
+      password: 'cambia_esta_clave',
       database: 'vanguard'
     });
     

@@ -1,3 +1,4 @@
+import BannerPollOutlined from '@mui/icons-material/PollOutlined';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
@@ -237,6 +238,7 @@ export default function AdminEncuestaHistorial() {
         </div>
 
         <div className="admin-enc-stat-hero" style={{ marginBottom: '1rem' }}>
+          <span className="sms-banner-icon sms-banner-icon--added" aria-hidden="true"><BannerPollOutlined /></span>
           <Typography variant="h5" fontWeight={800} sx={{ color: '#1e3a5f' }}>
             Historial de respuestas
           </Typography>

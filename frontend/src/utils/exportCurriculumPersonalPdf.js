@@ -162,7 +162,7 @@ function drawHeader(doc, { pageW, colegioNombre, logoData, logoFmt }) {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8.5);
   doc.setTextColor(200, 214, 229);
-  doc.text(txt(colegioNombre) || 'Vanguard Schools', left, 20.4);
+  doc.text(txt(colegioNombre) || 'Santa Marta Schools', left, 20.4);
 }
 
 function drawFooter(doc, { pageW, pageH, colegioNombre, fechaLabel }) {
@@ -175,7 +175,7 @@ function drawFooter(doc, { pageW, pageH, colegioNombre, fechaLabel }) {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(7.5);
     doc.setTextColor(...MUTED);
-    doc.text(`${txt(colegioNombre) || 'Vanguard Schools'}  ·  ${fechaLabel}`, 14, pageH - 7);
+    doc.text(`${txt(colegioNombre) || 'Santa Marta Schools'}  ·  ${fechaLabel}`, 14, pageH - 7);
     doc.text(`Página ${i} de ${total}`, pageW - 14, pageH - 7, { align: 'right' });
   }
 }

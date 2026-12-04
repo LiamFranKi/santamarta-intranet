@@ -170,7 +170,7 @@ function pdfToBuffer(build, { title = 'Informe CNEB', pie = null } = {}) {
       size: 'A4',
       margins: { top: 28, left: 28, right: 28, bottom: 0 },
       bufferPages: true,
-      info: { Title: title, Author: 'Intranet Vanguard' },
+      info: { Title: title, Author: 'Intranet Santa Marta' },
     });
     const chunks = [];
     doc.on('data', (c) => chunks.push(c));

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Box, Button, Chip, CircularProgress, Stack, Typography } from '@mui/material';
 import QuizIcon from '@mui/icons-material/Quiz';
 import SchoolIcon from '@mui/icons-material/School';
+import SchoolOutlined from '@mui/icons-material/SchoolOutlined';
 import { useNavigate } from 'react-router-dom';
 import api from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
@@ -79,7 +80,10 @@ export default function HerramientasExamenesDisponiblesPanel({
       ) : (
         <div className="hex-exam-hero">
           <Stack direction="row" alignItems="center" gap={1} sx={{ mb: 1 }}>
-            <SchoolIcon sx={{ fontSize: 32 }} />
+            <span className="sms-banner-icon-legacy" aria-hidden="true">
+              <SchoolIcon sx={{ fontSize: 32 }} />
+            </span>
+            <span className="sms-banner-icon" aria-hidden="true"><SchoolOutlined /></span>
             <Typography variant="h5" fontWeight={800}>
               Exámenes disponibles
             </Typography>

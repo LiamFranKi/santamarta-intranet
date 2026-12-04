@@ -1,5 +1,5 @@
 /**
- * Chat Vanguard — salas de aula, personal y 1 a 1.
+ * Chat del colegio — salas de aula, personal y 1 a 1.
  */
 const express = require('express');
 const router = express.Router();
@@ -30,7 +30,7 @@ function tablaFalta(e) {
 function errorChat(res, e, fallback) {
   console.error('[chat]', fallback, e.message);
   if (tablaFalta(e)) {
-    return res.status(503).json({ error: 'Falta ejecutar la migración 109_chat_vanguard_mysql.sql en phpMyAdmin.' });
+    return res.status(503).json({ error: 'El chat todavía no está preparado en la base de datos.' });
   }
   return res.status(500).json({ error: fallback });
 }

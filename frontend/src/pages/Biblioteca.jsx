@@ -332,7 +332,7 @@ export default function Biblioteca() {
       }
       await exportarBibliotecaPrestamosExcel({
         movimientos,
-        colegioNombre: user?.colegio_nombre || 'Vanguard Schools',
+        colegioNombre: user?.colegio_nombre || 'Santa Marta Schools',
         filtrosTexto: partes.join('  ·  '),
       });
     } catch (e) {

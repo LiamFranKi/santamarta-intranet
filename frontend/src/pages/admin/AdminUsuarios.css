@@ -823,6 +823,14 @@
   gap: 0.25rem;
 }
 
+.admin-usu-qr-note {
+  max-width: 140px;
+  text-align: center;
+  font-size: 0.68rem;
+  line-height: 1.25;
+  color: #b45309;
+}
+
 .admin-usu-photo-preview-sm {
   width: 84px;
   height: 84px;

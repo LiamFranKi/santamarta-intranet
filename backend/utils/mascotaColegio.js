@@ -1,6 +1,6 @@
 /**
  * Mascota del colegio: nombre, dibujo principal y dibujos de las fichas.
- * Vacío = Vanguarcito y los archivos que ya trae el servidor.
+ * Vacío = Santa Marta y los archivos que ya trae el servidor.
  */
 const fs = require('fs');
 const path = require('path');
@@ -8,7 +8,7 @@ const { query, execute } = require('./mysql');
 const { assetsDir } = require('./fichasIaPaths');
 const { resolveMascotaVanguarcitoArchivo } = require('../services/fichasIa/fichasIaMascota');
 
-const NOMBRE_DEFECTO = 'Vanguarcito';
+const NOMBRE_DEFECTO = 'Santa Marta';
 const DIR = path.join(__dirname, '..', 'uploads', 'mascotas');
 const MAX_FICHAS = 12;
 

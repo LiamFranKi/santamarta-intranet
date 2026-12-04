@@ -1,4 +1,4 @@
--- Chat Vanguard: salas de aula, personal y 1 a 1
+-- Chat del colegio: salas de aula, personal y 1 a 1
 CREATE TABLE IF NOT EXISTS chat_salas (
   id INT NOT NULL AUTO_INCREMENT,
   colegio_id INT NOT NULL,

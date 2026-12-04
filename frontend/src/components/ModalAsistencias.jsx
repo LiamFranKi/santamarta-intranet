@@ -1,3 +1,5 @@
+import AccessTimeOutlined from '@mui/icons-material/AccessTimeOutlined';
+import PaymentsOutlined from '@mui/icons-material/PaymentsOutlined';
 import React, { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import api from '../services/api';
@@ -35,7 +37,7 @@ function fmtSolesTotal(n) {
   }).format(val);
 }
 
-function ModalAsistencias({ isOpen, onClose }) {
+function ModalAsistencias({ isOpen, onClose, theme }) {
   const [asistencias, setAsistencias] = useState([]);
   const [loading, setLoading] = useState(false);
   const [mesSeleccionado, setMesSeleccionado] = useState(new Date().getMonth() + 1);
@@ -81,6 +83,7 @@ function ModalAsistencias({ isOpen, onClose }) {
   return createPortal(
     <div
       className="modal-asistencias-overlay"
+      data-sms-dialog={theme}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -163,14 +166,14 @@ function ModalAsistencias({ isOpen, onClose }) {
           <>
             <div className="modal-asistencias-summary">
               <div className="summary-card">
-                <div className="summary-icon">⏰</div>
+                <div className="summary-icon" aria-hidden="true">{theme ? <AccessTimeOutlined /> : '⏰'}</div>
                 <div className="summary-content">
                   <div className="summary-value">{resumen?.total_minutos_tardanza ?? 0}</div>
                   <div className="summary-label">Minutos de tardanza</div>
                 </div>
               </div>
               <div className="summary-card highlight">
-                <div className="summary-icon">💰</div>
+                <div className="summary-icon" aria-hidden="true">{theme ? <PaymentsOutlined /> : '💰'}</div>
                 <div className="summary-content">
                   <div className="summary-value">{fmtSolesTotal(resumen?.total_descuento ?? 0)}</div>
                   <div className="summary-label">Total descuento</div>
@@ -178,7 +181,8 @@ function ModalAsistencias({ isOpen, onClose }) {
               </div>
             </div>
 
-            <div className="modal-asistencias-table-container">
+            <div className="modal-asistencias-table-container" tabIndex={theme ? 0 : undefined}
+              role={theme ? 'region' : undefined} aria-label={theme ? 'Marcaciones del mes' : undefined}>
               <table className="modal-asistencias-table">
                 <thead>
                   <tr>

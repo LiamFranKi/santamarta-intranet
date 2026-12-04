@@ -8,7 +8,7 @@ const { query } = require('./mysql');
 const CONTACTO_RESPALDO = {
   direccion: 'Jr. Toribio de Luzuriaga Mz F lote 18 y 19 - SMP.',
   telefonos: 'Tel: 045 502 100 / 022 084 833',
-  email: 'admin@vanguardschools.edu.pe',
+  email: 'admin@santamartaschools.com',
 };
 
 async function leerIdentidadColegio(colegioId = 1) {
@@ -47,26 +47,26 @@ async function leerIdentidadColegio(colegioId = 1) {
   }
 
   return {
-    titulo: (titulo || nombre || 'Vanguard Schools').trim() || 'Vanguard Schools',
-    marca: (texto || '').trim() || 'VanguardNet',
+    titulo: (titulo || nombre || 'Santa Marta Schools').trim() || 'Santa Marta Schools',
+    marca: (texto || '').trim() || 'SantaMartaNet',
     telefono: (telefono || '').trim() || CONTACTO_RESPALDO.telefonos,
     correo: (correo || '').trim() || CONTACTO_RESPALDO.email,
     direccionContacto: (direccionContacto || '').trim() || CONTACTO_RESPALDO.direccion,
   };
 }
 
-/** Nombre público para correos: Título / Nombre del Colegio. No usa colegios.nombre ni VanguardNet. */
+/** Nombre público para correos: Título / Nombre del Colegio. No usa colegios.nombre ni SantaMartaNet. */
 async function nombreParaCorreo(colegioId = 1) {
   const id = await leerIdentidadColegio(colegioId);
-  return (id.titulo || '').trim() || 'Vanguard Schools';
+  return (id.titulo || '').trim() || 'Santa Marta Schools';
 }
 
 async function marcaCreadorExcel(colegioId = 1) {
   try {
     const id = await leerIdentidadColegio(colegioId);
-    return id.marca || 'VanguardNet';
+    return id.marca || 'SantaMartaNet';
   } catch (_) {
-    return 'VanguardNet';
+    return 'SantaMartaNet';
   }
 }
 

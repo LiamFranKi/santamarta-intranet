@@ -1,3 +1,4 @@
+import BannerSchoolOutlined from '@mui/icons-material/SchoolOutlined';
 import React, { useState, useEffect, useLayoutEffect, useCallback, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -150,8 +151,11 @@ export default function AdminAcademico() {
       <header
         className={`admin-aca-hero${section === 'asignaturas' ? ' admin-aca-hero--with-action' : ''}`}
       >
-        <div className="admin-aca-hero-icon" aria-hidden="true">
-          {info.icon}
+        <div className="admin-aca-hero-icon sms-banner-icon-host" aria-hidden="true">
+          <span className="sms-banner-icon" aria-hidden="true"><BannerSchoolOutlined /></span>
+          <span className="sms-banner-icon-legacy">
+            {info.icon}
+          </span>
         </div>
         <div className="admin-aca-hero-text">
           <h1>{info.title}</h1>
@@ -608,7 +612,7 @@ const OPCIONES_GRUPO_MENU = [
   { key: 'lista_alumnos', label: 'Lista de Alumnos', icon: '👥' },
   { key: 'ver_horario', label: 'Ver Horario', icon: '🗓️' },
   { key: 'registro_asistencia', label: 'Registro de Asistencia', icon: '📝' },
-  { key: 'imprimir_qr', label: 'Imprimir QR', icon: '🧾' },
+  { key: 'imprimir_qr', label: 'Carnet QR', icon: '🧾' },
   { key: 'ver_nomina', label: 'Ver Nómina', icon: '📄' },
   { key: 'registro_notas', label: 'Registro de Notas', icon: '📚' },
   { key: 'registrar_conducta', label: 'Registrar Conducta', icon: '📝' },
@@ -1457,7 +1461,6 @@ function GruposPanel({ meta }) {
           },
         });
         const { data } = await api.get(`/admin/academico/grupos/${row.id}/qr-carnets`);
-        SwalAcademico.close();
         const carnets = data.carnets || [];
         const totalMatriculas = typeof data.total_matriculas === 'number' ? data.total_matriculas : null;
         if (!carnets.length) {
@@ -1470,6 +1473,9 @@ function GruposPanel({ meta }) {
                 : 'Este grupo no tiene matrículas regulares para imprimir QR.',
           });
           return;
+        }
+        if (totalMatriculas !== null && carnets.length < totalMatriculas) {
+          throw new Error(`Se pudieron preparar ${carnets.length} de ${totalMatriculas} carnets. No se generó un PDF incompleto.`);
         }
         const sec = String(etiquetaSeccionGrupo(row.seccion)).replace(/\s+/g, '_');
         const fileBase = `Carnets_QR_${String(row.nivel_nombre || 'Grupo').replace(/\s+/g, '_')}_${row.grado}_${sec}`;
@@ -1615,7 +1621,7 @@ function GruposPanel({ meta }) {
       lista_alumnos: 'Lista de Alumnos',
       ver_horario: 'Ver Horario',
       registro_asistencia: 'Registro de Asistencia',
-      imprimir_qr: 'Imprimir QR',
+      imprimir_qr: 'Carnet QR',
       registro_notas: 'Registro de Notas',
       registrar_conducta: 'Registrar Conducta',
       recomendaciones: 'Recomendaciones'

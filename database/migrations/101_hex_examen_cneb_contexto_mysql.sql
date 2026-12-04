@@ -1,5 +1,5 @@
 -- Ajuste del contexto visual del examen CNEB (ya creado con 100).
--- phpMyAdmin → vanguard_intranet → SQL → Continuar.
+-- phpMyAdmin → santamarta → SQL → Continuar.
 
 SET NAMES utf8mb4;
 

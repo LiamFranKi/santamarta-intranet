@@ -5,7 +5,7 @@
 - **Host:** `mysql.vanguardschools.edu.pe` (o IP: `89.117.52.9`)
 - **Puerto:** `3306`
 - **Usuario:** `vanguard`
-- **Contraseña:** `QI_jkA]RsHF_gUDN`
+- **Contraseña:** `cambia_esta_clave`
 - **Base de datos:** `vanguard_intranet`
 
 ---

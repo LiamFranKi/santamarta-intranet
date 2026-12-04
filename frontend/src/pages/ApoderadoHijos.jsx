@@ -2031,7 +2031,7 @@ function ApoderadoHijos() {
       }
 
       // Título de la intranet en la esquina superior derecha
-      const tituloIntranet = datosLibreta.titulo_intranet || 'INTRANET VANGUARD SCHOOLS';
+      const tituloIntranet = datosLibreta.titulo_intranet || 'INTRANET SANTA MARTA';
       doc.setFontSize(10);
       doc.setFont('helvetica', 'bold');
       doc.setTextColor(0, 0, 0); // Color negro explícito
@@ -2975,16 +2975,16 @@ function ApoderadoHijos() {
         } catch (e) { /* ignorar */ }
       }
 
-      // Nombre del colegio: COLEGIO y VANGUARD SCHOOLS mismo formato y tamaño (izq) — Intranet Escolar (derecha)
-      const colegioNombre = (qrData.colegio_nombre || 'Vanguard Schools').trim();
+      // Nombre del colegio: las dos líneas del título, mismo formato y tamaño (izq) — Intranet Escolar (derecha)
+      const colegioNombre = (qrData.colegio_nombre || 'Santa Marta Schools').trim();
       const partes = colegioNombre.toUpperCase().split(/\s+/);
       const titulo = partes[0] || 'COLEGIO';
-      const subtitulo = partes.slice(1).join(' ') || 'VANGUARD SCHOOLS';
+      const subtitulo = partes.slice(1).join(' ') || 'SANTA MARTA';
       doc.setTextColor(...white);
       doc.setFontSize(11);
       doc.setFont('helvetica', 'bold');
       doc.text(titulo, logoX + logoSize + 4, logoY + 4);
-      doc.text(subtitulo, logoX + logoSize + 4, logoY + 9.5); // 2mm padding entre COLEGIO y VANGUARD SCHOOLS
+      doc.text(subtitulo, logoX + logoSize + 4, logoY + 9.5);
       doc.setFontSize(8);
       doc.setTextColor(...orangeAccent);
       doc.text('Intranet Escolar', width - 4, logoY + 5.5, { align: 'right' });
@@ -3786,7 +3786,7 @@ function ApoderadoHijos() {
               <span className="dropdown-icon">✅</span><span>Asistencias</span>
             </button>
             <button className="dropdown-item" type="button" onClick={(e) => { e.stopPropagation(); handleOpcionClick('imprimir-qr', hijo); }}>
-              <span className="dropdown-icon">🖨️</span><span>Imprimir QR</span>
+              <span className="dropdown-icon">🖨️</span><span>Carnet QR</span>
             </button>
             {debeMostrarNotasDetalladas(hijo) && (
             <button className={`dropdown-item ${tieneDeudasBloqueadas ? 'disabled' : ''}`} type="button" disabled={tieneDeudasBloqueadas}
@@ -4026,7 +4026,7 @@ function ApoderadoHijos() {
         <div className="modal-overlay-qr" onClick={() => setShowModalQR(false)}>
           <div className="modal-content-qr" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header-qr">
-              <h2>📱 QR de {hijoSeleccionado?.nombres} {hijoSeleccionado?.apellido_paterno}</h2>
+              <h2>📱 Carnet QR de {hijoSeleccionado?.nombres} {hijoSeleccionado?.apellido_paterno}</h2>
               <button className="modal-close-qr" onClick={() => setShowModalQR(false)}>×</button>
             </div>
 

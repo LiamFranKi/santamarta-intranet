@@ -8,7 +8,7 @@ const coloresPasteles = [
   'linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%)',
 ];
 
-function TarjetasTardanzaAdminColegio() {
+function TarjetasTardanzaAdminColegio({ renderMetrics } = {}) {
   const navigate = useNavigate();
   const [datos, setDatos] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -29,6 +29,7 @@ function TarjetasTardanzaAdminColegio() {
             mes_nombre: meses[ahora.getMonth()] || 'este mes',
             minutos_tardanza: 0,
             descuento: 0,
+            unavailable: true,
           });
         }
       })
@@ -40,7 +41,7 @@ function TarjetasTardanzaAdminColegio() {
     };
   }, []);
 
-  if (loading) {
+  if (loading && !renderMetrics) {
     return (
       <div className="stats-grid" style={{ marginBottom: '1rem' }}>
         <div className="stat-card mundo-card" style={{ background: coloresPasteles[0], opacity: 0.7 }}>
@@ -61,11 +62,11 @@ function TarjetasTardanzaAdminColegio() {
     );
   }
 
-  if (!datos) return null;
+  if (!datos && !renderMetrics) return null;
 
-  const mesNombre = datos.mes_nombre || 'este mes';
-  const minutos = datos.minutos_tardanza || 0;
-  const descuento = datos.descuento || 0;
+  const mesNombre = datos?.mes_nombre || 'este mes';
+  const minutos = datos?.minutos_tardanza || 0;
+  const descuento = datos?.descuento || 0;
   const fmtSoles = new Intl.NumberFormat('es-PE', {
     style: 'currency',
     currency: 'PEN',
@@ -73,6 +74,17 @@ function TarjetasTardanzaAdminColegio() {
   }).format(descuento);
 
   const abrir = () => navigate('/admin/herramientas/tardanzas');
+
+  if (renderMetrics) {
+    const unavailable = !datos || datos.unavailable;
+    const month = datos?.mes_nombre || new Intl.DateTimeFormat('es-PE', {
+      month: 'long', timeZone: 'America/Lima',
+    }).format(new Date());
+    return renderMetrics([
+      { title: 'Tardanzas Totales', month, value: unavailable ? '—' : `${minutos} min`, kind: 'time' },
+      { title: 'Descuentos Totales', month, value: unavailable ? '—' : fmtSoles, kind: 'discount' },
+    ], abrir, loading);
+  }
 
   return (
     <div className="stats-grid" style={{ marginBottom: '1rem' }}>

@@ -76,7 +76,7 @@ async function llamarGemini(apiKey, modelo, body, timeout = 120000) {
 function errorGeminiAmigable(err, modelo, nombreMascota) {
   const status = err.response?.status;
   const googleMsg = extraerErrorGoogle(err);
-  const quien = String(nombreMascota || '').trim() || 'Vanguarcito';
+  const quien = String(nombreMascota || '').trim() || 'Santa Marta';
   if (status === 429) {
     const e = new Error(`${quien}: límite (429). ${googleMsg}`);
     e.code = 'GEMINI_RATE_LIMIT';
@@ -105,11 +105,11 @@ function errorGeminiAmigable(err, modelo, nombreMascota) {
 }
 
 /**
- * Pide a Vanguarcito (Gemini) GUÍA tipada (7 bloques) + FICHA DE APLICACIÓN tipada (7 actividades).
+ * Pide al asistente (Gemini) GUÍA tipada (7 bloques) + FICHA DE APLICACIÓN tipada (7 actividades).
  * La maquetación visual la hace la plantilla; aquí solo contenido.
  */
 function lineaMascota(nombreMascota) {
-  const n = String(nombreMascota || '').trim() || 'Vanguarcito';
+  const n = String(nombreMascota || '').trim() || 'Santa Marta';
   return `La mascota del colegio se llama ${n}. Si el texto nombra una mascota, usa solo ese nombre.`;
 }
 
@@ -118,7 +118,7 @@ function buildPromptGeneral({ titulo, grado, area, unidad, puntosClave, textoOri
     ? `\nInstrucciones del docente (prioridad alta):\n${instruccionesDocente.slice(0, 4000)}\n`
     : '';
 
-  return `Eres ${String(nombreMascota || '').trim() || 'Vanguarcito'}, didáctica para colegios en Perú. Genera SOLO JSON válido (sin markdown).
+  return `Eres ${String(nombreMascota || '').trim() || 'Santa Marta'}, didáctica para colegios en Perú. Genera SOLO JSON válido (sin markdown).
 ${lineaMascota(nombreMascota)}
 
 Debes armar DOS hojas escolares tipadas (como ficha institucional de alta calidad):
@@ -257,7 +257,7 @@ function buildPromptMatematica({ titulo, grado, area, unidad, puntosClave, texto
     ? `\nInstrucciones del docente:\n${instruccionesDocente.slice(0, 4000)}\n`
     : '';
 
-  return `Eres especialista en didáctica de MATEMÁTICA para colegios en Perú (${String(nombreMascota || '').trim() || 'Vanguarcito'}). Genera SOLO JSON válido.
+  return `Eres especialista en didáctica de MATEMÁTICA para colegios en Perú (${String(nombreMascota || '').trim() || 'Santa Marta'}). Genera SOLO JSON válido.
 ${lineaMascota(nombreMascota)}
 
 La HOJA 2 es ficha de MATEMÁTICA: mínimo 10 ejercicios numéricos en esta misma ficha (nunca cuaderno ni libreta).
@@ -404,7 +404,7 @@ async function estructurarContenidoConGemini({
     const cleaned = text.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
     parsed = JSON.parse(cleaned);
   } catch (e) {
-    const err = new Error(`${String(nombreMascota || '').trim() || 'Vanguarcito'} no devolvió una respuesta válida`);
+    const err = new Error(`${String(nombreMascota || '').trim() || 'Santa Marta'} no devolvió una respuesta válida`);
     err.code = 'GEMINI_JSON_INVALID';
     err.raw = text.slice(0, 500);
     throw err;
@@ -633,7 +633,7 @@ function contenidoDesdeFormularioMatematica({ titulo, puntosClave, textoOrigen, 
   };
 }
 
-/** Contenido sin Vanguarcito: GUÍA + PRÁCTICA tipadas mínimas. */
+/** Contenido sin asistente: GUÍA + PRÁCTICA tipadas mínimas. */
 function contenidoDesdeFormulario({ titulo, puntosClave, textoOrigen, area, estiloFicha }) {
   if (esEstiloMatematica(estiloFicha)) {
     return contenidoDesdeFormularioMatematica({ titulo, puntosClave, textoOrigen, area });
@@ -810,7 +810,7 @@ async function probarConexionVanguarcito(nombreMascota) {
       return {
         ok: true,
         codigo: 'OK',
-        mensaje: `${String(nombreMascota || '').trim() || 'Vanguarcito'} respondió correctamente. Puede generar fichas con IA.`,
+        mensaje: `${String(nombreMascota || '').trim() || 'Santa Marta'} respondió correctamente. Puede generar fichas con IA.`,
         modelo,
         clave_sufijo: sufijo,
         modelos_probados: modelosAProbar(),

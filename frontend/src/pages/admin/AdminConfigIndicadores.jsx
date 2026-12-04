@@ -1,3 +1,4 @@
+import BannerChecklistOutlined from '@mui/icons-material/ChecklistOutlined';
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import api from '../../services/api';
 import Swal from 'sweetalert2';
@@ -171,8 +172,11 @@ export default function AdminConfigIndicadores() {
   return (
     <div className="admin-ind-plantillas">
       <header className="admin-ind-hero">
-        <div className="admin-ind-hero-icon" aria-hidden="true">
-          📐
+        <div className="admin-ind-hero-icon sms-banner-icon-host" aria-hidden="true">
+          <span className="sms-banner-icon" aria-hidden="true"><BannerChecklistOutlined /></span>
+          <span className="sms-banner-icon-legacy">
+            📐
+          </span>
         </div>
         <div className="admin-ind-hero-text">
           <h1>Plantillas de indicadores</h1>

@@ -1,3 +1,6 @@
+import BannerManageSearchOutlined from '@mui/icons-material/ManageSearchOutlined';
+import AssessmentOutlined from '@mui/icons-material/AssessmentOutlined';
+import VisibilityOutlined from '@mui/icons-material/VisibilityOutlined';
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation, useSearchParams, useParams, Navigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
@@ -32,6 +35,7 @@ import AdminReportesGeneral from './AdminReportesGeneral';
 import AdminReportesTemas from './AdminReportesTemas';
 import AdminReportesNotas from './AdminReportesNotas';
 import DashboardCharts from './DashboardCharts';
+import SantaAdminHome from './SantaAdminHome';
 import { useColegio } from '../../context/ColegioContext';
 const PSICOLOGA_RUTAS_ADMIN = [
   '/admin/psicologia',
@@ -109,6 +113,7 @@ function Dashboard() {
   const { mascotaNombre } = useColegio();
   const [stats, setStats] = useState(null);
   const [loadingStats, setLoadingStats] = useState(true);
+  const [anioConsulta, setAnioConsulta] = useState(null);
   const [kpis, setKpis] = useState(null);
   const [loadingKpis, setLoadingKpis] = useState(true);
   const [errorKpis, setErrorKpis] = useState(null);
@@ -122,10 +127,12 @@ function Dashboard() {
       setLoadingStats(false);
       return;
     }
-    api.get('/admin/dashboard').then(res => {
+    setLoadingStats(true);
+    const params = anioConsulta ? { anio: anioConsulta } : undefined;
+    api.get('/admin/dashboard', { params }).then(res => {
       setStats(res.data);
     }).catch(() => setStats(null)).finally(() => setLoadingStats(false));
-  }, [user?.tipo]);
+  }, [user?.tipo, anioConsulta]);
 
   // KPIs pesados de pagos: después del dashboard, para no saturar MySQL a la vez
   useEffect(() => {
@@ -138,14 +145,17 @@ function Dashboard() {
       setLoadingNiveles(false);
       return;
     }
-    if (loadingStats) return undefined;
+    if (loadingStats || !stats?.anio) return undefined;
+    const anio = stats.anio;
+    setLoadingKpis(true);
+    setLoadingNiveles(true);
     const t = setTimeout(() => {
-      api.get('/admin/estadisticas/kpis')
+      api.get('/admin/estadisticas/kpis', { params: { anio } })
         .then((res) => setKpis(res.data))
         .catch((err) => setErrorKpis(err.response?.data?.error || 'Error al cargar estadísticas por concepto'))
         .finally(() => setLoadingKpis(false));
 
-      api.get('/admin/estadisticas/deudas-por-nivel')
+      api.get('/admin/estadisticas/deudas-por-nivel', { params: { anio } })
         .then((res) => {
           setDeudasNivel(res.data?.niveles || []);
           setDeudasNivelMeta({
@@ -161,10 +171,14 @@ function Dashboard() {
         .finally(() => setLoadingNiveles(false));
     }, 400);
     return () => clearTimeout(t);
-  }, [user?.tipo, loadingStats]);
+  }, [user?.tipo, loadingStats, stats?.anio]);
 
   const navigate = useNavigate();
   const location = useLocation();
+
+  useEffect(() => {
+    if (location.pathname === '/admin/dashboard') setAnioConsulta(null);
+  }, [location.pathname]);
   const [searchParams] = useSearchParams();
   const routeParams = useParams();
 
@@ -282,17 +296,17 @@ function Dashboard() {
     },
     '/admin/herramientas/tardanzas': {
       title: '⏱️ Tardanzas',
-      description: 'Importación huellero y descuentos del personal',
+      description: 'Marcaciones por QR y descuentos del personal',
       icon: '⏱️'
     },
     '/admin/vanguarcito': {
-      title: '🌟 Vanguarcito',
-      description: 'Gestiona el módulo Vanguarcito',
+      title: '🌟 __MASCOTA__',
+      description: 'Gestiona el módulo __MASCOTA__',
       icon: '🌟'
     },
     '/admin/comunicaciones/chat-vanguard': {
       title: '💬 Chat institucional',
-      description: 'Asistente y módulo Vanguarcito',
+      description: 'Asistente y módulo __MASCOTA__',
       icon: '💬'
     },
     '/admin/reportes/general': {
@@ -582,13 +596,15 @@ function Dashboard() {
 
     return (
       <DashboardLayout>
-        <div className="dashboard-container">
+        <div className={location.pathname === '/admin/auditoria' ? 'dashboard-container sms-audit' : 'dashboard-container'}>
           <div className="dashboard-welcome">
+            <span className="sms-banner-icon sms-banner-icon--added" aria-hidden="true"><BannerManageSearchOutlined /></span>
             <h1 style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>
-              {currentRouteInfo.icon} {String(currentRouteInfo.title || '').split('Vanguarcito').join(mascotaNombre)}
+              <span className="sms-banner-icon-legacy">{currentRouteInfo.icon} </span>
+              {String(currentRouteInfo.title || '').split('__MASCOTA__').join(mascotaNombre)}
             </h1>
             <p style={{ fontSize: '1.1rem', color: '#6b7280' }}>
-              {String(currentRouteInfo.description || '').split('Vanguarcito').join(mascotaNombre)}
+              {String(currentRouteInfo.description || '').split('__MASCOTA__').join(mascotaNombre)}
             </p>
           </div>
 
@@ -681,7 +697,7 @@ function Dashboard() {
       ).join('');
 
       const notaAula =
-        '<p class="admin-estadisticas-modal-hint">Cada fila suma el saldo de los alumnos del aula (tarifa menos monto pagado, sin saldo negativo). El total del pie coincide con el detalle por alumno.</p>';
+        '<p class="admin-estadisticas-modal-hint">Si un alumno pagó de más, Pagado llega solo hasta su tarifa y el saldo queda en cero. Ese excedente no se resta del saldo de otros alumnos.</p>';
 
       const tablaHtml = `
         ${notaAula}
@@ -739,7 +755,7 @@ function Dashboard() {
           padding: 0,
           showCloseButton: true,
           showConfirmButton: false,
-          customClass: { popup: 'admin-modal-deudas-aula', htmlContainer: 'admin-modal-deudas-html' },
+          customClass: { popup: location.pathname === '/admin/dashboard' ? 'admin-modal-deudas-aula sms-finance-dialog' : 'admin-modal-deudas-aula', htmlContainer: 'admin-modal-deudas-html' },
           didOpen: (container) => {
             container.querySelectorAll('.admin-modal-ver-detalle-btn').forEach((btn) => {
               btn.addEventListener('click', async () => {
@@ -766,11 +782,6 @@ function Dashboard() {
                   const totalD = alumnos.reduce((s, al) => s + (parseFloat(al.deuda_total) || 0), 0);
                   const totalP = alumnos.reduce((s, al) => s + (parseFloat(al.pagado) || 0), 0);
                   const totalS = alumnos.reduce((s, al) => s + (parseFloat(al.saldo) || 0), 0);
-                  const diffNeto = totalD - totalP;
-                  const notaPie =
-                    Math.abs(diffNeto - totalS) > 0.009
-                      ? `<p class="admin-estadisticas-modal-hint admin-modal-deudas-nota-pie">La columna <strong>Saldo pendiente</strong> es la suma fila a fila (mínimo 0). Puede diferir de (Tarifa − Pagado) en ${fmtAl(Math.abs(diffNeto - totalS))} si hubo abonos por encima del monto tarifario en el mismo concepto.</p>`
-                      : '';
                   const tablaAl = `
                   <div class="admin-modal-deudas-alumno-desktop-table">
                   <div class="admin-modal-deudas-tabla-wrap">
@@ -780,7 +791,6 @@ function Dashboard() {
                     <tfoot><tr style="background:linear-gradient(135deg,#d4c8e8 0%,#c4b0dc 100%);font-weight:700"><td style="text-align:center">Total</td><td style="text-align:center">${fmtAl(totalD)}</td><td style="text-align:center">${fmtAl(totalP)}</td><td class="admin-modal-deudas-saldo-total" style="text-align:center">${fmtAl(totalS)}</td></tr></tfoot>
                   </table>
                   </div>
-                  ${notaPie}
                   </div>`;
                   const cardsAlumnosHtml = alumnos.map((al, i) => {
                     const color = coloresPasteles[i % coloresPasteles.length];
@@ -805,7 +815,7 @@ function Dashboard() {
                     padding: 0,
                     showCloseButton: true,
                     showConfirmButton: false,
-                    customClass: { popup: 'admin-modal-deudas-aula admin-modal-deudas-alumnos', htmlContainer: 'admin-modal-deudas-html' },
+                    customClass: { popup: location.pathname === '/admin/dashboard' ? 'admin-modal-deudas-aula admin-modal-deudas-alumnos sms-finance-dialog' : 'admin-modal-deudas-aula admin-modal-deudas-alumnos', htmlContainer: 'admin-modal-deudas-html' },
                     didOpen: (c) => {
                       c.querySelector('.admin-modal-volver-btn')?.addEventListener('click', () => {
                         Swal.close();
@@ -836,7 +846,7 @@ function Dashboard() {
   const fmt = (n) => (n == null || n === '' ? '—' : typeof n === 'number' ? n.toLocaleString('es-PE', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) : String(n));
   const fmtMonto = (n, moneda = stats?.moneda || 'S/') => (n == null || n === '' ? '—' : `${moneda} ${parseFloat(n).toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
 
-  const anio = stats?.anio_activo ?? '—';
+  const anio = stats?.anio ?? stats?.anio_activo ?? '—';
   const cards = [
     { key: 'grados', title: 'Total Grados', icon: '📚', value: loadingStats ? '—' : fmt(stats?.total_grados), color: coloresPasteles[0] },
     { key: 'trabajadores', title: 'Total Trabajadores', icon: '👥', value: loadingStats ? '—' : fmt(stats?.total_trabajadores), color: coloresPasteles[1] },
@@ -853,7 +863,7 @@ function Dashboard() {
     {
       key: 'ingresos',
       title: `Total Ingresos (${anio})`,
-      subtitle: 'Suma de montos tarifarios (sin mora)',
+      subtitle: 'Lo aplicado a la tarifa. Presupuesto − deuda',
       icon: '💰',
       value: loadingStats ? '—' : fmtMonto(stats?.total_ingresos),
       color: coloresPasteles[5],
@@ -861,32 +871,33 @@ function Dashboard() {
     {
       key: 'deuda',
       title: `Total Deuda (${anio})`,
-      subtitle: 'Presupuesto − ingresos (solo monto)',
+      subtitle: 'Saldo de matrícula y pensiones, sin pagos de más',
       icon: '⚠️',
       value: loadingStats ? '—' : fmtMonto(stats?.total_deuda),
       color: coloresPasteles[6],
     },
   ];
 
-  return (
-    <DashboardLayout>
-      <BirthdayWidget />
-      <EleccionesCampanaBanner />
-      <div className="dashboard-container">
-        {user?.tipo === 'ADMINISTRADOR' && <TarjetasTardanzaAdminColegio />}
-        <TarjetasTardanzaPersonal />
-        <div className="admin-stats-grid">
-          {cards.map((card) => (
-            <div key={card.key} className="admin-stat-card" style={{ background: card.color }}>
-              <div className="admin-stat-icon">{card.icon}</div>
-              <div className="admin-stat-content">
-                <h3 className="admin-stat-title">{card.title}</h3>
-                {card.subtitle && <span className="admin-stat-subtitle">{card.subtitle}</span>}
-                <div className="admin-stat-value">{card.value}</div>
-              </div>
-            </div>
-          ))}
+  const santaAdminHome = user?.tipo === 'ADMINISTRADOR' && location.pathname === '/admin/dashboard';
+  const statsGrid = (
+    <div className="admin-stats-grid" aria-label="Indicadores institucionales" aria-busy={loadingStats}>
+      {cards.map((card) => (
+        <div key={card.key} className="admin-stat-card" style={{ background: card.color }}>
+          <div className="admin-stat-icon">{card.icon}</div>
+          <div className="admin-stat-content">
+            <h3 className="admin-stat-title">{card.title}</h3>
+            {card.subtitle && <span className="admin-stat-subtitle">{card.subtitle}</span>}
+            <div className="admin-stat-value">{card.value}</div>
+          </div>
         </div>
+      ))}
+    </div>
+  );
+  const details = (
+      <div className="dashboard-container">
+        {!santaAdminHome && user?.tipo === 'ADMINISTRADOR' && <TarjetasTardanzaAdminColegio />}
+        {!santaAdminHome && <TarjetasTardanzaPersonal />}
+        {!santaAdminHome && statsGrid}
 
         {/* Cuadro de Estadísticas por Matrícula y Meses (pagos/pensiones) */}
         {(user?.tipo === 'ADMINISTRADOR' || user?.tipo === 'PROMOTORIA') && (
@@ -903,10 +914,9 @@ function Dashboard() {
                 {kpis && Array.isArray(kpis.conceptos) && kpis.conceptos.length > 0 ? (
                   <div className="admin-estadisticas-table-wrapper">
                     <h2 className="admin-estadisticas-subtitle">Estadísticas de pagos (matrícula y pensiones)</h2>
-                    <p className="admin-estadisticas-lead">
-                      Tarifa: monto esperado del concepto. Pagado: solo monto tarifario (sin mora). Saldo pendiente: suma por alumno
-                      del faltante respecto a la tarifa (mínimo 0 por alumno).
-                    </p>
+                    {!santaAdminHome && <p className="admin-estadisticas-lead">
+                      Tarifa: monto esperado del concepto. Pagado: solo hasta la tarifa de cada alumno; si pagó de más, el excedente no se cuenta. Saldo pendiente: lo que falta, y queda en cero cuando ya cubrió la tarifa.
+                    </p>}
 
                     {/* Solo móvil: cards por concepto */}
                     <div className="admin-estadisticas-mobile-cards">
@@ -914,7 +924,7 @@ function Dashboard() {
                         <div
                           key={row.tipo}
                           className="admin-estadisticas-concept-card"
-                          style={{ background: coloresPasteles[index % coloresPasteles.length] }}
+                          style={santaAdminHome ? undefined : { background: coloresPasteles[index % coloresPasteles.length] }}
                         >
                           <div className="admin-estadisticas-concept-card-header">
                             <span className="admin-estadisticas-concept-card-title">{row.concepto}</span>
@@ -925,7 +935,7 @@ function Dashboard() {
                               title="Ver Deudas"
                               aria-label="Ver Deudas"
                             >
-                              👁️
+                              {santaAdminHome ? <VisibilityOutlined aria-hidden="true" /> : '👁️'}
                             </button>
                           </div>
                           <div className="admin-estadisticas-concept-card-body">
@@ -974,7 +984,7 @@ function Dashboard() {
                                   title="Ver Deudas"
                                   aria-label="Ver Deudas"
                                 >
-                                  👁️
+                                  {santaAdminHome ? <VisibilityOutlined aria-hidden="true" /> : '👁️'}
                                 </button>
                               </td>
                             </tr>
@@ -995,6 +1005,7 @@ function Dashboard() {
                     </div>
 
                     <DashboardCharts
+                      premium={santaAdminHome}
                       kpis={kpis}
                       niveles={deudasNivel}
                       nivelesMeta={deudasNivelMeta}
@@ -1010,6 +1021,28 @@ function Dashboard() {
           </div>
         )}
       </div>
+  );
+
+  return (
+    <DashboardLayout>
+      <BirthdayWidget />
+      <EleccionesCampanaBanner />
+      {santaAdminHome ? (
+        <>
+          <SantaAdminHome
+            stats={stats}
+            cards={cards}
+            loadingStats={loadingStats}
+            onCambiarAnio={(anio) => setAnioConsulta(anio)}
+          />
+          <section className="sms-finance" aria-labelledby="sms-finance-heading">
+            <div className="sms-panel-heading">
+              <h2 id="sms-finance-heading"><AssessmentOutlined aria-hidden="true" /> Estadísticas y Controles Administrativos</h2>
+            </div>
+            {details}
+          </section>
+        </>
+      ) : details}
     </DashboardLayout>
   );
 }

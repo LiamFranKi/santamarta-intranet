@@ -15,7 +15,7 @@ import ConductaRegistrosAlumno from '../ConductaRegistrosAlumno';
 const MENU_ACADEMICO_ALUMNO = [
   { key: 'asistencias', label: 'Asistencias', icon: '✅' },
   { key: 'incidencias', label: 'Incidencias', icon: '⚠️' },
-  { key: 'imprimir_qr', label: 'Imprimir QR', icon: '🖨️' },
+  { key: 'imprimir_qr', label: 'Carnet QR', icon: '🖨️' },
   { key: 'notas_detalladas', label: 'Notas Detalladas', icon: '📊' },
   { key: 'ver_libreta', label: 'Ver Libreta', icon: '📄' },
 ];

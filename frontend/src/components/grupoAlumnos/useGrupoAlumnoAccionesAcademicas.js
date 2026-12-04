@@ -152,7 +152,6 @@ export function useGrupoAlumnoAccionesAcademicas({ grupoId, grupoInfo, puedeElim
       try {
         Swal.fire({ title: 'Generando carnet…', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
         const { data } = await api.get(`/admin/academico/grupos/${grupoId}/qr-carnets`);
-        Swal.close();
         const carnets = data.carnets || [];
         const uno = carnets.find((c) => Number(c.alumno_id) === Number(alumno.id));
         if (!uno) {

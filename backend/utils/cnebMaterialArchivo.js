@@ -202,7 +202,7 @@ function htmlMaterial({ ses, colegio, grupo, fecha, parte, mascotaUri, nombreMas
   if (!cuerpo.trim()) return '';
   const logo = logoData();
   const vanguarcito = mascotaUri || uriAsset('vanguarcito.png');
-  const etiquetaMascota = esc(nombreMascota || 'Vanguarcito');
+  const etiquetaMascota = esc(nombreMascota || 'Santa Marta');
   const aula = [grupo?.grado, grupo?.seccion].filter((x) => x != null && String(x).trim()).join(' ');
   const curso = ses.curso_nombre || ses.area_nombre || '';
   const kicker = esFicha ? 'Ficha de trabajo' : 'Para leer';
@@ -267,7 +267,7 @@ function htmlMaterial({ ses, colegio, grupo, fecha, parte, mascotaUri, nombreMas
 
 async function bufferPdfBonito({ ses, colegio, grupo, fecha, parte }) {
   let mascotaUri = null;
-  let nombreMascota = 'Vanguarcito';
+  let nombreMascota = 'Santa Marta';
   try {
     const { leerMascota, dataUriDe } = require('./mascotaColegio');
     const mascota = await leerMascota(colegio?.id || 1);

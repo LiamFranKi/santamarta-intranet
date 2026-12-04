@@ -42,7 +42,7 @@ function fechaTextoLima(date) {
   return moment(date).tz(ZONA_LIMA).format('DD/MM/YYYY');
 }
 
-/** Cierre de VanguardRoom: 1 min extra para firmar / salir del video. */
+/** Cierre de la sala: 1 min extra para firmar / salir del video. */
 function enVentanaGraciaCierre(cerradaEn, graciaSeg = 60) {
   if (!cerradaEn) return false;
   const raw = String(cerradaEn).trim().replace('T', ' ').slice(0, 19);

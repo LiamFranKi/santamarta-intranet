@@ -3,7 +3,6 @@ import Swal from 'sweetalert2';
 import api from '../../services/api';
 
 const API = '/admin/reclamos-sugerencias';
-const WEB = 'https://www.vanguardschools.com';
 
 const COLORES = [
   { id: 'from-green-500 to-emerald-500', label: 'Verde' },
@@ -61,7 +60,7 @@ function ConvenioFoto({ ruta, alt, className }) {
         obj = URL.createObjectURL(res.data);
         if (alive) setSrc(obj);
       } catch {
-        if (alive) setSrc(`${WEB}${ruta}`);
+        if (alive) setSrc('');
       }
     })();
     return () => {
@@ -298,9 +297,6 @@ export default function AdminWebConvenios() {
           <h3>Convenios</h3>
           <p>Títulos, textos, logo, foto y PDF de cada alianza que se ve en la web.</p>
         </div>
-        <a className="wp-web-link" href={`${WEB}/convenios`} target="_blank" rel="noopener noreferrer">
-          Ver en la web
-        </a>
       </header>
 
       {necesitaMigracion && (

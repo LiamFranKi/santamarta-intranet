@@ -5,6 +5,12 @@ const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
 const { query, execute } = require('../utils/mysql');
+const { esArchivoPerfilDefecto, fotoParaGuardar } = require('../utils/fotoPerfilDefecto');
+const {
+  esNombreCategoriaMatricula,
+  sqlEsCategoriaMatricula,
+  asegurarCategoriaMatricula,
+} = require('../utils/categoriaMatricula');
 const { mergeObservacionesTutor } = require('../utils/tutorDeudoresService');
 const {
   enviarNotificacionBroadcast,
@@ -43,6 +49,61 @@ const kpisMemo = memoKeyed(60 * 1000);
 const deudasMemo = memoKeyed(60 * 1000);
 
 const ANIO_PAGO_SQL = sqlFiltroAnioPago('p');
+
+/**
+ * Deuda de matrícula y pensiones del año: por alumno y por concepto,
+ * solo lo que falta (max(0, tarifa − pagado)). Un pago de más, una mora
+ * u otro concepto no reduce la deuda de otro mes.
+ */
+async function calcularDeudaTarifaria(colegioId, anio, totalPensiones) {
+  const nPensiones = Math.max(0, parseInt(totalPensiones, 10) || 0);
+  const matriculas = await query(
+    `SELECT m.id, c.pension, c.matricula
+     FROM matriculas m
+     INNER JOIN grupos g ON g.id = m.grupo_id
+     INNER JOIN costos c ON c.id = m.costo_id
+     INNER JOIN alumnos a ON a.id = m.alumno_id
+     WHERE m.colegio_id = ? AND g.anio = ? AND (m.estado = 0)`,
+    [colegioId, anio]
+  );
+  if (!matriculas.length || nPensiones < 0) return 0;
+  const detRows = await query(
+    `SELECT p.matricula_id, p.tipo, COALESCE(p.nro_pago, 0) AS nro_pago,
+            COALESCE(SUM(p.monto), 0) AS total
+     FROM matriculas m
+     INNER JOIN grupos g ON g.id = m.grupo_id
+     INNER JOIN pagos p ON p.matricula_id = m.id
+       AND p.colegio_id = m.colegio_id
+       AND p.estado = 'ACTIVO' AND p.estado_pago = 'CANCELADO'
+     WHERE m.colegio_id = ? AND g.anio = ? AND (m.estado = 0)
+       AND (p.tipo = 0 OR (p.tipo = 1 AND p.nro_pago >= 1 AND p.nro_pago <= ? AND ${ANIO_PAGO_SQL}))
+     GROUP BY p.matricula_id, p.tipo, p.nro_pago`,
+    [colegioId, anio, nPensiones, anio, anio]
+  );
+  const pagosPorMatricula = {};
+  for (const row of detRows || []) {
+    const mid = row.matricula_id;
+    if (!pagosPorMatricula[mid]) pagosPorMatricula[mid] = { t0: 0, pens: {} };
+    const tipo = parseInt(row.tipo, 10);
+    const tot = parseFloat(row.total || 0);
+    if (tipo === 0) pagosPorMatricula[mid].t0 = tot;
+    else if (tipo === 1) {
+      const nro = parseInt(row.nro_pago, 10);
+      if (nro >= 1 && nro <= nPensiones) pagosPorMatricula[mid].pens[nro] = tot;
+    }
+  }
+  let deuda = 0;
+  for (const mat of matriculas) {
+    const pm = pagosPorMatricula[mat.id] || { t0: 0, pens: {} };
+    deuda += Math.max(0, parseFloat(mat.matricula || 0) - pm.t0);
+    const pension = parseFloat(mat.pension || 0);
+    for (let i = 1; i <= nPensiones; i += 1) {
+      deuda += Math.max(0, pension - (pm.pens[i] || 0));
+    }
+  }
+  return Math.round(deuda * 100) / 100;
+}
+
 const phpSerialize = require('php-serialize');
 
 const personalStorageAdmin = multer.diskStorage({
@@ -321,18 +382,33 @@ async function obtenerAdjuntosPorRemitenteFecha(remitenteId, fechaHora, mensajeR
 /**
  * GET /api/admin/dashboard
  * Estadísticas para el administrador (año activo).
- * Matrículas solo Regular (0): presupuesto = tarifa (matrícula + N pensiones); ingresos = SUM(monto) cobrado.
+ * Matrículas solo Regular (0) con alumno vigente: presupuesto = tarifa (matrícula + N pensiones).
+ * Ingresos = presupuesto − deuda: solo lo aplicado a esa tarifa. El excedente no entra.
+ * Deuda = saldo de matrícula y pensiones, sin descontar esos excedentes.
  * Si se pasa a Retirado/Traslado/Irregular, la matrícula sale del año y los totales se actualizan.
  */
 router.get('/dashboard', async (req, res) => {
   try {
     const { colegio_id } = req.user;
-    const data = await dashMemo.run(String(colegio_id), async () => {
+    const anioParam = parseInt(req.query.anio, 10);
+    const cacheKey = `${colegio_id}:${Number.isFinite(anioParam) && anioParam > 0 ? anioParam : 'activo'}`;
+    const data = await dashMemo.run(cacheKey, async () => {
       const [colegio] = await query(
         'SELECT anio_activo, total_pensiones, moneda, inicio_pensiones FROM colegios WHERE id = ? LIMIT 1',
         [colegio_id]
       );
-      const anioActivo = parseInt(colegio?.anio_activo || new Date().getFullYear(), 10);
+      const anioOficial = parseInt(colegio?.anio_activo || new Date().getFullYear(), 10);
+      const anioPedido = Number.isFinite(anioParam) && anioParam >= 2000 && anioParam <= 2100
+        ? anioParam
+        : anioOficial;
+      const aniosRows = await query(
+        'SELECT DISTINCT anio FROM grupos WHERE colegio_id = ? AND anio IS NOT NULL ORDER BY anio DESC',
+        [colegio_id]
+      );
+      const anios = [...new Set(
+        [anioOficial, ...aniosRows.map((r) => parseInt(r.anio, 10)).filter((n) => n >= 2000 && n <= 2100)]
+      )].sort((a, b) => b - a);
+      const anioActivo = anioPedido;
       const totalPensiones = parseInt(colegio?.total_pensiones || 10);
       const moneda = colegio?.moneda || 'S/';
 
@@ -350,6 +426,7 @@ router.get('/dashboard', async (req, res) => {
           `SELECT COUNT(DISTINCT m.alumno_id) as total
            FROM matriculas m
            INNER JOIN grupos g ON g.id = m.grupo_id
+           INNER JOIN alumnos a ON a.id = m.alumno_id
            WHERE m.colegio_id = ? AND g.anio = ? AND (m.estado = 0)`,
           [colegio_id, anioActivo]
         ),
@@ -358,6 +435,7 @@ router.get('/dashboard', async (req, res) => {
            FROM familias f
            INNER JOIN matriculas m ON m.alumno_id = f.alumno_id AND m.colegio_id = ?
            INNER JOIN grupos g ON g.id = m.grupo_id
+           INNER JOIN alumnos a ON a.id = m.alumno_id
            WHERE g.anio = ? AND (m.estado = 0)`,
           [colegio_id, anioActivo]
         )
@@ -366,6 +444,7 @@ router.get('/dashboard', async (req, res) => {
       let presupuestoAnual = 0;
       let totalIngresos = 0;
       let totalMoraRecaudada = 0;
+      let totalDeuda = 0;
       try {
         const [rPresupuestoRows, rIngresosRows] = await withTimeout(
           Promise.all([
@@ -374,6 +453,7 @@ router.get('/dashboard', async (req, res) => {
                FROM matriculas m
                INNER JOIN grupos g ON g.id = m.grupo_id
                INNER JOIN costos c ON c.id = m.costo_id
+               INNER JOIN alumnos a ON a.id = m.alumno_id
                WHERE m.colegio_id = ? AND g.anio = ? AND (m.estado = 0)`,
               [totalPensiones, colegio_id, anioActivo]
             ),
@@ -394,8 +474,10 @@ router.get('/dashboard', async (req, res) => {
           'dashboard-pagos'
         );
         presupuestoAnual = parseFloat(rPresupuestoRows?.[0]?.presupuesto || 0);
-        totalIngresos = parseFloat(rIngresosRows?.[0]?.total_ingresos || 0);
         totalMoraRecaudada = parseFloat(rIngresosRows?.[0]?.total_mora || 0);
+        totalDeuda = await calcularDeudaTarifaria(colegio_id, anioActivo, totalPensiones);
+        totalIngresos = Math.round((presupuestoAnual - totalDeuda) * 100) / 100;
+        if (totalIngresos < 0) totalIngresos = 0;
       } catch (e) {
         console.warn('⚠️ [ADMIN DASHBOARD] Totales de pagos omitidos (MySQL ocupado):', e.message);
       }
@@ -412,9 +494,11 @@ router.get('/dashboard', async (req, res) => {
         presupuesto_anual: presupuestoAnual,
         total_ingresos: totalIngresos,
         total_mora_recaudada: totalMoraRecaudada,
-        total_deuda: Math.max(0, presupuestoAnual - totalIngresos),
+        total_deuda: totalDeuda,
         moneda,
-        anio_activo: anioActivo
+        anio: anioPedido,
+        anio_activo: anioOficial,
+        anios,
       };
     });
     res.json(data);
@@ -427,7 +511,7 @@ router.get('/dashboard', async (req, res) => {
 /**
  * GET /api/admin/estadisticas/kpis
  * KPIs para la página Estadísticas (pagos/pensiones). Opcional: ?anio=2026
- * Pagado / total_cobrado: solo SUM(monto); la mora no entra en estos totales.
+ * Pagado: por alumno, solo hasta su tarifa. Un pago de más no se cuenta y el saldo queda en cero.
  */
 router.get('/estadisticas/kpis', async (req, res) => {
   try {
@@ -448,6 +532,7 @@ router.get('/estadisticas/kpis', async (req, res) => {
        FROM matriculas m
        INNER JOIN grupos g ON g.id = m.grupo_id
        INNER JOIN costos c ON c.id = m.costo_id
+       INNER JOIN alumnos a ON a.id = m.alumno_id
        WHERE m.colegio_id = ? AND g.anio = ? AND (m.estado = 0)`,
       [colegio_id, anio]
     );
@@ -477,38 +562,14 @@ router.get('/estadisticas/kpis', async (req, res) => {
          WHERE m.colegio_id = ? AND g.anio = ? AND (m.estado = 0)`;
     const pagosBase = [colegio_id, anio];
 
-    let totalCobrado = 0;
-    let pagadoPorTipo = {};
     const pagosPorMatricula = {};
     let cantidadDeudores = 0;
 
     if (matriculasPagadas.length > 0) {
       const [
-        rIngMatRows,
-        rIngPensRows,
-        pagosMatricula,
-        pagosPensiones,
         detRows,
         pagadoPorMatriculaRows
       ] = await Promise.all([
-        query(
-          `SELECT COALESCE(SUM(p.monto), 0) as total ${pagosJoin} AND p.tipo = 0`,
-          pagosBase
-        ),
-        query(
-          `SELECT COALESCE(SUM(p.monto), 0) as total ${pagosJoin} AND p.tipo > 0 AND ${ANIO_PAGO_SQL}`,
-          [...pagosBase, anio, anio]
-        ),
-        query(
-          `SELECT p.tipo, COALESCE(SUM(p.monto), 0) as total ${pagosJoin} AND p.tipo = 0 GROUP BY p.tipo`,
-          pagosBase
-        ),
-        query(
-          `SELECT p.tipo, p.nro_pago, COALESCE(SUM(p.monto), 0) as total
-           ${pagosJoin} AND p.tipo = 1 AND p.nro_pago >= 1 AND p.nro_pago <= ? AND ${ANIO_PAGO_SQL}
-           GROUP BY p.tipo, p.nro_pago`,
-          [...pagosBase, totalPensiones, anio, anio]
-        ),
         query(
           `SELECT p.matricula_id, p.tipo, COALESCE(p.nro_pago, 0) AS nro_pago,
                   COALESCE(SUM(p.monto), 0) AS total
@@ -525,16 +586,6 @@ router.get('/estadisticas/kpis', async (req, res) => {
         )
       ]);
 
-      totalCobrado = parseFloat(rIngMatRows?.[0]?.total || 0) + parseFloat(rIngPensRows?.[0]?.total || 0);
-      (pagosMatricula || []).forEach((row) => {
-        pagadoPorTipo[row.tipo] = parseFloat(row.total || 0);
-      });
-      (pagosPensiones || []).forEach((row) => {
-        const idx = parseInt(row.nro_pago, 10);
-        if (idx >= 1 && idx <= totalPensiones) {
-          pagadoPorTipo[idx] = parseFloat(row.total || 0);
-        }
-      });
       (detRows || []).forEach((row) => {
         const mid = row.matricula_id;
         if (!pagosPorMatricula[mid]) pagosPorMatricula[mid] = { t0: 0, pens: {} };
@@ -557,7 +608,6 @@ router.get('/estadisticas/kpis', async (req, res) => {
       }
     }
 
-    const totalDeuda = Math.max(0, presupuestoAnual - totalCobrado);
     const alumnosAlDia = Math.max(0, alumnosTotal - cantidadDeudores);
 
     // Desglose por concepto (Matrícula + meses de pensión)
@@ -578,20 +628,23 @@ router.get('/estadisticas/kpis', async (req, res) => {
     ];
 
     const conceptos = [];
-    // Matrícula — saldo pendiente = suma por alumno de max(0, tarifa − pagado monto)
-    const pagadoMatricula = pagadoPorTipo[0] || 0;
+    const redondear = (n) => Math.round((parseFloat(n) || 0) * 100) / 100;
+    // Por alumno: pagado cuenta solo hasta la tarifa. El excedente no baja el saldo de otro.
+    let pagadoMatricula = 0;
     let saldoMatriculaSum = 0;
     for (const mat of matriculasPagadas || []) {
       const pm = pagosPorMatricula[mat.id] || { t0: 0, pens: {} };
       const esp = parseFloat(mat.matricula || 0);
-      saldoMatriculaSum += Math.max(0, esp - pm.t0);
+      const pag = pm.t0 || 0;
+      pagadoMatricula += Math.min(pag, esp);
+      saldoMatriculaSum += Math.max(0, esp - pag);
     }
     conceptos.push({
       tipo: 0,
       concepto: 'Matrícula',
-      total_pagar: totalMatriculaEsperado,
-      pagado: pagadoMatricula,
-      deuda: saldoMatriculaSum
+      total_pagar: redondear(totalMatriculaEsperado),
+      pagado: redondear(pagadoMatricula),
+      deuda: redondear(saldoMatriculaSum)
     });
 
     // Meses de pensión: index 1..totalPensiones mapeado a Marzo..Diciembre
@@ -600,22 +653,26 @@ router.get('/estadisticas/kpis', async (req, res) => {
       if (indiceMesCalendario > 12) continue;
       const nombreMes = nombresMes[indiceMesCalendario] || `Mes ${i}`;
       const totalMes = esperadoPensionPorTipo[i] || 0;
-      const pagadoMes = pagadoPorTipo[i] || 0;
+      let pagadoMes = 0;
       let saldoMesSum = 0;
       for (const mat of matriculasPagadas || []) {
         const pm = pagosPorMatricula[mat.id] || { t0: 0, pens: {} };
         const esp = parseFloat(mat.pension || 0);
         const pag = pm.pens[i] || 0;
+        pagadoMes += Math.min(pag, esp);
         saldoMesSum += Math.max(0, esp - pag);
       }
       conceptos.push({
         tipo: i,
         concepto: nombreMes,
-        total_pagar: totalMes,
-        pagado: pagadoMes,
-        deuda: saldoMesSum
+        total_pagar: redondear(totalMes),
+        pagado: redondear(pagadoMes),
+        deuda: redondear(saldoMesSum)
       });
     }
+
+    const totalDeuda = redondear(conceptos.reduce((s, c) => s + (parseFloat(c.deuda) || 0), 0));
+    const totalCobrado = redondear(conceptos.reduce((s, c) => s + (parseFloat(c.pagado) || 0), 0));
 
     return {
       anio,
@@ -671,6 +728,7 @@ router.get('/estadisticas/deudas-por-nivel', async (req, res) => {
        INNER JOIN grupos g ON g.id = m.grupo_id
        INNER JOIN niveles n ON n.id = g.nivel_id
        INNER JOIN costos c ON c.id = m.costo_id
+       INNER JOIN alumnos a ON a.id = m.alumno_id
        WHERE m.colegio_id = ? AND g.anio = ? AND (m.estado = 0)
        ORDER BY n.nombre ASC`,
       [colegio_id, anio]
@@ -806,15 +864,16 @@ router.get('/estadisticas/deudas-por-aula', async (req, res) => {
     }
 
     if (tipoParam === 0) {
-      // Matrícula: saldo por aula = Σ por alumno max(0, tarifa − pagado monto tipo 0)
+      // Matrícula: pagado por alumno solo hasta su tarifa; el excedente no se cuenta
       const porGrupo = await query(
         `SELECT m.grupo_id,
            SUM(c.matricula) AS deuda_total,
-           SUM(COALESCE(pg.pagado_mat, 0)) AS pagado,
+           SUM(LEAST(c.matricula, COALESCE(pg.pagado_mat, 0))) AS pagado,
            SUM(GREATEST(0, c.matricula - COALESCE(pg.pagado_mat, 0))) AS saldo
          FROM matriculas m
          INNER JOIN grupos g ON g.id = m.grupo_id
          INNER JOIN costos c ON c.id = m.costo_id
+         INNER JOIN alumnos al ON al.id = m.alumno_id
          LEFT JOIN (
            SELECT p.matricula_id, SUM(p.monto) AS pagado_mat
            FROM pagos p
@@ -822,13 +881,8 @@ router.get('/estadisticas/deudas-por-aula', async (req, res) => {
            GROUP BY p.matricula_id
          ) pg ON pg.matricula_id = m.id
          WHERE m.colegio_id = ? AND g.anio = ? AND (m.estado = 0)
-           AND EXISTS (
-             SELECT 1 FROM pagos p2
-             WHERE p2.matricula_id = m.id AND p2.colegio_id = ? AND p2.estado = 'ACTIVO'
-               AND p2.tipo = 0 AND p2.estado_pago = 'CANCELADO'
-           )
          GROUP BY m.grupo_id`,
-        [colegio_id, colegio_id, anio, colegio_id]
+        [colegio_id, colegio_id, anio]
       );
       const mapGrupo = {};
       (porGrupo || []).forEach((r) => {
@@ -859,11 +913,12 @@ router.get('/estadisticas/deudas-por-aula', async (req, res) => {
     const porGrupoPension = await query(
       `SELECT m.grupo_id,
          SUM(c.pension) AS deuda_total,
-         SUM(COALESCE(pg.pagado_pens, 0)) AS pagado,
+         SUM(LEAST(c.pension, COALESCE(pg.pagado_pens, 0))) AS pagado,
          SUM(GREATEST(0, c.pension - COALESCE(pg.pagado_pens, 0))) AS saldo
        FROM matriculas m
        INNER JOIN grupos g ON g.id = m.grupo_id
        INNER JOIN costos c ON c.id = m.costo_id
+       INNER JOIN alumnos al ON al.id = m.alumno_id
        LEFT JOIN (
          SELECT p.matricula_id, SUM(p.monto) AS pagado_pens
          FROM pagos p
@@ -872,13 +927,8 @@ router.get('/estadisticas/deudas-por-aula', async (req, res) => {
          GROUP BY p.matricula_id
        ) pg ON pg.matricula_id = m.id
        WHERE m.colegio_id = ? AND g.anio = ? AND (m.estado = 0)
-         AND EXISTS (
-           SELECT 1 FROM pagos p2
-           WHERE p2.matricula_id = m.id AND p2.colegio_id = ? AND p2.estado = 'ACTIVO'
-             AND p2.tipo = 0 AND p2.estado_pago = 'CANCELADO'
-         )
        GROUP BY m.grupo_id`,
-      [colegio_id, nroPago, anio, anio, colegio_id, anio, colegio_id]
+      [colegio_id, nroPago, anio, anio, colegio_id, anio]
     );
 
     const nombresMes = ['', 'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
@@ -947,24 +997,20 @@ router.get('/estadisticas/deudas-por-aula/alumnos', async (req, res) => {
          FROM matriculas m
          INNER JOIN costos c ON c.id = m.costo_id
          INNER JOIN alumnos a ON a.id = m.alumno_id
-         WHERE m.grupo_id = ? AND m.colegio_id = ? AND (m.estado = 0)
-           AND EXISTS (
-             SELECT 1 FROM pagos p
-             WHERE p.matricula_id = m.id AND p.colegio_id = ? AND p.estado = 'ACTIVO'
-               AND p.tipo = 0 AND p.estado_pago = 'CANCELADO'
-           )`,
-        [colegio_id, grupoId, colegio_id, colegio_id]
+         WHERE m.grupo_id = ? AND m.colegio_id = ? AND (m.estado = 0)`,
+        [colegio_id, grupoId, colegio_id]
       );
       const alumnos = (rows || []).map(r => {
         const deudaTotal = parseFloat(r.deuda_total) || 0;
-        const pagado = parseFloat(r.pagado) || 0;
-        const saldo = Math.max(0, deudaTotal - pagado);
+        const pagadoReal = parseFloat(r.pagado) || 0;
+        const pagado = Math.min(pagadoReal, deudaTotal);
+        const saldo = Math.max(0, deudaTotal - pagadoReal);
         return {
           alumno_id: r.alumno_id,
           nombre: nombreAlumno(r),
           deuda_total: deudaTotal,
-          pagado,
-          saldo
+          pagado: Math.round(pagado * 100) / 100,
+          saldo: Math.round(saldo * 100) / 100
         };
       });
       alumnos.sort((a, b) => (b.saldo - a.saldo));
@@ -987,26 +1033,22 @@ router.get('/estadisticas/deudas-por-aula/alumnos', async (req, res) => {
        FROM matriculas m
        INNER JOIN costos c ON c.id = m.costo_id
        INNER JOIN alumnos a ON a.id = m.alumno_id
-       WHERE m.grupo_id = ? AND m.colegio_id = ? AND (m.estado = 0)
-         AND EXISTS (
-           SELECT 1 FROM pagos p
-           WHERE p.matricula_id = m.id AND p.colegio_id = ? AND p.estado = 'ACTIVO'
-             AND p.tipo = 0 AND p.estado_pago = 'CANCELADO'
-         )`,
-      [colegio_id, nroPago, anio, anio, grupoId, colegio_id, colegio_id]
+       WHERE m.grupo_id = ? AND m.colegio_id = ? AND (m.estado = 0)`,
+      [colegio_id, nroPago, anio, anio, grupoId, colegio_id]
     );
     const nombresMes = ['', 'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
     const nombreMes = (2 + nroPago) <= 12 ? (nombresMes[2 + nroPago] || `Mes ${nroPago}`) : `Mes ${nroPago}`;
     const alumnos = (rows || []).map(r => {
       const deudaTotal = parseFloat(r.deuda_total) || 0;
-      const pagado = parseFloat(r.pagado) || 0;
-      const saldo = Math.max(0, deudaTotal - pagado);
+      const pagadoReal = parseFloat(r.pagado) || 0;
+      const pagado = Math.min(pagadoReal, deudaTotal);
+      const saldo = Math.max(0, deudaTotal - pagadoReal);
       return {
         alumno_id: r.alumno_id,
         nombre: nombreAlumno(r),
         deuda_total: deudaTotal,
-        pagado,
-        saldo
+        pagado: Math.round(pagado * 100) / 100,
+        saldo: Math.round(saldo * 100) / 100
       };
     });
     alumnos.sort((a, b) => (b.saldo - a.saldo));
@@ -1060,7 +1102,6 @@ router.get('/estadisticas/deudores-lista', async (req, res) => {
     const baseMatriculaParams = () => {
       const p = [colegio_id, anio];
       if (useGrupoFilter) p.push(grupoIdQ);
-      p.push(colegio_id);
       return p;
     };
 
@@ -1145,12 +1186,7 @@ router.get('/estadisticas/deudores-lista', async (req, res) => {
       INNER JOIN niveles n ON n.id = g.nivel_id
       INNER JOIN costos c ON c.id = m.costo_id
       INNER JOIN alumnos a ON a.id = m.alumno_id
-      WHERE m.colegio_id = ? AND g.anio = ?${grupoAndSql} AND (m.estado = 0)
-        AND EXISTS (
-          SELECT 1 FROM pagos p
-          WHERE p.matricula_id = m.id AND p.colegio_id = ? AND p.estado = 'ACTIVO'
-            AND p.tipo = 0 AND p.estado_pago = 'CANCELADO'
-        )`;
+      WHERE m.colegio_id = ? AND g.anio = ?${grupoAndSql} AND (m.estado = 0)`;
 
     const todos = String(tipoRaw || '').toLowerCase() === 'todos';
 
@@ -2784,12 +2820,7 @@ router.get('/institucional/categorias', requireAdminOCoordinadorGetInstitucional
       [colegio_id]
     );
     if (excluirMatricula) {
-      categorias = (categorias || []).filter((c) => {
-        const n = String(c.nombre || '')
-          .toUpperCase()
-          .trim();
-        return !(n.includes('MATRICUL') || n === 'MATRICULA');
-      });
+      categorias = (categorias || []).filter((c) => !esNombreCategoriaMatricula(c.nombre));
     }
     res.json({ categorias: categorias || [] });
   } catch (err) {
@@ -2804,6 +2835,14 @@ router.post('/institucional/categorias', requireSoloAdministrador, async (req, r
     const { nombre, descripcion = '', orden = 0 } = req.body || {};
     if (!nombre || !String(nombre).trim()) {
       return res.status(400).json({ error: 'El nombre es obligatorio' });
+    }
+    if (esNombreCategoriaMatricula(nombre)) {
+      const id = await asegurarCategoriaMatricula(colegio_id, {
+        nombre: String(nombre).trim(),
+        descripcion,
+        orden,
+      });
+      return res.status(200).json({ success: true, id });
     }
     const r = await execute(
       `INSERT INTO institucional_categorias (colegio_id, nombre, descripcion, orden, activo)
@@ -2890,9 +2929,7 @@ router.get('/institucional/documentos', requireAdminOCoordinadorGetInstitucional
       params.push(parseInt(categoria_id, 10));
     }
     if (excluirMatricula) {
-      sql += ` AND NOT (
-        UPPER(TRIM(c.nombre)) LIKE '%MATRICUL%' OR UPPER(TRIM(c.nombre)) = 'MATRICULA'
-      )`;
+      sql += ` AND NOT ${sqlEsCategoriaMatricula('c.nombre')}`;
     }
     sql += ' ORDER BY c.orden ASC, d.created_at DESC';
     const documentos = await query(sql, params);
@@ -3727,9 +3764,9 @@ router.put('/perfil', uploadPersonalAdmin.single('foto'), async (req, res) => {
       return res.status(404).json({ error: 'Personal no encontrado' });
     }
     const docente = personal[0];
-    let fotoPath = docente.foto;
+    let fotoPath = fotoParaGuardar(docente.foto, 'maestro', docente.sexo);
     if (req.file) {
-      if (docente.foto && docente.foto !== '') {
+      if (docente.foto && docente.foto !== '' && !esArchivoPerfilDefecto(docente.foto)) {
         const oldFotoPath = `${require('../utils/staticStorage').staticFsSubdir('Image', 'Fotos')}/${path.basename(docente.foto)}`;
         if (fs.existsSync(oldFotoPath)) {
           try {

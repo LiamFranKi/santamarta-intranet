@@ -1,5 +1,5 @@
 -- Biométrico Hikvision: código de empleado en personal + log de eventos HTTP.
--- Ejecutar UNA VEZ en vanguard_intranet.
+-- Ejecutar UNA VEZ en santamarta.
 
 ALTER TABLE personal
   ADD COLUMN codigo_biometrico VARCHAR(64) NULL DEFAULT NULL

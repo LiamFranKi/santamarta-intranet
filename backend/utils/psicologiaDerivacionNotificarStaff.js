@@ -94,7 +94,7 @@ async function notificarStaffNuevaDerivacionDocente(opts) {
     `ID derivación: #${derivacionId}\n\n` +
     `Revise el módulo Psicología en la intranet.`;
 
-  let colegioNombre = 'Vanguard Schools';
+  let colegioNombre = 'Santa Marta Schools';
   try {
     const [c] = await query('SELECT nombre FROM colegios WHERE id = ? LIMIT 1', [colegio_id]);
     if (c && c.nombre) colegioNombre = String(c.nombre);

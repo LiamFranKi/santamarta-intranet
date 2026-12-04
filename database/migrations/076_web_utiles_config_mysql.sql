@@ -1,5 +1,5 @@
 -- Interruptor global: permitir o bloquear TODAS las descargas de listas de útiles en la web pública.
--- La intranet guarda el flag; GET /api/public/utiles lo expone para web-vanguard.
+-- La intranet guarda el flag; GET /api/public/utiles lo expone para la web de Santa Marta.
 
 SET NAMES utf8mb4;
 

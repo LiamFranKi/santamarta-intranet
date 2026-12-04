@@ -4,7 +4,7 @@ import { useColegio } from '../../context/ColegioContext';
 import Swal from 'sweetalert2';
 import './AdminMascotaColegio.css';
 
-const NOMBRE_DEFECTO = 'Vanguarcito';
+const NOMBRE_DEFECTO = 'Santa Marta';
 
 function visible(nombre) {
   return String(nombre || '').trim() || NOMBRE_DEFECTO;

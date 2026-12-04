@@ -1,5 +1,5 @@
 /**
- * Chat Vanguard: quién es familia/staff, aulas visibles y si pueden hablar 1 a 1.
+ * Chat del colegio: quién es familia/staff, aulas visibles y si pueden hablar 1 a 1.
  */
 const { query, execute } = require('./mysql');
 const { moduloActivo } = require('./modulosSistema');

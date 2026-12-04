@@ -1,3 +1,4 @@
+import BannerAssessmentOutlined from '@mui/icons-material/AssessmentOutlined';
 import React, { useMemo, useState } from 'react';
 import DashboardLayout from '../../components/DashboardLayout';
 import ReporteListaAlumnosMatriculados from './reportesGeneral/ReporteListaAlumnosMatriculados';
@@ -251,7 +252,7 @@ const REPORT_CATALOG = [
         label: 'Incidencias y estrellas',
         icon: '⭐',
         ayuda:
-          'Incidencias y estrellas del personal, más vestimenta y olvido de QR del ingreso. Elija Todos, solo incidencias o solo estrellas. Bimestre, nivel, grado y docente son opcionales (Ingreso = huellero/QR).',
+          'Incidencias y estrellas del personal, más vestimenta y olvido de QR del ingreso. Elija Todos, solo incidencias o solo estrellas. Bimestre, nivel, grado y docente son opcionales (el ingreso se registra con QR).',
         Component: ReporteIncidenciasEstrellas,
       },
       {
@@ -293,8 +294,11 @@ export default function AdminReportesGeneral() {
     <DashboardLayout>
       <div className="admin-estadisticas-page rg-page">
         <header className="rg-hero">
-          <div className="rg-hero-icon" aria-hidden="true">
-            🗂️
+          <div className="rg-hero-icon sms-banner-icon-host" aria-hidden="true">
+            <span className="sms-banner-icon" aria-hidden="true"><BannerAssessmentOutlined /></span>
+            <span className="sms-banner-icon-legacy">
+              🗂️
+            </span>
           </div>
           <div className="rg-hero-text">
             <h1>Reportes generales</h1>

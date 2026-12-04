@@ -1,3 +1,4 @@
+import BannerLanguageOutlined from '@mui/icons-material/LanguageOutlined';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useSearchParams } from 'react-router-dom';
@@ -2394,12 +2395,13 @@ export default function AdminReclamosSugerencias() {
     <DashboardLayout>
       <div className="rs-page">
         <header className="rs-hero">
+          <span className="sms-banner-icon sms-banner-icon--added" aria-hidden="true"><BannerLanguageOutlined /></span>
           <div>
             <h1>Web</h1>
             <p>
               {soloLectura
                 ? 'Consulta de formularios y calendarización de la web pública (solo lectura).'
-                : 'Formularios y calendarización de la web pública Vanguard (gestión desde intranet).'}
+                : 'Formularios y calendarización de la web pública de Santa Marta (gestión desde intranet).'}
             </p>
           </div>
           <div className="rs-hero-actions">

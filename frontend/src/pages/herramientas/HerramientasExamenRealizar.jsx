@@ -1,3 +1,4 @@
+import BannerAssignmentOutlined from '@mui/icons-material/AssignmentOutlined';
 import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
@@ -241,6 +242,7 @@ export default function HerramientasExamenRealizar() {
         ) : null}
 
         <div className="hex-exam-realizar-hero">
+          <span className="sms-banner-icon sms-banner-icon--added" aria-hidden="true"><BannerAssignmentOutlined /></span>
           <Typography variant="overline" sx={{ opacity: 0.9, letterSpacing: '0.12em', fontWeight: 800 }}>
             Evaluación
           </Typography>

@@ -42,7 +42,7 @@ function escHtml(s) {
 }
 
 function abrirSwalGenerandoCneb(nombre, imagenUrl) {
-  const quien = escHtml(String(nombre || '').trim() || 'Vanguarcito');
+  const quien = escHtml(String(nombre || '').trim() || 'Santa Marta');
   const src = imagenUrl || urlVanguarcito();
   Swal.fire({
     html: `

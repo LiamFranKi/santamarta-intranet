@@ -95,7 +95,7 @@ import EncuestaResponder from './pages/EncuestaResponder';
 import DocenteAulaVirtual from './pages/DocenteAulaVirtual';
 import AlumnoDashboard from './pages/AlumnoDashboard';
 import AlumnoPerfil from './pages/AlumnoPerfil';
-import AlumnoQR from './pages/AlumnoQR';
+import AlumnoQR, { ApoderadoQR } from './pages/AlumnoQR';
 import AlumnoAvatar from './pages/AlumnoAvatar';
 import AvatarTest from './pages/AvatarTest';
 import AvataresDemo from './pages/AvataresDemo';
@@ -1345,6 +1345,14 @@ function AppRoutes() {
         element={
           <PrivateRoute>
             <ApoderadoPerfil />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/apoderado/qr"
+        element={
+          <PrivateRoute requiredType="APODERADO">
+            <ApoderadoQR />
           </PrivateRoute>
         }
       />

@@ -1,3 +1,4 @@
+import BannerAssessmentOutlined from '@mui/icons-material/AssessmentOutlined';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Box, Button, CircularProgress, Stack, Typography } from '@mui/material';
@@ -73,6 +74,7 @@ export default function HerramientasExamenMiResultado() {
         </div>
 
         <div className="hex-exam-hero" style={{ marginBottom: 16 }}>
+          <span className="sms-banner-icon sms-banner-icon--added" aria-hidden="true"><BannerAssessmentOutlined /></span>
           <Typography variant="h5" fontWeight={800}>
             {examen?.titulo || 'Resultado'}
           </Typography>

@@ -1,3 +1,4 @@
+import BannerGradeOutlined from '@mui/icons-material/GradeOutlined';
 ﻿import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import DashboardLayout from '../../components/DashboardLayout';
 import api from '../../services/api';
@@ -740,8 +741,11 @@ export default function AdminReportesNotas() {
     <DashboardLayout>
       <div className="dashboard-container admin-notas-reporte">
         <header className="admin-notas-hero">
-          <div className="admin-notas-hero-icon" aria-hidden="true">
-            📑
+          <div className="admin-notas-hero-icon sms-banner-icon-host" aria-hidden="true">
+            <span className="sms-banner-icon" aria-hidden="true"><BannerGradeOutlined /></span>
+            <span className="sms-banner-icon-legacy">
+              📑
+            </span>
           </div>
           <div className="admin-notas-hero-text">
             <h1>Reportes de notas</h1>

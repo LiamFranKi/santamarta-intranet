@@ -14,12 +14,12 @@ router.get('/catalogo', async (req, res) => {
   if (!req.user?.es_superadmin) {
     return res.status(403).json({ error: 'No autorizado' });
   }
-  let nombreMascota = 'Vanguarcito';
+  let nombreMascota = 'Santa Marta';
   try {
     const { leerMascota } = require('../utils/mascotaColegio');
     nombreMascota = (await leerMascota(req.user.colegio_id)).nombre;
   } catch (_) {
-    nombreMascota = 'Vanguarcito';
+    nombreMascota = 'Santa Marta';
   }
   res.json({
     modulos: MODULOS.map((m) => ({

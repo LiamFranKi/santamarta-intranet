@@ -1,3 +1,4 @@
+import BannerChecklistOutlined from '@mui/icons-material/ChecklistOutlined';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { NavLink, Navigate, useLocation } from 'react-router-dom';
 import Swal from 'sweetalert2';
@@ -786,8 +787,9 @@ export default function GestionOperativaPage() {
     <DashboardLayout>
       <div className="sgoi-page">
         <div className="sgoi-hero">
+          <span className="sms-banner-icon sms-banner-icon--added" aria-hidden="true"><BannerChecklistOutlined /></span>
           <div>
-            <p className="sgoi-hero-kicker">Sistemas · {(textoIntranet || '').trim() || 'VanguardNet'}</p>
+            <p className="sgoi-hero-kicker">Sistemas · {(textoIntranet || '').trim() || 'SantaMartaNet'}</p>
             <h1>Gestión operativa</h1>
             <p>El horario es el esqueleto del día. Si te interrumpen, el flotante atiende el caso sin romper la plantilla.</p>
           </div>

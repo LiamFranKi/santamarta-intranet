@@ -1,3 +1,4 @@
+import BannerMailOutline from '@mui/icons-material/MailOutline';
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import ReactQuill from 'react-quill';
@@ -470,185 +471,126 @@ function AdminComunicados() {
 
   return (
     <DashboardLayout>
-      <div className="docente-comunicados">
-        <div className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div>
+      <div className="docente-comunicados sms-comms-notices">
+        <header className="page-header sms-action-banner">
+          <span className="sms-banner-icon sms-banner-icon--added" aria-hidden="true"><BannerMailOutline /></span>
+          <div className="sms-action-banner-copy">
             <h1>Comunicados</h1>
             <p>Comunicados y anuncios oficiales del colegio</p>
           </div>
           {puedeGestionarComunicados && (
-            <button
-              onClick={abrirModalCrear}
-              style={{
-                padding: '0.75rem 1.5rem',
-                background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-                color: 'white',
-                border: 'none',
-                borderRadius: '10px',
-                cursor: 'pointer',
-                fontSize: '1rem',
-                fontWeight: '600',
-                boxShadow: '0 4px 12px rgba(102, 126, 234, 0.3)'
-              }}
-            >
-              ➕ Crear Comunicado
+            <button type="button" className="btn-primary" onClick={abrirModalCrear}>
+              Crear comunicado
             </button>
           )}
-        </div>
+        </header>
 
-        <div className="comunicados-search-bar">
-          <form onSubmit={handleSearch} className="search-form">
-            <input
-              type="text"
-              placeholder="Buscar comunicados..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="search-input"
-            />
-            <button type="submit" className="search-btn">
-              🔍 Buscar
-            </button>
-          </form>
-        </div>
+        <section className="sms-comms-panel" aria-labelledby="comunicados-recientes" aria-busy={loading}>
+          <h2 className="sms-comms-panel-title" id="comunicados-recientes">Comunicados recientes</h2>
+          <div className="comunicados-search-bar">
+            <form onSubmit={handleSearch} className="search-form">
+              <input
+                type="text"
+                placeholder="Buscar comunicados…"
+                aria-label="Buscar comunicados"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="search-input"
+              />
+              <button type="submit" className="search-btn">
+                🔍 Buscar
+              </button>
+            </form>
+          </div>
 
-        {comunicados.length > 0 ? (
-          <>
-            <div className="comunicados-grid">
-              {comunicados.map((comunicado) => {
-                const esNuevo = esComunicadoNuevo(comunicado.id, comunicado.fecha_hora);
-                const enInicio = esMostrarEnInicio(comunicado.show_in_home);
-                return (
-                <div 
-                  key={comunicado.id} 
-                  className={`comunicado-card ${esNuevo ? 'comunicado-nuevo' : ''}`}
-                  style={{ position: 'relative' }}
-                >
-                  <div className="comunicado-card-header">
-                    <div className="comunicado-icon">
-                      {comunicado.tipo === 'ARCHIVO' ? '📄' : '📝'}
-                    </div>
-                    <div className="comunicado-badges">
-                      {esNuevo && (
-                        <div className="comunicado-badge-nuevo">NUEVO</div>
-                      )}
-                      <div className={`comunicado-badge ${enInicio ? '' : 'comunicado-badge-inactivo'}`}>
-                        {enInicio ? 'ACTIVO' : 'INACTIVO'}
+          {comunicados.length > 0 ? (
+            <>
+              <div className="comunicados-grid">
+                {comunicados.map((comunicado) => {
+                  const esNuevo = esComunicadoNuevo(comunicado.id, comunicado.fecha_hora);
+                  const enInicio = esMostrarEnInicio(comunicado.show_in_home);
+                  return (
+                  <div 
+                    key={comunicado.id} 
+                    className={`comunicado-card ${esNuevo ? 'comunicado-nuevo' : ''}`}
+                    style={{ position: 'relative' }}
+                  >
+                    <div className="comunicado-card-header">
+                      <div className="comunicado-icon">
+                        {comunicado.tipo === 'ARCHIVO' ? '📄' : '📝'}
+                      </div>
+                      <div className="comunicado-badges">
+                        {esNuevo && (
+                          <div className="comunicado-badge-nuevo">NUEVO</div>
+                        )}
+                        <div className={`comunicado-badge ${enInicio ? '' : 'comunicado-badge-inactivo'}`}>
+                          {enInicio ? 'ACTIVO' : 'INACTIVO'}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                  <div className="comunicado-card-body">
-                    <h3 className="comunicado-titulo">{comunicado.descripcion}</h3>
-                    {comunicado.contenido && (
-                      <div 
-                        className="comunicado-contenido"
-                        dangerouslySetInnerHTML={{ __html: procesarHTMLMensaje(comunicado.contenido) }}
-                      />
-                    )}
-                    <div className="comunicado-fecha">
-                      📅 {formatearFecha(comunicado.fecha_hora)}
+                    <div className="comunicado-card-body">
+                      <h3 className="comunicado-titulo">{comunicado.descripcion}</h3>
+                      {comunicado.contenido && (
+                        <div 
+                          className="comunicado-contenido"
+                          dangerouslySetInnerHTML={{ __html: procesarHTMLMensaje(comunicado.contenido) }}
+                        />
+                      )}
+                      <div className="comunicado-fecha">
+                        📅 {formatearFecha(comunicado.fecha_hora)}
+                      </div>
                     </div>
-                  </div>
-                  <div className="comunicado-card-footer" style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', justifyContent: 'flex-end' }}>
-                    <button
-                      className="btn-ver-archivo"
-                      onClick={() => handleVerComunicado(comunicado)}
-                    >
-                      👁️ Ver
-                    </button>
-                    {comunicado.archivo_url && (
+                    <div className="comunicado-card-footer">
                       <button
                         className="btn-ver-archivo"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          handleVerArchivo(comunicado.id, comunicado.archivo_url);
-                        }}
+                        onClick={() => handleVerComunicado(comunicado)}
                       >
-                        📎 Archivo
+                        👁️ Ver
                       </button>
-                    )}
-                    {puedeGestionarComunicados && (
-                      <>
+                      {comunicado.archivo_url && (
                         <button
-                          onClick={() => abrirModalEditar(comunicado)}
-                          style={{
-                            background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-                            border: 'none',
-                            borderRadius: '8px',
-                            padding: '0.5rem 0.75rem',
-                            cursor: 'pointer',
-                            fontSize: '0.9rem',
-                            color: 'white',
-                            fontWeight: '600',
-                            boxShadow: '0 2px 6px rgba(16, 185, 129, 0.3)',
-                            transition: 'all 0.2s',
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '0.3rem'
+                          className="btn-ver-archivo"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            handleVerArchivo(comunicado.id, comunicado.archivo_url);
                           }}
-                          onMouseEnter={(e) => {
-                            e.target.style.transform = 'scale(1.05)';
-                            e.target.style.boxShadow = '0 4px 12px rgba(16, 185, 129, 0.4)';
-                          }}
-                          onMouseLeave={(e) => {
-                            e.target.style.transform = 'scale(1)';
-                            e.target.style.boxShadow = '0 2px 6px rgba(16, 185, 129, 0.3)';
-                          }}
-                          title="Editar"
                         >
-                          ✏️ Editar
+                          📎 Archivo
                         </button>
-                        <button
-                          onClick={() => handleEliminarComunicado(comunicado)}
-                          style={{
-                            background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
-                            border: 'none',
-                            borderRadius: '8px',
-                            padding: '0.5rem 0.75rem',
-                            cursor: 'pointer',
-                            fontSize: '0.9rem',
-                            color: 'white',
-                            fontWeight: '600',
-                            boxShadow: '0 2px 6px rgba(239, 68, 68, 0.3)',
-                            transition: 'all 0.2s',
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '0.3rem'
-                          }}
-                          onMouseEnter={(e) => {
-                            e.target.style.transform = 'scale(1.05)';
-                            e.target.style.boxShadow = '0 4px 12px rgba(239, 68, 68, 0.4)';
-                          }}
-                          onMouseLeave={(e) => {
-                            e.target.style.transform = 'scale(1)';
-                            e.target.style.boxShadow = '0 2px 6px rgba(239, 68, 68, 0.3)';
-                          }}
-                          title="Eliminar"
-                        >
-                          🗑️ Eliminar
-                        </button>
-                      </>
-                    )}
+                      )}
+                      {puedeGestionarComunicados && (
+                        <>
+                          <button type="button" className="sms-comms-action" onClick={() => abrirModalEditar(comunicado)}>
+                            Editar
+                          </button>
+                          <button type="button" className="sms-comms-action sms-comms-action--delete" onClick={() => handleEliminarComunicado(comunicado)}>
+                            Eliminar
+                          </button>
+                        </>
+                      )}
+                    </div>
                   </div>
-                </div>
-                );
-              })}
-            </div>
-
-            {pagination.totalPages > 1 && (
-              <div className="comunicados-pagination-container">
-                <div className="pagination-info">
-                  Mostrando {((currentPage - 1) * pagination.limit) + 1} - {Math.min(currentPage * pagination.limit, pagination.total)} de {pagination.total}
-                </div>
-                {renderPagination()}
+                  );
+                })}
               </div>
-            )}
-          </>
-        ) : (
-          <div className="empty-state">
-            <p>No se encontraron comunicados</p>
-          </div>
-        )}
+
+              {pagination.totalPages > 1 && (
+                <div className="comunicados-pagination-container">
+                  <div className="pagination-info">
+                    Mostrando {((currentPage - 1) * pagination.limit) + 1} - {Math.min(currentPage * pagination.limit, pagination.total)} de {pagination.total}
+                  </div>
+                  {renderPagination()}
+                </div>
+              )}
+            </>
+          ) : (
+            <div className="sms-comms-empty">
+              <BannerMailOutline aria-hidden="true" />
+              <p>No se encontraron comunicados.</p>
+            </div>
+          )}
+        </section>
       </div>
 
       {/* Modal de Crear/Editar Comunicado */}

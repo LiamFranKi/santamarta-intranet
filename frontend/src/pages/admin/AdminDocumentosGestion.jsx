@@ -1,3 +1,4 @@
+import BannerFolderOpenOutlined from '@mui/icons-material/FolderOpenOutlined';
 import React, { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { esPaqueteCoordinador } from '../../utils/coordinadorAcceso';
@@ -245,7 +246,7 @@ function AdminDocumentosGestion() {
         <div className="dg-page">
           <div className="dg-loading">
             <div className="dg-loading-spin" aria-hidden="true" />
-            Cargando Documentos Vanguard…
+            Cargando documentos de Santa Marta…
           </div>
         </div>
       </DashboardLayout>
@@ -256,11 +257,14 @@ function AdminDocumentosGestion() {
     <DashboardLayout>
       <div className="dg-page">
         <header className="dg-page-header dg-hero">
-          <div className="dg-hero-icon" aria-hidden="true">
-            📑
+          <div className="dg-hero-icon sms-banner-icon-host" aria-hidden="true">
+            <span className="sms-banner-icon" aria-hidden="true"><BannerFolderOpenOutlined /></span>
+            <span className="sms-banner-icon-legacy">
+              📑
+            </span>
           </div>
           <div className="dg-hero-text">
-            <h1>Documentos Vanguard</h1>
+            <h1>Documentos Santa Marta</h1>
             <p>
               {soloLectura
                 ? 'Consulte los PDF publicados. Puede abrirlos, no subirlos ni administrar categorías.'

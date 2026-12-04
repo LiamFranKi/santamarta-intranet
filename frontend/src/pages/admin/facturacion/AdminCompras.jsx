@@ -1,3 +1,4 @@
+import BannerShoppingCartOutlined from '@mui/icons-material/ShoppingCartOutlined';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { CircularProgress, MenuItem, TextField } from '@mui/material';
 import Swal from 'sweetalert2';
@@ -145,6 +146,7 @@ export default function AdminCompras() {
     <DashboardLayout>
       <div className="pe-wrap">
         <header className="pe-header">
+          <span className="sms-banner-icon sms-banner-icon--added" aria-hidden="true"><BannerShoppingCartOutlined /></span>
           <h1>Compras</h1>
           <p>Ingreso de mercadería. Serie y número del comprobante se ingresan manualmente.</p>
         </header>

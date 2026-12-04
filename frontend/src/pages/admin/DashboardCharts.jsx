@@ -47,7 +47,7 @@ function TooltipMonto({ active, payload, label, moneda }) {
  * - Barras por concepto y torta anual: saldos del año (KPIs).
  * - Alumnos y barras por nivel: solo pensiones ya vencidas (hasta hoy).
  */
-function DashboardCharts({ kpis, niveles, nivelesMeta, loadingNiveles, moneda = 'S/' }) {
+function DashboardCharts({ kpis, niveles, nivelesMeta, loadingNiveles, moneda = 'S/', premium = false }) {
   if (!kpis || !Array.isArray(kpis.conceptos) || kpis.conceptos.length === 0) {
     return null;
   }
@@ -58,6 +58,9 @@ function DashboardCharts({ kpis, niveles, nivelesMeta, loadingNiveles, moneda = 
     'Saldo pendiente': Math.round((parseFloat(row.deuda) || 0) * 100) / 100
   }));
 
+  const hasConceptAmounts = dataConceptos.some((row) => row.Pagado !== 0 || row['Saldo pendiente'] !== 0);
+  const gridColor = premium ? 'var(--sms-line)' : '#e5e7eb';
+  const axisColor = premium ? 'var(--sms-muted)' : '#6b7280';
   const totalPagado = parseFloat(kpis.total_cobrado) || 0;
   const totalSaldo = parseFloat(kpis.total_deuda) || 0;
   const dataComposicion = [
@@ -86,34 +89,34 @@ function DashboardCharts({ kpis, niveles, nivelesMeta, loadingNiveles, moneda = 
   return (
     <div className="admin-charts-section">
       <h2 className="admin-estadisticas-subtitle">Gráficos estadísticos</h2>
-      <p className="admin-estadisticas-lead">
+      {!premium && <p className="admin-estadisticas-lead">
         Barras por concepto y torta de montos: año completo. Alumnos y saldo por nivel: solo pensiones
         cuya fecha de vencimiento ya pasó (hasta hoy; sin matrícula ni meses futuros).
-      </p>
+      </p>}
 
       <div className="admin-charts-grid">
         {/* 1) Pagado vs saldo por concepto / mes */}
         <div className="admin-charts-card admin-charts-card--wide">
           <h3 className="admin-charts-card-title">Pagado vs saldo pendiente por concepto</h3>
           <div className="admin-charts-body admin-charts-body--bar">
-            <ResponsiveContainer width="100%" height="100%">
+            {premium && !hasConceptAmounts ? (<p className="admin-charts-empty">Sin pagos ni saldos para graficar.</p>) : (<ResponsiveContainer width="100%" height="100%">
               <BarChart data={dataConceptos} margin={{ top: 8, right: 8, left: 4, bottom: 48 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                <CartesianGrid strokeDasharray="3 3" stroke={gridColor} />
                 <XAxis
                   dataKey="concepto"
-                  tick={{ fontSize: 11, fill: '#4b5563' }}
-                  interval={0}
+                  tick={{ fontSize: 11, fill: premium ? axisColor : '#4b5563' }}
+                  interval={premium ? "preserveStartEnd" : 0}
                   angle={-28}
                   textAnchor="end"
                   height={56}
                 />
-                <YAxis tick={{ fontSize: 11, fill: '#6b7280' }} tickFormatter={tickMoney} width={48} />
+                <YAxis tick={{ fontSize: 11, fill: axisColor }} tickFormatter={tickMoney} width={48} />
                 <Tooltip content={<TooltipMonto moneda={moneda} />} />
-                <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Bar dataKey="Pagado" fill={COLOR_PAGADO} radius={[4, 4, 0, 0]} maxBarSize={28} />
-                <Bar dataKey="Saldo pendiente" fill={COLOR_SALDO} radius={[4, 4, 0, 0]} maxBarSize={28} />
+                <Legend iconType={premium ? "circle" : undefined} wrapperStyle={{ fontSize: 12 }} />
+                <Bar dataKey="Pagado" fill={COLOR_PAGADO} radius={premium ? [8, 8, 0, 0] : [4, 4, 0, 0]} maxBarSize={28} />
+                <Bar dataKey="Saldo pendiente" fill={COLOR_SALDO} radius={premium ? [8, 8, 0, 0] : [4, 4, 0, 0]} maxBarSize={28} />
               </BarChart>
-            </ResponsiveContainer>
+            </ResponsiveContainer>)}
           </div>
         </div>
 
@@ -140,7 +143,7 @@ function DashboardCharts({ kpis, niveles, nivelesMeta, loadingNiveles, moneda = 
                       ))}
                     </Pie>
                     <Tooltip content={<TooltipMonto moneda={moneda} />} />
-                    <Legend wrapperStyle={{ fontSize: 12 }} />
+                    <Legend iconType={premium ? "circle" : undefined} wrapperStyle={{ fontSize: 12 }} />
                   </PieChart>
                 </ResponsiveContainer>
               ) : (
@@ -174,7 +177,7 @@ function DashboardCharts({ kpis, niveles, nivelesMeta, loadingNiveles, moneda = 
                         ''
                       ]}
                     />
-                    <Legend wrapperStyle={{ fontSize: 12 }} />
+                    <Legend iconType={premium ? "circle" : undefined} wrapperStyle={{ fontSize: 12 }} />
                   </PieChart>
                 </ResponsiveContainer>
               ) : (
@@ -200,16 +203,16 @@ function DashboardCharts({ kpis, niveles, nivelesMeta, loadingNiveles, moneda = 
                   data={dataNiveles}
                   margin={{ top: 8, right: 16, left: 8, bottom: 8 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" horizontal={false} />
-                  <XAxis type="number" tick={{ fontSize: 11, fill: '#6b7280' }} tickFormatter={tickMoney} />
+                  <CartesianGrid strokeDasharray="3 3" stroke={gridColor} horizontal={false} />
+                  <XAxis type="number" tick={{ fontSize: 11, fill: axisColor }} tickFormatter={tickMoney} />
                   <YAxis
                     type="category"
                     dataKey="nivel"
                     width={88}
-                    tick={{ fontSize: 12, fill: '#374151' }}
+                    tick={{ fontSize: 12, fill: premium ? axisColor : '#374151' }}
                   />
                   <Tooltip content={<TooltipMonto moneda={moneda} />} />
-                  <Legend wrapperStyle={{ fontSize: 12 }} />
+                  <Legend iconType={premium ? "circle" : undefined} wrapperStyle={{ fontSize: 12 }} />
                   <Bar dataKey="Saldo vencido" radius={[0, 4, 4, 0]} maxBarSize={22}>
                     {dataNiveles.map((_, idx) => (
                       <Cell key={`nv-${idx}`} fill={COLORES_NIVEL[idx % COLORES_NIVEL.length]} />

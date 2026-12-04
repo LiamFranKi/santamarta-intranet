@@ -658,6 +658,50 @@
   margin: 0.75rem 0 1rem;
 }
 
+.sms-admin-page .dashboard-main .admin-tardanzas-page {
+  padding: clamp(12px, 1.8vw, 28px);
+}
+
+.sms-admin-page .admin-tardanzas-page :is(.admin-tz-bio, .admin-tz-faltas) {
+  padding: clamp(14px, 1.6vw, 24px);
+  margin-bottom: 0;
+}
+
+.sms-admin-page .admin-tardanzas-page .admin-tz-bio__filters {
+  flex-wrap: wrap;
+  gap: 0.65rem 0.75rem;
+  overflow: visible;
+}
+
+.sms-admin-page .admin-tz-bio__filters > label {
+  flex: 1 1 8.5rem;
+  min-width: 0;
+}
+
+.sms-admin-page .admin-tz-bio__filters > label:first-child {
+  flex: 2 1 12rem;
+}
+
+.sms-admin-page .admin-tz-bio__filters > label :is(select, input[type='date']) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 700px) {
+  .sms-admin-page .admin-tz-bio__filters > label {
+    flex-basis: calc((100% - 0.75rem) / 2);
+  }
+
+  .sms-admin-page .admin-tz-bio__filters > label:first-child {
+    flex-basis: 100%;
+  }
+
+  .sms-admin-page .admin-tz-bio__filters .admin-tardanzas-toolbar__sep {
+    display: none;
+  }
+}
+
 .admin-tz-bio__muted {
   color: #64748b;
   font-size: 0.9rem;

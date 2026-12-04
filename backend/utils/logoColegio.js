@@ -93,7 +93,7 @@ async function resolverLogoVariante(clave) {
         if (fs.existsSync(p)) {
           desdeConfig = true;
           fsPath = p;
-          urlPath = `/uploads/colegio/${name}`;
+          urlPath = `/api/static/logos/${name}`;
         }
       }
       if (!desdeConfig && clave === 'boleta_logo') {
@@ -180,7 +180,7 @@ function dataUrlDesdeArchivo(fsPath) {
   }
 }
 
-/** Logo de CV, carnet QR y respaldo de boleta. Sale de `boleta_logo` en config. */
+/** Logo de CV, carnet QR del alumno y carnet QR del personal. Sale de `boleta_logo` en config. */
 async function leerLogoParaCliente() {
   const logo = await resolverLogoVariante('boleta_logo');
   return {

@@ -1,3 +1,4 @@
+import BannerAccessTimeOutlined from '@mui/icons-material/AccessTimeOutlined';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import DashboardLayout from '../../components/DashboardLayout';
 import { useAuth } from '../../context/AuthContext';
@@ -112,6 +113,8 @@ function IconHoy() {
 
 /** Botones de mantenimiento biométrico (ocultos en UI; no eliminar el código). */
 const SHOW_BIO_DEV_BUTTONS = false;
+/** Santa Marta Schools marca por QR. El bloque del huellero queda en el código, fuera de la pantalla. */
+const MOSTRAR_BIOMETRICO = false;
 
 function buildFiltroEtiqueta({ personalId, personal, desde, hasta }) {
   const parts = [];
@@ -188,7 +191,7 @@ export default function AdminTardanzas() {
         setBioEstado(data);
       } catch (e) {
         setBioEstado({
-          error: e.response?.data?.error || 'No se pudo cargar el estado del biométrico.',
+          error: e.response?.data?.error || 'No se pudieron cargar las marcaciones.',
         });
       } finally {
         setBioLoading(false);
@@ -475,7 +478,7 @@ export default function AdminTardanzas() {
       width: '28rem',
       html: `
         <p style="margin:0 0 0.85rem;font-size:0.88rem;text-align:left;color:#64748b;line-height:1.4">
-          Indique el día y la persona. Se elimina esa marcación en la intranet (el huellero no se modifica).
+          Indique el día y la persona. Se elimina esa marcación en la intranet.
         </p>
         <label style="display:block;text-align:left;font-size:0.85rem;margin-bottom:0.3rem">Día *</label>
         <input id="swal-tz-rm-fecha" type="date" class="swal2-input" value="${fechaDef}" style="margin:0 0 0.75rem;width:100%">
@@ -687,7 +690,7 @@ export default function AdminTardanzas() {
       const url = window.URL.createObjectURL(new Blob([res.data]));
       const a = document.createElement('a');
       a.href = url;
-      a.download = `biometrico-marcaciones-${new Date().toISOString().slice(0, 10)}.xlsx`;
+      a.download = `marcaciones-${new Date().toISOString().slice(0, 10)}.xlsx`;
       a.click();
       window.URL.revokeObjectURL(url);
     } catch {
@@ -707,7 +710,7 @@ export default function AdminTardanzas() {
       await generarPdfTardanzasPersonal({
         colegioNombre: meta?.colegio_nombre,
         anio: meta?.anio,
-        titulo: 'Marcaciones biométrico',
+        titulo: 'Marcaciones por QR',
         filtroEtiqueta: buildFiltroEtiqueta({
           personalId: bioPersonalId,
           personal: meta?.personal || [],
@@ -802,13 +805,16 @@ export default function AdminTardanzas() {
     <DashboardLayout>
       <div className="dashboard-container admin-tardanzas-page">
         <header className="admin-tz-hero">
-          <div className="admin-tz-hero-icon" aria-hidden="true">
-            ⏱
+          <div className="admin-tz-hero-icon sms-banner-icon-host" aria-hidden="true">
+            <span className="sms-banner-icon" aria-hidden="true"><BannerAccessTimeOutlined /></span>
+            <span className="sms-banner-icon-legacy">
+              ⏱
+            </span>
           </div>
           <div className="admin-tz-hero-text">
             <h1>Tardanzas del personal</h1>
             <p>
-              Marcaciones del huellero (Excel o automático Hikvision) y descuentos por tardanza (sueldo ÷ 30 ÷ 8 ÷ 60
+              Marcaciones de entrada y salida por QR, y descuentos por tardanza (sueldo ÷ 30 ÷ 8 ÷ 60
               por minuto; S/. 0 si no hay sueldo).
               {meta?.colegio_nombre ? ` ${meta.colegio_nombre} · Año ${meta.anio}` : ''}
             </p>
@@ -826,14 +832,14 @@ export default function AdminTardanzas() {
           <div>
             <h2>
               {tabActiva === 'biometrico'
-                ? 'Biométrico en vivo'
+                ? 'Marcaciones por QR'
                 : tabActiva === 'faltas'
                   ? 'Faltas del personal'
                   : 'Importación'}
             </h2>
             <p>
               {tabActiva === 'biometrico'
-                ? 'El terminal envía cada marcación. Se identifica igual que el Excel: por nombre (First/Last Name). El DNI del huellero es solo respaldo. El descuento es sueldo ÷ 30 ÷ 8 ÷ 60 por minuto de tardanza (S/ 0 si no hay sueldo).'
+                ? 'La entrada y la salida se registran al escanear el QR del personal. El descuento es sueldo ÷ 30 ÷ 8 ÷ 60 por minuto de tardanza (S/ 0 si no hay sueldo). Si llega tarde, el aviso le llega a esa persona y a los administradores.'
                 : tabActiva === 'faltas'
                   ? 'Si ese día alguien marcó, el colegio estaba abierto. Se lista a todo el personal que no marcó. Quienes tienen hora de ingreso 00:00 (perfiles de ejemplo) no aparecen aquí ni en tardanzas.'
                   : 'Importe el Excel del huellero arriba y consulte abajo los registros (entrada, tardanza y descuento).'}
@@ -850,7 +856,7 @@ export default function AdminTardanzas() {
               className={`admin-tz-tab admin-tz-tab--bio${tabActiva === 'biometrico' ? ' is-active' : ''}`}
               onClick={() => setTabActiva('biometrico')}
             >
-              Biométrico
+              Marcaciones
             </button>
             <button
               type="button"
@@ -861,6 +867,7 @@ export default function AdminTardanzas() {
             >
               Faltas
             </button>
+            {MOSTRAR_BIOMETRICO && (
             <button
               type="button"
               role="tab"
@@ -870,11 +877,14 @@ export default function AdminTardanzas() {
             >
               Importación
             </button>
+            )}
           </nav>
         </div>
 
         {tabActiva === 'biometrico' && (
-          <section className="admin-tardanzas-import admin-tz-bio" aria-label="Biométrico Hikvision">
+          <section className="admin-tardanzas-import admin-tz-bio" aria-label="Marcaciones por QR">
+            {MOSTRAR_BIOMETRICO && (
+            <>
             <h2 className="admin-tardanzas-import__title">Hikvision → intranet</h2>
             <p className="admin-tardanzas-import__desc">
               Solo se guardan marcaciones con fecha de <strong>hoy</strong> en el huellero. La{' '}
@@ -882,8 +892,10 @@ export default function AdminTardanzas() {
               la <strong>salida</strong> (siempre la última). El historial que reenvía el terminal no se guarda. Use
               «Limpiar entradas de hoy» si hace falta borrar el día.
             </p>
+            </>
+            )}
 
-            {bioLoading && <p className="admin-tz-bio__muted">Cargando estado…</p>}
+            {bioLoading && <p className="admin-tz-bio__muted">Cargando marcaciones…</p>}
 
             {!bioLoading && bioEstado?.error && (
               <p className="admin-tz-bio__err">{bioEstado.error}</p>
@@ -891,6 +903,7 @@ export default function AdminTardanzas() {
 
             {!bioLoading && bioEstado && !bioEstado.error && (
               <>
+                {MOSTRAR_BIOMETRICO && (
                 <div className="admin-tz-bio__status">
                   <span
                     className={`admin-tz-bio__pill${bioEstado.webhook_configurado ? ' is-ok' : ' is-warn'}`}
@@ -1002,8 +1015,9 @@ export default function AdminTardanzas() {
                     </>
                   )}
                 </div>
+                )}
 
-                {!bioEstado.webhook_configurado && (
+                {MOSTRAR_BIOMETRICO && !bioEstado.webhook_configurado && (
                   <div className="admin-tz-bio__url-box">
                     <p className="admin-tz-bio__hint">{bioEstado.webhook_url_hint}</p>
                     <pre className="admin-tz-bio__env">{`BIOMETRICO_WEBHOOK_TOKEN=un_token_largo_secreto
@@ -1139,7 +1153,7 @@ BIOMETRICO_PUBLIC_URL=${window.location.origin}`}</pre>
                       {bioFilas.length === 0 && (
                         <tr>
                           <td colSpan={8}>
-                            No hay marcaciones para el filtro (por defecto día de hoy). Marque en el terminal o amplíe
+                            No hay marcaciones para el filtro (por defecto día de hoy). Escanee el QR o amplíe
                             las fechas.
                           </td>
                         </tr>

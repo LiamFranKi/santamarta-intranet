@@ -1,3 +1,4 @@
+import BannerCakeOutlined from '@mui/icons-material/CakeOutlined';
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import ReactQuill from 'react-quill';
@@ -362,8 +363,11 @@ function AdminConfigCumpleanos() {
   return (
     <div className="admin-config-cumpleanos">
       <header className="admin-config-cumpleanos__hero">
-        <div className="admin-config-cumpleanos__hero-icon" aria-hidden="true">
-          <CanalIcon name="cake" size={26} />
+        <div className="admin-config-cumpleanos__hero-icon sms-banner-icon-host" aria-hidden="true">
+          <span className="sms-banner-icon" aria-hidden="true"><BannerCakeOutlined /></span>
+          <span className="sms-banner-icon-legacy">
+            <CanalIcon name="cake" size={26} />
+          </span>
         </div>
         <div className="admin-config-cumpleanos__hero-text">
           <h1>Cumpleaños</h1>

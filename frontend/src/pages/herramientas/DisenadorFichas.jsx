@@ -89,7 +89,7 @@ function escHtml(s) {
 }
 
 function abrirSwalGenerandoFicha(mascotaUrl, conIa, nombre) {
-  const quien = escHtml(String(nombre || '').trim() || 'Vanguarcito');
+  const quien = escHtml(String(nombre || '').trim() || 'Santa Marta');
   const texto = conIa
     ? `${quien} organiza la teoría y los ejercicios. Luego el servidor genera tu PDF.`
     : 'Maquetando tu ficha desde el formulario (sin IA).';
@@ -198,9 +198,9 @@ export default function DisenadorFichas() {
     verificacion: null,
     tiene_clave_servidor: false,
     mascota_vanguarcito_url: urlMascotaVanguarcitoPorDefecto(),
-    mascota_nombre: 'Vanguarcito',
+    mascota_nombre: 'Santa Marta',
   }));
-  const nombreIa = String(config.mascota_nombre || '').trim() || 'Vanguarcito';
+  const nombreIa = String(config.mascota_nombre || '').trim() || 'Santa Marta';
   const [trabajos, setTrabajos] = useState([]);
   const [opcionesGrupo, setOpcionesGrupo] = useState([]);
   const [cursosGrupo, setCursosGrupo] = useState([]);
@@ -221,7 +221,7 @@ export default function DisenadorFichas() {
     puntos_clave: '',
     usar_ia: true,
     estilo_ficha: 'auto',
-    // Por defecto infografía libre (todos los cursos); si no hay Vanguarcito, plantilla
+    // Por defecto infografía libre (todos los cursos); si no hay asistente, plantilla
     modo_diseno: 'libre',
   });
   const [archivoPdf, setArchivoPdf] = useState(null);

@@ -1,37 +1,26 @@
+import BannerAssignmentOutlined from '@mui/icons-material/AssignmentOutlined';
 import React, { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import DashboardLayout from '../../components/DashboardLayout';
 import api from '../../services/api';
-import { useAuth } from '../../context/AuthContext';
+import EditOutlined from '@mui/icons-material/EditOutlined';
+import DeleteOutline from '@mui/icons-material/DeleteOutline';
+import './AdminActividades.css';
 import '../DocenteActividades.css';
 import '../DocenteGrupos.css';
 import Swal from 'sweetalert2';
 import { crearFechaLima, datetimeLocalAMysql, mysqlADatetimeLocal } from '../../utils/fechaLima';
 
-const MESES = [
-  { num: 1, nombre: 'Enero', nombreCorto: 'Ene', icon: '❄️' },
-  { num: 2, nombre: 'Febrero', nombreCorto: 'Feb', icon: '💝' },
-  { num: 3, nombre: 'Marzo', nombreCorto: 'Mar', icon: '🌸' },
-  { num: 4, nombre: 'Abril', nombreCorto: 'Abr', icon: '🌷' },
-  { num: 5, nombre: 'Mayo', nombreCorto: 'May', icon: '🌺' },
-  { num: 6, nombre: 'Junio', nombreCorto: 'Jun', icon: '☀️' },
-  { num: 7, nombre: 'Julio', nombreCorto: 'Jul', icon: '🔥' },
-  { num: 8, nombre: 'Agosto', nombreCorto: 'Ago', icon: '🌻' },
-  { num: 9, nombre: 'Septiembre', nombreCorto: 'Sep', icon: '🍂' },
-  { num: 10, nombre: 'Octubre', nombreCorto: 'Oct', icon: '🎃' },
-  { num: 11, nombre: 'Noviembre', nombreCorto: 'Nov', icon: '🍁' },
-  { num: 12, nombre: 'Diciembre', nombreCorto: 'Dic', icon: '🎄' }
-];
+const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+const fechaCorta = new Intl.DateTimeFormat('es-PE', { day: 'numeric', month: 'short' });
+const horaCorta = new Intl.DateTimeFormat('es-PE', { hour: '2-digit', minute: '2-digit' });
 
 function AdminActividades() {
-  const { user } = useAuth();
   const [loading, setLoading] = useState(true);
-  const [loadingMes, setLoadingMes] = useState(false);
+  const [errorCarga, setErrorCarga] = useState(false);
   const [todasLasActividades, setTodasLasActividades] = useState([]);
-  const [actividadesFiltradas, setActividadesFiltradas] = useState([]);
   const [mesSeleccionado, setMesSeleccionado] = useState(null);
   const [anio, setAnio] = useState(new Date().getFullYear());
-  const [actividadesAgrupadas, setActividadesAgrupadas] = useState({});
   const [mostrarModal, setMostrarModal] = useState(false);
   const [actividadEditando, setActividadEditando] = useState(null);
   const [formulario, setFormulario] = useState({
@@ -42,84 +31,24 @@ function AdminActividades() {
     fecha_fin: ''
   });
 
-  const filtrarYAgruparActividades = useCallback((actividadesData, mes) => {
-    let actividadesFiltradas = actividadesData;
-    if (mes !== null) {
-      actividadesFiltradas = actividadesData.filter(a => {
-        const fecha = crearFechaLima(a.fecha_inicio);
-        return fecha && fecha.getMonth() + 1 === mes;
-      });
-    }
-    
-    setActividadesFiltradas(actividadesFiltradas);
-
-    const agrupadas = {};
-    actividadesFiltradas.forEach(actividad => {
-      const fechaInicio = crearFechaLima(actividad.fecha_inicio);
-      const fechaFin = actividad.fecha_fin ? crearFechaLima(actividad.fecha_fin) : fechaInicio;
-      
-      if (!fechaInicio) return;
-      
-      const fechaActual = new Date(fechaInicio);
-      while (fechaActual <= fechaFin) {
-        // Usar formato YYYY-MM-DD en hora local
-        const year = fechaActual.getFullYear();
-        const month = String(fechaActual.getMonth() + 1).padStart(2, '0');
-        const day = String(fechaActual.getDate()).padStart(2, '0');
-        const fechaKey = `${year}-${month}-${day}`;
-        
-        if (!agrupadas[fechaKey]) {
-          agrupadas[fechaKey] = [];
-        }
-        if (!agrupadas[fechaKey].some(a => a.id === actividad.id)) {
-          agrupadas[fechaKey].push(actividad);
-        }
-        fechaActual.setDate(fechaActual.getDate() + 1);
-      }
-    });
-    
-    setActividadesAgrupadas(agrupadas);
-  }, []);
-
   const cargarTodasLasActividades = useCallback(async () => {
+    setLoading(true);
+    setErrorCarga(false);
     try {
-      setLoading(true);
-      const añoActual = new Date().getFullYear();
-      const response = await api.get('/docente/actividades', {
-        params: { anio: añoActual }
-      });
-      const actividadesData = response.data.actividades || [];
-      setTodasLasActividades(actividadesData);
-      
-      if (response.data.anio) {
-        setAnio(response.data.anio);
-      } else {
-        setAnio(añoActual);
-      }
-
-      filtrarYAgruparActividades(actividadesData, null);
-    } catch (error) {
-      console.error('Error cargando actividades:', error);
+      const anioActual = new Date().getFullYear();
+      const { data } = await api.get('/docente/actividades', { params: { anio: anioActual } });
+      setTodasLasActividades(data.actividades || []);
+      setAnio(Number(data.anio) || anioActual);
+    } catch {
+      setErrorCarga(true);
     } finally {
       setLoading(false);
     }
-  }, [filtrarYAgruparActividades]);
+  }, []);
 
   useEffect(() => {
     cargarTodasLasActividades();
   }, [cargarTodasLasActividades]);
-
-  useEffect(() => {
-    if (todasLasActividades.length > 0) {
-      setLoadingMes(true);
-      const timeoutId = setTimeout(() => {
-        filtrarYAgruparActividades(todasLasActividades, mesSeleccionado);
-        setLoadingMes(false);
-      }, 100);
-      
-      return () => clearTimeout(timeoutId);
-    }
-  }, [mesSeleccionado, todasLasActividades, filtrarYAgruparActividades]);
 
   const abrirModalCrear = () => {
     setActividadEditando(null);
@@ -245,277 +174,103 @@ function AdminActividades() {
     }
   };
 
-  const obtenerDiasConActividades = () => {
-    const dias = Object.keys(actividadesAgrupadas).sort();
-    if (!mesSeleccionado) return dias;
-    return dias.filter(fecha => {
-      const fechaObj = new Date(fecha);
-      return fechaObj.getMonth() + 1 === mesSeleccionado;
-    });
-  };
-
-  const formatearFecha = (fechaStr) => {
-    // Interpretar fecha como hora local (no UTC)
-    const fecha = crearFechaLima(fechaStr);
-    if (!fecha) return { diaSemana: '', dia: 0, mes: '', anio: 0, fechaCompleta: null };
-    
-    const diasSemana = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
-    const meses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 
-                   'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
-    
-    return {
-      diaSemana: diasSemana[fecha.getDay()],
-      dia: fecha.getDate(),
-      mes: meses[fecha.getMonth()],
-      anio: fecha.getFullYear(),
-      fechaCompleta: fecha
-    };
-  };
-
-  const obtenerColorActividad = (index) => {
-    const colores = [
-      'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-      'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
-      'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
-      'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
-      'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
-      'linear-gradient(135deg, #30cfd0 0%, #330867 100%)',
-      'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
-      'linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)'
-    ];
-    return colores[index % colores.length];
-  };
-
-  if (loading) {
-    return (
-      <DashboardLayout>
-        <div className="actividades-loading">
-          <div className="loading-spinner-actividades">
-            <div className="spinner-ring"></div>
-            <div className="spinner-ring"></div>
-            <div className="spinner-ring"></div>
-          </div>
-          <p>Cargando actividades...</p>
-        </div>
-      </DashboardLayout>
-    );
-  }
-
-  const diasConActividades = obtenerDiasConActividades();
-  const mesActual = new Date().getMonth() + 1;
+  const inicioMes = mesSeleccionado === null ? null : new Date(anio, mesSeleccionado, 1);
+  const siguienteMes = mesSeleccionado === null ? null : new Date(anio, mesSeleccionado + 1, 1);
+  const agenda = todasLasActividades
+    .map((actividad) => {
+      const inicio = crearFechaLima(actividad.fecha_inicio);
+      const fin = crearFechaLima(actividad.fecha_fin);
+      return { actividad, inicio, fin: fin && fin >= inicio ? fin : null };
+    })
+    .filter(({ inicio, fin }) => inicio && (!inicioMes || (inicio < siguienteMes && (fin || inicio) >= inicioMes)))
+    .sort((a, b) => a.inicio - b.inicio);
 
   return (
     <DashboardLayout>
-      <div className="docente-actividades">
-        <div className="actividades-header">
-          <div className="header-content" style={{ width: '100%', textAlign: 'center' }}>
+      <div className="docente-actividades admin-activities">
+        <header className="actividades-header sms-action-banner">
+          <span className="sms-banner-icon sms-banner-icon--added" aria-hidden="true"><BannerAssignmentOutlined /></span>
+          <div className="sms-action-banner-copy">
             <h1 className="actividades-title">
-              <span className="title-icon">📅</span>
+              <span className="title-icon sms-banner-icon-legacy">📅</span>
               Calendario de Actividades
             </h1>
-            <p className="actividades-subtitle" style={{
-              fontSize: '1.5rem',
-              fontWeight: '700',
-              background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-              marginTop: '0.5rem',
-              textAlign: 'center'
-            }}>
+            <p className="actividades-subtitle">
               Año Académico {anio}
             </p>
           </div>
-          <button 
-            className="btn-crear-actividad"
+          <button
+            type="button"
+            className="btn-crear-actividad btn-primary"
             onClick={abrirModalCrear}
-            style={{
-              padding: '0.75rem 1.5rem',
-              background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-              color: 'white',
-              border: 'none',
-              borderRadius: '10px',
-              cursor: 'pointer',
-              fontSize: '1rem',
-              fontWeight: '600',
-              boxShadow: '0 4px 12px rgba(102, 126, 234, 0.3)'
-            }}
           >
-            ➕ Crear Actividad
+            Crear actividad
           </button>
-        </div>
+        </header>
 
-        <div className="actividades-main-container">
-          <div className="meses-sidebar">
-            <div className="sidebar-header">
-              <h3>Filtrar por Mes</h3>
+        <section className="admin-activities-agenda" aria-labelledby="actividades-agenda" aria-busy={loading}>
+          <div className="admin-activities-toolbar">
+            <div>
+              <h2 id="actividades-agenda">Agenda de actividades</h2>
+              {!loading && !errorCarga && (
+                <p aria-live="polite">{agenda.length} {agenda.length === 1 ? 'actividad' : 'actividades'}</p>
+              )}
             </div>
-            <div className="meses-list">
-              <button
-                className={`mes-item ${mesSeleccionado === null ? 'active' : ''}`}
-                onClick={() => setMesSeleccionado(null)}
-              >
-                <span className="mes-icon">📆</span>
-                <span className="mes-nombre">Todos</span>
-                <span className="mes-count">
-                  {todasLasActividades.length}
-                </span>
-              </button>
-              {MESES.map((mes) => {
-                const actividadesDelMes = todasLasActividades.filter(a => {
-                  const fecha = crearFechaLima(a.fecha_inicio);
-                  return fecha && fecha.getMonth() + 1 === mes.num;
-                });
-                const tieneActividades = actividadesDelMes.length > 0;
-                const esMesActual = mes.num === mesActual;
-                
+            <label className="admin-activities-month">
+              <span>Mes</span>
+              <select value={mesSeleccionado ?? ''} onChange={(e) => setMesSeleccionado(e.target.value === '' ? null : Number(e.target.value))}>
+                <option value="">Todo el año</option>
+                {MESES.map((nombre, indice) => <option key={nombre} value={indice}>{nombre}</option>)}
+              </select>
+            </label>
+          </div>
+
+          {loading ? (
+            <p className="admin-activities-state" role="status">Cargando actividades…</p>
+          ) : errorCarga ? (
+            <div className="admin-activities-state" role="alert">
+              <p>No se pudo cargar la agenda.</p>
+              <button className="btn-primary" type="button" onClick={cargarTodasLasActividades}>Reintentar</button>
+            </div>
+          ) : agenda.length === 0 ? (
+            <div className="admin-activities-state">
+              <BannerAssignmentOutlined aria-hidden="true" />
+              <h3>No hay actividades programadas</h3>
+              <p>{mesSeleccionado === null ? 'Año académico ' + anio : MESES[mesSeleccionado] + ' de ' + anio}</p>
+            </div>
+          ) : (
+            <ul className="admin-activities-list">
+              {agenda.map(({ actividad, inicio, fin }) => {
+                const variosDias = fin && fin.toDateString() !== inicio.toDateString();
                 return (
-                  <button
-                    key={mes.num}
-                    className={`mes-item ${mesSeleccionado === mes.num ? 'active' : ''} ${!tieneActividades ? 'sin-actividades' : ''} ${esMesActual ? 'mes-actual' : ''}`}
-                    onClick={() => setMesSeleccionado(mes.num)}
-                    disabled={!tieneActividades}
-                  >
-                    <span className="mes-icon">{mes.icon}</span>
-                    <span className="mes-nombre">{mes.nombreCorto}</span>
-                    <span className="mes-count">
-                      {actividadesDelMes.length}
-                    </span>
-                    {esMesActual && <span className="mes-badge">Hoy</span>}
-                  </button>
+                  <li className="admin-activities-item" key={actividad.id}>
+                    <div className="admin-activities-date">
+                      <strong>{inicio.getDate()}</strong>
+                      <span>{MESES[inicio.getMonth()].slice(0, 3)}</span>
+                    </div>
+                    <div className="admin-activities-copy">
+                      <h3>{actividad.descripcion}</h3>
+                      <p>
+                        {variosDias ? fechaCorta.format(inicio) + ' – ' + fechaCorta.format(fin) + ' · ' : ''}
+                        {horaCorta.format(inicio)}{fin && fin > inicio ? ' – ' + horaCorta.format(fin) : ''}
+                      </p>
+                      {actividad.lugar && <p>{actividad.lugar}</p>}
+                      {actividad.detalles && <p>{actividad.detalles}</p>}
+                    </div>
+                    <div className="admin-activities-actions">
+                      <button type="button" onClick={() => abrirModalEditar(actividad)} aria-label={'Editar ' + actividad.descripcion} title="Editar">
+                        <EditOutlined aria-hidden="true" />
+                      </button>
+                      <button type="button" onClick={() => handleEliminarActividad(actividad)} aria-label={'Eliminar ' + actividad.descripcion} title="Eliminar">
+                        <DeleteOutline aria-hidden="true" />
+                      </button>
+                    </div>
+                  </li>
                 );
               })}
-            </div>
-          </div>
-
-          <div className="actividades-content">
-            {diasConActividades.length > 0 ? (
-              <div className="timeline-container">
-                {diasConActividades.map((fechaKey, index) => {
-                  const fechaInfo = formatearFecha(fechaKey);
-                  const actividadesDelDia = actividadesAgrupadas[fechaKey];
-                  
-                  // Comparar con hoy en hora local
-                  const hoy = new Date();
-                  const hoyKey = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
-                  const esHoy = fechaKey === hoyKey;
-                  
-                  return (
-                    <div key={fechaKey} className="timeline-day">
-                      <div className="day-header">
-                        <div className="day-marker">
-                          <div className="marker-dot"></div>
-                          {index < diasConActividades.length - 1 && (
-                            <div className="marker-line"></div>
-                          )}
-                        </div>
-                        <div className="day-info">
-                          <div className={`day-date ${esHoy ? 'hoy' : ''}`}>
-                            <span className="day-number">{fechaInfo.dia}</span>
-                            <div className="day-month-year">
-                              <span className="day-month">{fechaInfo.mes}</span>
-                              <span className="day-year">{fechaInfo.anio}</span>
-                            </div>
-                          </div>
-                          <div className="day-weekday">{fechaInfo.diaSemana}</div>
-                          {esHoy && <span className="hoy-badge">Hoy</span>}
-                        </div>
-                      </div>
-                      
-                      <div className="actividades-del-dia">
-                        {actividadesDelDia.map((actividad, actIndex) => {
-                          const fechaInicio = crearFechaLima(actividad.fecha_inicio);
-                          const fechaFin = actividad.fecha_fin ? crearFechaLima(actividad.fecha_fin) : fechaInicio;
-                          
-                          if (!fechaInicio) return null;
-                          
-                          // Comparar fechas en formato local
-                          const fechaInicioKey = `${fechaInicio.getFullYear()}-${String(fechaInicio.getMonth() + 1).padStart(2, '0')}-${String(fechaInicio.getDate()).padStart(2, '0')}`;
-                          const fechaFinKey = `${fechaFin.getFullYear()}-${String(fechaFin.getMonth() + 1).padStart(2, '0')}-${String(fechaFin.getDate()).padStart(2, '0')}`;
-                          const esRango = fechaInicioKey !== fechaFinKey;
-                          
-                          const horaInicio = fechaInicio.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
-                          
-                          return (
-                            <div
-                              key={`${actividad.id}-${actIndex}`}
-                              className="actividad-card"
-                              style={{ background: obtenerColorActividad(actIndex), position: 'relative' }}
-                            >
-                              <div style={{ position: 'absolute', top: '0.5rem', right: '0.5rem', display: 'flex', gap: '0.5rem' }}>
-                                <button
-                                  onClick={() => abrirModalEditar(actividad)}
-                                  style={{
-                                    background: 'rgba(255, 255, 255, 0.9)',
-                                    border: 'none',
-                                    borderRadius: '6px',
-                                    padding: '0.4rem 0.6rem',
-                                    cursor: 'pointer',
-                                    fontSize: '0.9rem',
-                                    boxShadow: '0 2px 4px rgba(0,0,0,0.2)'
-                                  }}
-                                  title="Editar"
-                                >
-                                  ✏️
-                                </button>
-                                <button
-                                  onClick={() => handleEliminarActividad(actividad)}
-                                  style={{
-                                    background: 'rgba(239, 68, 68, 0.9)',
-                                    border: 'none',
-                                    borderRadius: '6px',
-                                    padding: '0.4rem 0.6rem',
-                                    cursor: 'pointer',
-                                    fontSize: '0.9rem',
-                                    color: 'white',
-                                    boxShadow: '0 2px 4px rgba(0,0,0,0.2)'
-                                  }}
-                                  title="Eliminar"
-                                >
-                                  🗑️
-                                </button>
-                              </div>
-                              <div className="actividad-time">
-                                <span className="time-icon">🕐</span>
-                                {horaInicio}
-                              </div>
-                              <h3 className="actividad-titulo">{actividad.descripcion}</h3>
-                              {actividad.lugar && (
-                                <div className="actividad-lugar">
-                                  <span className="lugar-icon">📍</span>
-                                  {actividad.lugar}
-                                </div>
-                              )}
-                              {actividad.detalles && (
-                                <p className="actividad-detalles">{actividad.detalles}</p>
-                              )}
-                              {esRango && (
-                                <div className="actividad-rango">
-                                  <span className="rango-icon">📆</span>
-                                  Del {fechaInicio.toLocaleDateString('es-PE', { year: 'numeric', month: 'long', day: 'numeric' })} al {fechaFin.toLocaleDateString('es-PE', { year: 'numeric', month: 'long', day: 'numeric' })}
-                                </div>
-                              )}
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            ) : (
-              <div className="empty-state-actividades">
-                <div className="empty-icon">📅</div>
-                <h3>No hay actividades</h3>
-                <p>
-                  {mesSeleccionado 
-                    ? `No hay actividades programadas para ${MESES.find(m => m.num === mesSeleccionado)?.nombre || 'este mes'}`
-                    : 'No hay actividades programadas para el año académico actual'}
-                </p>
-              </div>
-            )}
-          </div>
-        </div>
+            </ul>
+          )}
+        </section>
       </div>
 
       {/* Modal de Crear/Editar Actividad */}

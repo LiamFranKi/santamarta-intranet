@@ -16,7 +16,7 @@ const ICONOS_ACTUALES = [72, 96, 128, 144, 152, 192, 384, 512].map((size) => ({
  * Con icono de la aplicación: ese PNG es el de instalar, inicio y notificaciones.
  */
 router.get('/manifest', async (req, res) => {
-  let marca = 'VanguardNet';
+  let marca = 'SantaMartaNet';
   let titulo = 'Intranet del Colegio - Aula Virtual';
   let icons = ICONOS_ACTUALES;
   try {

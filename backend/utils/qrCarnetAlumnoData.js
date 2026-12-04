@@ -5,7 +5,9 @@
 const path = require('path');
 const fs = require('fs');
 
-function fotoUrlYPath(alumnoFoto, phpSystemUrl, isProduction, baseFotosPath) {
+function fotoUrlYPath(alumnoFoto, phpSystemUrl, isProduction, baseFotosPath, sexo) {
+  const nombre = require('./fotoPerfilDefecto').fotoParaGuardar(alumnoFoto, 'alumno', sexo);
+  alumnoFoto = nombre;
   if (!alumnoFoto || String(alumnoFoto).trim() === '') {
     return { foto_url: null, fotoPath: null };
   }
@@ -61,7 +63,7 @@ async function fetchMatriculaAlumnoEnGrupo(query, alumnoId, grupoId, colegio_id)
  */
 async function buildQrCarnetPayloadForAlumnoEnGrupo(query, { colegio_id, alumno_id, grupo_id, anio_activo }) {
   const alumno = await query(
-    `SELECT a.id, a.nombres, a.apellido_paterno, a.apellido_materno, a.foto, u.usuario as nro_documento
+    `SELECT a.id, a.nombres, a.apellido_paterno, a.apellido_materno, a.foto, a.sexo, u.usuario as nro_documento
      FROM alumnos a
      LEFT JOIN usuarios u ON u.alumno_id = a.id AND u.colegio_id = a.colegio_id AND u.estado = 'ACTIVO'
      WHERE a.id = ? AND a.colegio_id = ?`,
@@ -76,7 +78,7 @@ async function buildQrCarnetPayloadForAlumnoEnGrupo(query, { colegio_id, alumno_
   const matriculaData = matricula[0];
 
   const colegio = await query(`SELECT nombre FROM colegios WHERE id = ?`, [colegio_id]);
-  const colegioNombre = colegio.length > 0 ? colegio[0].nombre : 'Vanguard Schools';
+  const colegioNombre = colegio.length > 0 ? colegio[0].nombre : 'Santa Marta Schools';
 
   const anioCarnet =
     anio_activo ??
@@ -108,8 +110,9 @@ async function buildQrCarnetPayloadForAlumnoEnGrupo(query, { colegio_id, alumno_
   const phpSystemUrl = process.env.PHP_SYSTEM_URL || '';
   const isProduction = process.env.NODE_ENV === 'production';
   const baseFotosPath = process.env.STATIC_FOTOS_PATH || path.join(__dirname, '..', 'Static', 'Image', 'Fotos');
-  const { foto_url, fotoPath } = fotoUrlYPath(alumnoData.foto, phpSystemUrl, isProduction, baseFotosPath);
-  const foto_base64 = leerFotoBase64(fotoPath, alumnoData.foto);
+  const fotoNombre = require('./fotoPerfilDefecto').fotoParaGuardar(alumnoData.foto, 'alumno', alumnoData.sexo);
+  const { foto_url, fotoPath } = fotoUrlYPath(fotoNombre, phpSystemUrl, isProduction, baseFotosPath, alumnoData.sexo);
+  const foto_base64 = leerFotoBase64(fotoPath, fotoNombre);
 
   return {
     alumno_id: alumnoData.id,

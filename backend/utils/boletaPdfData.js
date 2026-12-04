@@ -159,7 +159,7 @@ async function getBoletaPdfJsonForPago(query, colegio_id, pagoIdNum, ctx) {
       serie_numero: `${String(imp.serie).padStart(3, '0')}-${String(imp.numero).padStart(7, '0')}`,
     },
     facturacion: {
-      razon_social: facturacion.razon_social || 'Vanguard Schools',
+      razon_social: facturacion.razon_social || 'Santa Marta Schools',
       ruc: facturacion.ruc || '',
       direccion: facturacion.direccion || '',
       logo_url: logoUrl,

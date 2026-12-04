@@ -202,8 +202,17 @@
 }
 
 .admin-charts-body--pie {
-  height: 220px;
+  height: auto;
   position: relative;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.admin-charts-body--pie > .recharts-responsive-container {
+  width: 100% !important;
+  height: 240px !important;
+  min-width: 0 !important;
+  max-width: 100%;
 }
 
 .admin-charts-pie-pair {

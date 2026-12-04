@@ -1,3 +1,4 @@
+import BannerPersonOutline from '@mui/icons-material/PersonOutline';
 import React, { useState, useEffect } from 'react';
 import { getPublicStaticBaseUrl, urlDeEsteColegio } from '../utils/staticUrl';
 import { useNavigate } from 'react-router-dom';
@@ -459,6 +460,7 @@ function DocentePerfil({ apiPrefix = '/docente', dashboardPath = '/docente/dashb
     <DashboardLayout>
       <div className="docente-perfil">
         <header className="perfil-hero">
+          <span className="sms-banner-icon sms-banner-icon--added" aria-hidden="true"><BannerPersonOutline /></span>
           <div className="perfil-hero-bg" aria-hidden="true" />
           <div className="perfil-hero-body">
             <div className="perfil-hero-avatar-col">

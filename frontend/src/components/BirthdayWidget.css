@@ -1,15 +1,22 @@
-/* Widget flotante de cumpleaños - posición a la derecha */
 .birthday-widget {
+  --birthday-surface: var(--sms-surface, #fff);
+  --birthday-text: var(--sms-text, #132748);
+  --birthday-muted: var(--sms-muted, #485c76);
+  --birthday-line: var(--sms-line, #dbe6f3);
+  --birthday-soft: var(--sms-bg, #f4f8ff);
+  --birthday-accent: var(--sms-link, #064eb9);
   position: fixed;
   top: 90px;
   right: 20px;
-  width: 340px;
-  max-width: calc(100vw - 40px);
-  max-height: calc(100vh - 140px);
-  background: white;
-  border-radius: 16px;
-  box-shadow: 0 12px 40px rgba(99, 102, 241, 0.15), 0 4px 12px rgba(0, 0, 0, 0.08);
-  border: 2px solid rgba(196, 181, 253, 0.3);
+  width: min(380px, calc(100vw - 40px));
+  max-height: calc(100vh - 125px);
+  max-height: calc(100dvh - 125px);
+  background: var(--birthday-surface);
+  color: var(--birthday-text);
+  border: 1px solid var(--birthday-line);
+  border-radius: 20px;
+  box-shadow: 0 16px 44px rgb(16 42 78 / 20%);
+  box-sizing: border-box;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -17,159 +24,169 @@
 }
 
 .birthday-widget-header {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  padding: 12px 16px;
-  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-  border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+  gap: 12px;
+  padding: 14px;
+  background: linear-gradient(135deg, #174739, #245c49);
+  color: #fff;
+}
+
+.birthday-widget-cake {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: #fff0ca;
+  font-size: 1.35rem;
 }
 
 .birthday-widget-title {
   margin: 0;
   font-size: 1rem;
-  font-weight: 700;
-  color: #1e3a5f;
+  font-weight: 800;
+  color: inherit;
 }
 
 .birthday-widget-close {
-  width: 28px;
-  height: 28px;
-  border: none;
-  background: rgba(56, 189, 248, 0.2);
-  color: #0c4a6e;
-  font-size: 1.25rem;
-  line-height: 1;
-  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 14%);
+  color: #fff;
+  font-size: 1.3rem;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s;
 }
 
-.birthday-widget-close:hover {
-  background: rgba(56, 189, 248, 0.35);
-}
+.birthday-widget-close:hover { background: rgb(255 255 255 / 25%); }
 
 .birthday-widget-filters {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
   gap: 8px;
-  padding: 12px 16px;
-  background: #fafbfc;
-  border-bottom: 1px solid #e5e7eb;
+  padding: 12px;
+  background: var(--birthday-soft);
+  border-bottom: 1px solid var(--birthday-line);
 }
 
 .birthday-widget-select {
-  flex: 1;
-  padding: 8px 10px;
-  border: 1px solid #d1d5db;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid var(--birthday-line);
   border-radius: 10px;
-  font-size: 0.85rem;
-  background: white;
+  font: inherit;
+  font-size: 0.875rem;
+  background: var(--birthday-surface);
+  color: var(--birthday-text);
   cursor: pointer;
-  color: #374151;
 }
 
-.birthday-widget-select:focus {
-  outline: none;
-  border-color: #60a5fa;
-  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.25);
+.birthday-widget :is(button, select):focus-visible {
+  outline: 2px solid #4d96ff;
+  outline-offset: -3px;
 }
 
 .birthday-widget-body {
-  flex: 1;
+  min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 12px;
-  min-height: 120px;
+  scrollbar-width: thin;
 }
 
 .birthday-widget-loading,
 .birthday-widget-empty {
   margin: 0;
-  padding: 24px 0;
+  padding: 24px 8px;
   text-align: center;
-  color: #6b7280;
+  color: var(--birthday-muted);
   font-size: 0.9rem;
 }
 
-.birthday-widget-table {
+.birthday-widget-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.birthday-widget-entry {
+  display: grid;
+  grid-template-columns: 59px minmax(0, 1fr) 12px;
+  align-items: center;
+  gap: 11px;
   width: 100%;
-  border-collapse: collapse;
-  font-size: 0.8rem;
+  padding: 6px 9px;
+  border: 1px solid var(--birthday-line);
+  border-radius: 12px;
+  background: var(--birthday-soft);
+  color: var(--birthday-text);
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  text-align: start;
+  cursor: pointer;
 }
 
-.birthday-widget-table thead {
-  position: sticky;
-  top: 0;
-  background: linear-gradient(135deg, #6ee7b7 0%, #34d399 100%);
-  color: white;
+.birthday-widget-entry:hover {
+  background: var(--birthday-surface);
+  border-color: var(--birthday-accent);
 }
 
-.birthday-widget-table th {
-  padding: 10px 8px;
-  text-align: left;
-  font-weight: 600;
+.birthday-widget-date {
+  display: grid;
+  place-content: center;
+  min-height: 44px;
+  padding: 3px;
+  border-radius: 9px;
+  background: #fff1cc;
+  color: #754800;
+  text-align: center;
+  font-size: 0.65rem;
+  overflow-wrap: anywhere;
 }
 
-.birthday-widget-table th:first-child {
-  width: 100px;
+.birthday-widget-date strong { font-size: 1.25rem; line-height: 1.1; }
+
+.birthday-widget-person {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
-.birthday-widget-table th:nth-child(3) {
-  width: 80px;
-}
-
-.birthday-widget-table tbody tr {
-  border-bottom: 1px solid #f3f4f6;
-  transition: background 0.15s;
-}
-
-.birthday-widget-table tbody tr:hover {
-  background: #f0fdf4;
-}
-
-.birthday-widget-table td {
-  padding: 8px;
-  color: #374151;
+.birthday-widget-person > strong {
+  font-size: 0.8125rem;
+  line-height: 1.2;
 }
 
 .birthday-badge {
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 6px;
+  padding: 1px 7px;
+  border: 1px solid var(--birthday-line);
+  border-radius: 999px;
+  background: var(--birthday-surface);
+  color: var(--birthday-muted);
   font-size: 0.7rem;
   font-weight: 600;
 }
 
-.birthday-badge-personal {
-  background: linear-gradient(135deg, #93c5fd 0%, #60a5fa 100%);
-  color: white;
-}
-
-.birthday-badge-alumno {
-  background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 100%);
-  color: white;
-}
-
-.birthday-badge-apoderado {
-  background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%);
-  color: white;
-}
-
-.birthday-nombre-btn {
-  background: none;
-  border: none;
-  padding: 0;
-  font: inherit;
-  color: #2563eb;
-  cursor: pointer;
-  text-decoration: underline;
-  text-align: left;
-}
-
-.birthday-nombre-btn:hover {
-  color: #1d4ed8;
+.birthday-widget-chevron {
+  width: 7px;
+  height: 7px;
+  border-top: 2px solid var(--birthday-accent);
+  border-right: 2px solid var(--birthday-accent);
+  transform: rotate(45deg);
 }
 
 /* Modal detalle cumpleañero */
@@ -187,6 +204,9 @@
   position: relative;
   width: 100%;
   max-width: 400px;
+  max-height: calc(100dvh - 32px);
+  box-sizing: border-box;
+  overflow-y: auto;
   background: linear-gradient(180deg, #fffbeb 0%, #ffffff 45%);
   border-radius: 16px;
   padding: 1.5rem 1.25rem 1.25rem;
@@ -312,9 +332,9 @@
   border-radius: 12px;
   font-weight: 700;
   cursor: pointer;
-  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  background: linear-gradient(145deg, #1262cd, #0846a4);
   color: white;
-  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.35);
+  box-shadow: 0 4px 14px rgb(8 70 164 / 25%);
 }
 
 .birthday-btn-msg:hover {
@@ -365,8 +385,37 @@
     right: 10px;
     left: 10px;
     width: auto;
+    max-width: 460px;
+    margin-inline-start: auto;
   }
   .birthday-widget-icon {
     right: 10px;
   }
+}
+
+@media (max-width: 600px) {
+  .birthday-widget {
+    top: auto;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    max-height: min(70dvh, 580px);
+  }
+
+  .sms-admin-shell .birthday-widget {
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .birthday-widget-select { font-size: 16px; }
+}
+
+body:has(.sms-admin-shell[data-sms-theme='night']) .birthday-widget {
+  border: 2px solid #1a5694;
+  box-shadow: 0 16px 44px rgb(16 46 86 / 28%);
+}
+
+body:has(.sms-admin-shell[data-sms-theme='night']) .birthday-widget-header {
+  background: linear-gradient(135deg, #102e56, #1a5694);
+}
+
+body:has(.sms-admin-shell[data-sms-theme='night']) .birthday-widget-icon {
+  border-color: #1a5694;
 }

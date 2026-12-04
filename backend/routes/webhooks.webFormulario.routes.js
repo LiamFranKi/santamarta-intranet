@@ -1,5 +1,5 @@
 /**
- * Webhook interno: la web pública (web-vanguard) avisa a la intranet
+ * Webhook interno: la web pública avisa a la intranet
  * cuando se registra un formulario, para notificar ADMINISTRADORES.
  *
  * POST /api/webhooks/web-formulario

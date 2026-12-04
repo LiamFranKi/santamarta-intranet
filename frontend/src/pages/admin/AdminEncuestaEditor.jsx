@@ -1,3 +1,4 @@
+import BannerPollOutlined from '@mui/icons-material/PollOutlined';
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
@@ -321,6 +322,7 @@ export default function AdminEncuestaEditor() {
         </div>
 
         <div className="admin-encuestas-hero admin-enc-editor-hero">
+          <span className="sms-banner-icon sms-banner-icon--added" aria-hidden="true"><BannerPollOutlined /></span>
           <h1>{esNueva ? 'Nueva encuesta' : 'Editar encuesta'}</h1>
           <p>
             Define audiencia, cobertura por grupos y preguntas con formato e imágenes. Las respuestas se registran con

@@ -1,5 +1,5 @@
 -- Perfiles: sueldo (admin), CV personal, contactos/docs alumno
--- Ejecutar UNA VEZ en vanguard_intranet.
+-- Ejecutar UNA VEZ en santamarta.
 
 ALTER TABLE personal
   ADD COLUMN sueldo DECIMAL(12,2) NULL DEFAULT NULL

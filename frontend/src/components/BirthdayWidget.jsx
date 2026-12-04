@@ -1,18 +1,9 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import api from '../services/api';
 import { useAuth } from '../context/AuthContext';
-import useIsMobileViewport from '../hooks/useIsMobileViewport';
 import './BirthdayWidget.css';
-
-/** Móvil + tablet: panel contraído por defecto (solo icono 🎂). Escritorio: desplegado. */
-const BIRTHDAY_COMPACT_MAX_WIDTH = 1024;
-
-function initialBirthdayExpanded() {
-  if (typeof window === 'undefined') return true;
-  return window.innerWidth > BIRTHDAY_COMPACT_MAX_WIDTH;
-}
 
 const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 
@@ -38,20 +29,8 @@ function rutaMensajesPorPerfil(tipo) {
 function BirthdayWidget({ visibleDefault = true, comunicadoAbierto = false }) {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const isCompactViewport = useIsMobileViewport(BIRTHDAY_COMPACT_MAX_WIDTH);
   const [showConfig, setShowConfig] = useState(null);
-  const [expanded, setExpanded] = useState(initialBirthdayExpanded);
-  const [userPinnedExpanded, setUserPinnedExpanded] = useState(false);
-
-  const setExpandedUser = useCallback((value) => {
-    setUserPinnedExpanded(true);
-    setExpanded(value);
-  }, []);
-
-  useEffect(() => {
-    if (userPinnedExpanded) return;
-    setExpanded(!isCompactViewport);
-  }, [isCompactViewport, userPinnedExpanded]);
+  const [expanded, setExpanded] = useState(false);
   const [loading, setLoading] = useState(true);
   const [cumpleanos, setCumpleanos] = useState([]);
   const [mes, setMes] = useState(new Date().getMonth() + 1);
@@ -130,7 +109,7 @@ function BirthdayWidget({ visibleDefault = true, comunicadoAbierto = false }) {
       }
     });
     cerrarModal();
-    setExpandedUser(false);
+    setExpanded(false);
   };
 
   if (showConfig === false || !visibleDefault) return null;
@@ -142,7 +121,7 @@ function BirthdayWidget({ visibleDefault = true, comunicadoAbierto = false }) {
       <button
         type="button"
         className="birthday-widget-icon"
-        onClick={() => setExpandedUser(true)}
+        onClick={() => setExpanded(true)}
         aria-label="Ver cumpleaños del mes"
         style={{ zIndex: comunicadoAbierto ? 9990 : 9999 }}
       >
@@ -161,11 +140,12 @@ function BirthdayWidget({ visibleDefault = true, comunicadoAbierto = false }) {
         aria-label="Cumpleaños del mes"
       >
         <div className="birthday-widget-header">
-          <h3 className="birthday-widget-title">🎂 Cumpleaños del mes</h3>
+          <span className="birthday-widget-cake" aria-hidden="true">🎂</span>
+          <h3 className="birthday-widget-title">Cumpleaños del mes</h3>
           <button
             type="button"
             className="birthday-widget-close"
-            onClick={() => setExpandedUser(false)}
+            onClick={() => setExpanded(false)}
             aria-label="Minimizar"
           >
             ×
@@ -177,6 +157,7 @@ function BirthdayWidget({ visibleDefault = true, comunicadoAbierto = false }) {
             value={mes}
             onChange={(e) => setMes(parseInt(e.target.value, 10))}
             className="birthday-widget-select"
+            aria-label="Mes"
           >
             {MESES.map((m, i) => (
               <option key={m} value={i + 1}>{m}</option>
@@ -186,6 +167,7 @@ function BirthdayWidget({ visibleDefault = true, comunicadoAbierto = false }) {
             value={perfil}
             onChange={(e) => setPerfil(e.target.value)}
             className="birthday-widget-select"
+            aria-label="Perfil"
           >
             <option value="TODOS">Todos los perfiles</option>
             <option value="PERSONAL">Personal</option>
@@ -194,42 +176,31 @@ function BirthdayWidget({ visibleDefault = true, comunicadoAbierto = false }) {
           </select>
         </div>
 
-        <div className="birthday-widget-body">
+        <div className="birthday-widget-body" aria-busy={loading}>
           {loading ? (
             <p className="birthday-widget-loading">Cargando...</p>
           ) : cumpleanos.length === 0 ? (
             <p className="birthday-widget-empty">No hay cumpleaños este mes</p>
           ) : (
-            <table className="birthday-widget-table">
-              <thead>
-                <tr>
-                  <th>FECHA</th>
-                  <th>NOMBRE</th>
-                  <th>PERFIL</th>
-                </tr>
-              </thead>
-              <tbody>
-                {cumpleanos.map((c) => (
-                  <tr key={c.id}>
-                    <td>{c.fecha}</td>
-                    <td>
-                      <button
-                        type="button"
-                        className="birthday-nombre-btn"
-                        onClick={() => abrirDetalle(c)}
-                      >
-                        {c.nombre}
-                      </button>
-                    </td>
-                    <td>
-                      <span className={`birthday-badge birthday-badge-${c.perfil.toLowerCase()}`}>
-                        {c.perfil}
+            <ul className="birthday-widget-list">
+              {cumpleanos.map((c) => {
+                const fecha = /^(\d{1,2})\s+de\s+(.+)$/i.exec(c.fecha || '');
+                return (
+                  <li key={c.id}>
+                    <button type="button" className="birthday-widget-entry" onClick={() => abrirDetalle(c)}>
+                      <span className="birthday-widget-date">
+                        {fecha ? <><strong>{fecha[1]}</strong><span>{fecha[2]}</span></> : c.fecha}
                       </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                      <span className="birthday-widget-person">
+                        <strong>{c.nombre}</strong>
+                        <span className="birthday-badge">{c.perfil}</span>
+                      </span>
+                      <span className="birthday-widget-chevron" aria-hidden="true" />
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
           )}
         </div>
       </div>

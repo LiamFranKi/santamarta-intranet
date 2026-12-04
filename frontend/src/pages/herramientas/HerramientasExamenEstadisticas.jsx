@@ -1,3 +1,4 @@
+import BannerQueryStatsOutlined from '@mui/icons-material/QueryStatsOutlined';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import {
@@ -211,6 +212,7 @@ export default function HerramientasExamenEstadisticas({ variant = 'admin' }) {
         </div>
 
         <div className="hex-exam-hero">
+          <span className="sms-banner-icon sms-banner-icon--added" aria-hidden="true"><BannerQueryStatsOutlined /></span>
           <Typography variant="h5" fontWeight={800}>
             {data.examen?.titulo}
           </Typography>

@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import api from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import Swal from 'sweetalert2';
+import ArticleOutlined from '@mui/icons-material/ArticleOutlined';
 import PublicacionContenido from './PublicacionContenido';
 import '../components/PublicacionesWidget.css';
 
@@ -15,8 +16,10 @@ function PublicacionesCardFeed({ onPublicacionEliminada, refreshTrigger, layout 
   const [publicaciones, setPublicaciones] = useState([]);
   const [publicacionesMostradas, setPublicacionesMostradas] = useState(20);
   const [imagenModal, setImagenModal] = useState(null);
+  const [estadoCarga, setEstadoCarga] = useState('cargando');
 
   const cargarPublicaciones = useCallback(async () => {
+    setEstadoCarga('cargando');
     try {
       let ruta;
       if (esAlumno) {
@@ -29,10 +32,12 @@ function PublicacionesCardFeed({ onPublicacionEliminada, refreshTrigger, layout 
       const response = await api.get(ruta);
       const publicacionesData = response.data.publicaciones || [];
       setPublicaciones(publicacionesData);
+      setEstadoCarga('listo');
       if (publicacionesData.length > 0) {
         setPublicacionesMostradas(esAdmin ? 20 : 5);
       }
     } catch (error) {
+      setEstadoCarga('error');
       console.error('Error cargando publicaciones:', error);
     }
   }, [esAdmin, esAlumno, user?.tipo]);
@@ -86,6 +91,23 @@ function PublicacionesCardFeed({ onPublicacionEliminada, refreshTrigger, layout 
     }
   };
 
+  if (isGrid && publicaciones.length === 0) {
+    return (
+      <div className="sms-comms-empty" role={estadoCarga === 'error' ? 'alert' : 'status'}>
+        {estadoCarga === 'error' ? (
+          <>
+            <p>No se pudieron cargar las publicaciones.</p>
+            <button type="button" className="btn-primary" onClick={cargarPublicaciones}>Reintentar</button>
+          </>
+        ) : (
+          <>
+            {estadoCarga === 'listo' && <ArticleOutlined aria-hidden="true" />}
+            <p>{estadoCarga === 'cargando' ? 'Cargando publicaciones…' : 'No hay publicaciones todavía.'}</p>
+          </>
+        )}
+      </div>
+    );
+  }
 
   return (
     <>

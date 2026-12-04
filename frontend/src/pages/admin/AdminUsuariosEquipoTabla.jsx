@@ -1,3 +1,4 @@
+import BannerGroupsOutlined from '@mui/icons-material/GroupsOutlined';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useSearchParams } from 'react-router-dom';
@@ -12,6 +13,7 @@ import AdminMensajeQuillEditor from '../../components/admin/AdminMensajeQuillEdi
 import PersonalCvViewer from '../../components/PersonalCvViewer';
 import { mensajeHtmlTieneContenido } from '../../utils/mensajesHtml';
 import { descargarCurriculumConAviso } from '../../utils/descargarCurriculumPersonal';
+import CarnetQrPersonalModal from '../../components/admin/CarnetQrPersonalModal';
 import './AdminUsuarios.css';
 
 /**
@@ -63,6 +65,7 @@ export default function AdminUsuariosEquipoTabla() {
   const [openMenu, setOpenMenu] = useState(null);
   const [menuCoords, setMenuCoords] = useState({ top: 0, left: 0 });
   const [menuRow, setMenuRow] = useState(null);
+  const [modalCarnet, setModalCarnet] = useState(null);
   const [menuAnchorRect, setMenuAnchorRect] = useState(null);
   const menuPortalRef = useRef(null);
 
@@ -730,8 +733,11 @@ export default function AdminUsuariosEquipoTabla() {
   return (
     <div className="admin-usu-wrap" onClick={cerrarMenus}>
       <div className="admin-usu-header">
-        <div className="admin-usu-header-icon" aria-hidden="true">
-          👥
+        <div className="admin-usu-header-icon sms-banner-icon-host" aria-hidden="true">
+          <span className="sms-banner-icon" aria-hidden="true"><BannerGroupsOutlined /></span>
+          <span className="sms-banner-icon-legacy">
+            👥
+          </span>
         </div>
         <div className="admin-usu-header-text">
           <h1>Personal</h1>
@@ -854,6 +860,15 @@ export default function AdminUsuariosEquipoTabla() {
         </div>
       </div>
 
+      {modalCarnet && (
+        <CarnetQrPersonalModal
+          key={modalCarnet.id}
+          persona={modalCarnet}
+          perfil="personal"
+          onClose={() => setModalCarnet(null)}
+        />
+      )}
+
       {openMenu && menuRow && createPortal(
         <div
           ref={menuPortalRef}
@@ -863,6 +878,9 @@ export default function AdminUsuariosEquipoTabla() {
         >
           <button type="button" onClick={() => { verInfo(menuRow); cerrarMenus(); }}>
             ℹ️ Ver información
+          </button>
+          <button type="button" onClick={() => { setModalCarnet(menuRow); cerrarMenus(); }}>
+            Carnet QR
           </button>
           <button type="button" onClick={() => { abrirInfoAcceso(menuRow); cerrarMenus(); }}>
             🔐 Información de acceso

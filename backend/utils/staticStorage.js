@@ -1,13 +1,11 @@
 /**
  * Archivos de ESTA intranet.
  * Disco: backend/Static de la carpeta donde corre el proceso
- * (Santa Marta: /home/vanguard/santamarta/backend/Static).
+ * (Santa Marta Schools: carpeta Static del backend).
  * URL: el mismo origen del navegador (/Static/...), nunca el dominio de otro colegio.
  */
 const path = require('path');
 const fs = require('fs');
-
-const LEGACY_STATIC_ROOT = '/home/vanguard/intranet2026/backend/Static';
 
 function urlApuntaAOtroColegio(valor) {
   return /vanguardschools/i.test(String(valor || ''));
@@ -74,7 +72,7 @@ function urlStaticFotos(filenameOrPath) {
   return `${getPublicStaticBaseUrl()}/Static/Image/Fotos/${path.basename(f)}`;
 }
 
-/** Reescribe dominios legacy (nuevo.vanguard, vanguardschools.edu.pe) → URL pública actual. */
+/** Reescribe dominios antiguos guardados en archivos → URL pública actual. */
 function normalizeLegacyStaticUrl(urlOrPath) {
   if (urlOrPath == null || urlOrPath === '') return null;
   const base = getPublicStaticBaseUrl();
@@ -107,13 +105,7 @@ function asegurarArchivoStatic(rel) {
   if (!limpio || limpio.split(/[/\\]/).includes('..')) return null;
   const local = path.join(resolveStaticFsRoot(), limpio);
   if (fs.existsSync(local) && fs.statSync(local).isFile()) return local;
-  const legado = path.resolve(LEGACY_STATIC_ROOT, limpio);
-  const raizLegado = path.resolve(LEGACY_STATIC_ROOT);
-  if (!legado.startsWith(raizLegado)) return null;
-  if (!fs.existsSync(legado) || !fs.statSync(legado).isFile()) return null;
-  fs.mkdirSync(path.dirname(local), { recursive: true });
-  fs.copyFileSync(legado, local);
-  return local;
+  return null;
 }
 
 /** Carpeta de fondos de esta copia. */

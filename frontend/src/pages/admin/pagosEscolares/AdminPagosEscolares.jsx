@@ -1,3 +1,4 @@
+import BannerPaymentsOutlined from '@mui/icons-material/PaymentsOutlined';
 import React from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import DashboardLayout from '../../../components/DashboardLayout';
@@ -27,6 +28,7 @@ export default function AdminPagosEscolares() {
     <DashboardLayout>
       <div className="pe-wrap">
         <header className="pe-header">
+          <span className="sms-banner-icon sms-banner-icon--added" aria-hidden="true"><BannerPaymentsOutlined /></span>
           <h1>Pagos escolares</h1>
           <p>Buscar alumnos, integración BCP, boletear y historial de importaciones.</p>
         </header>

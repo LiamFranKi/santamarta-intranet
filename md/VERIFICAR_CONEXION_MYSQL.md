@@ -112,7 +112,7 @@ Revisa `backend/.env`:
 ```env
 MYSQL_HOST=mysql.vanguardschools.edu.pe
 MYSQL_USER=vanguard
-MYSQL_PASSWORD=QI_jkA]RsHF_gUDN
+MYSQL_PASSWORD=cambia_esta_clave
 MYSQL_DATABASE=vanguard_intranet
 ```
 

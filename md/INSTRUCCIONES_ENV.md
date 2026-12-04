@@ -22,7 +22,7 @@ Crear archivo: `backend/.env`
 MYSQL_HOST=mysql.vanguardschools.edu.pe
 MYSQL_PORT=3306
 MYSQL_USER=vanguard
-MYSQL_PASSWORD=QI_jkA]RsHF_gUDN
+MYSQL_PASSWORD=cambia_esta_clave
 MYSQL_DATABASE=vanguard_intranet
 
 # PostgreSQL (Local o servidor Hostinger)
@@ -51,7 +51,7 @@ FRONTEND_URL=https://intranet.vanguardschools.com
 EMAIL_HOST=smtp.gmail.com
 EMAIL_PORT=587
 EMAIL_USER=walterlozanoalcalde@gmail.com
-EMAIL_PASSWORD=ldvkcmqxshxdkupv
+EMAIL_PASSWORD=cambia_esta_clave
 EMAIL_FROM=walterlozanoalcalde@gmail.com
 
 # PWA - Notificaciones Push (se generarán después)

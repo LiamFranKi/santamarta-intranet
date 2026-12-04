@@ -155,7 +155,7 @@ function mapItem(row, cv) {
 
 async function nombreColegio(colegioId) {
   const rows = await query('SELECT nombre FROM colegios WHERE id = ? LIMIT 1', [colegioId]);
-  return String(rows[0]?.nombre || 'Vanguard Schools').trim();
+  return String(rows[0]?.nombre || 'Santa Marta Schools').trim();
 }
 
 function sqlActivo(aliasP = 'p') {

@@ -1,3 +1,4 @@
+import BannerAccountBalanceWalletOutlined from '@mui/icons-material/AccountBalanceWalletOutlined';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { CircularProgress, MenuItem, TextField } from '@mui/material';
 import Swal from 'sweetalert2';
@@ -137,6 +138,7 @@ export default function AdminCajaChica() {
     <DashboardLayout>
       <div className="pe-wrap">
         <header className="pe-header">
+          <span className="sms-banner-icon sms-banner-icon--added" aria-hidden="true"><BannerAccountBalanceWalletOutlined /></span>
           <h1>Caja chica</h1>
           <p>Cuentas y movimientos de efectivo (ingresos y egresos).</p>
         </header>

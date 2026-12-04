@@ -2,7 +2,7 @@
 -- Exámenes de Herramientas (intranet): modo PRACTICA | CALIFICADO | MIXTO,
 -- audiencias, alcance por grupos (vacío = toda la institución), preguntas con puntaje,
 -- intentos y respuestas (auto + revisión manual para texto).
--- Ejecutar UNA VEZ en vanguard_intranet.
+-- Ejecutar UNA VEZ en santamarta.
 -- =============================================================================
 
 CREATE TABLE IF NOT EXISTS herramientas_examenes (

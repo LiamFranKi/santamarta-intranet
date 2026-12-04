@@ -971,7 +971,7 @@ async function notificarNuevaEvaluacionSupervision({
   const emailPersonal = pers && pers.email ? String(pers.email).trim() : '';
 
   const colRows = await query(`SELECT nombre FROM colegios WHERE id = ? LIMIT 1`, [colegio_id]);
-  const colegioNombre = (colRows && colRows[0] && colRows[0].nombre) || 'Vanguard Schools';
+  const colegioNombre = (colRows && colRows[0] && colRows[0].nombre) || 'Santa Marta Schools';
 
   const evRows = await query(
     `SELECT pe.nombres, pe.apellidos FROM usuarios u

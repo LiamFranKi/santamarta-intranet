@@ -28,7 +28,7 @@ self.addEventListener('message', (event) => {
 
 self.addEventListener('push', (event) => {
   let notificationData = {
-    title: 'Vanguard Schools',
+    title: 'Santa Marta Schools',
     body: 'Tienes una nueva notificación',
     icon: '/icons/icon-192x192.png',
     badge: '/icons/icon-192x192.png',

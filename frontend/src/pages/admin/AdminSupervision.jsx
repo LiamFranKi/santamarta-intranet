@@ -1,3 +1,4 @@
+import BannerVisibilityOutlined from '@mui/icons-material/VisibilityOutlined';
 import React, { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Accordion, AccordionDetails, AccordionSummary, Box, Stack, Typography } from '@mui/material';
@@ -139,8 +140,11 @@ export default function AdminSupervision() {
       return (
         <div className="admin-usu-wrap admin-sup-page admin-sup-root">
           <header className="admin-sup-hero">
-            <div className="admin-sup-hero-icon" aria-hidden="true">
-              ◎
+            <div className="admin-sup-hero-icon sms-banner-icon-host" aria-hidden="true">
+              <span className="sms-banner-icon" aria-hidden="true"><BannerVisibilityOutlined /></span>
+              <span className="sms-banner-icon-legacy">
+                ◎
+              </span>
             </div>
             <div className="admin-sup-hero-text">
               <h1>Supervisión</h1>
@@ -169,8 +173,11 @@ export default function AdminSupervision() {
     return (
       <div className="admin-usu-wrap admin-sup-page admin-sup-root">
         <header className="admin-sup-hero">
-          <div className="admin-sup-hero-icon" aria-hidden="true">
-            ◎
+          <div className="admin-sup-hero-icon sms-banner-icon-host" aria-hidden="true">
+            <span className="sms-banner-icon" aria-hidden="true"><BannerVisibilityOutlined /></span>
+            <span className="sms-banner-icon-legacy">
+              ◎
+            </span>
           </div>
           <div className="admin-sup-hero-text">
             <h1>Supervisión</h1>

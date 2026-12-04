@@ -1,3 +1,4 @@
+import BannerNotificationsNoneOutlined from '@mui/icons-material/NotificationsNoneOutlined';
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../services/api';
@@ -9,7 +10,7 @@ import './NotificacionesWidget.css';
  * @param {{ variant?: 'widget' | 'page' }} props
  * — `page`: bandeja completa bajo Comunicaciones (sin campanita flotante).
  */
-function NotificacionesWidget({ variant = 'widget' }) {
+function NotificacionesWidget({ variant = 'widget', triggerIcon }) {
   const isPage = variant === 'page';
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -165,8 +166,9 @@ function NotificacionesWidget({ variant = 'widget' }) {
     return (
       <div className="notificaciones-widget notificaciones-widget--page">
         <div className="notificaciones-page-header">
+          <span className="sms-banner-icon sms-banner-icon--added" aria-hidden="true"><BannerNotificationsNoneOutlined /></span>
           <div>
-            <h1 className="notificaciones-page-title">🔔 Notificaciones</h1>
+            <h1 className="notificaciones-page-title"><span className="sms-banner-icon-legacy">🔔 Notificaciones</span><span className="sms-banner-title">Notificaciones</span></h1>
             <p className="notificaciones-page-lead">Bandeja del sistema (misma fuente que la campanita del encabezado).</p>
           </div>
           {notificacionesNoLeidas > 0 ? (
@@ -184,12 +186,12 @@ function NotificacionesWidget({ variant = 'widget' }) {
   return (
     <div className="notificaciones-widget">
       <button
-        className="notificaciones-btn"
+        className={triggerIcon ? 'notificaciones-btn sms-header-control sms-header-notifications' : 'notificaciones-btn'}
         onClick={handleToggleDropdown}
         title="Notificaciones"
         type="button"
       >
-        🔔
+        {triggerIcon ?? '🔔'}
         {notificacionesNoLeidas > 0 && (
           <span className="notification-badge">{notificacionesNoLeidas}</span>
         )}

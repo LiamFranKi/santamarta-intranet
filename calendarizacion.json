@@ -23,7 +23,7 @@
           "color": "#10b981",
           "colorTexto": "#ffffff",
           "dia": 6,
-          "texto": "PRIMER DIA EN\nVANGUARD SCHOOLS"
+          "texto": "PRIMER DIA EN\nSANTA MARTA"
         },
         {
           "tipo": "feriado",
@@ -543,7 +543,7 @@
           "color": "#ec4899",
           "colorTexto": "#ffffff",
           "dia": 4,
-          "texto": "INAGURACIÓN\nOLIMPIADAS\nVANGUARDINAS"
+          "texto": "INAUGURACIÓN\nOLIMPIADAS\nSANTA MARTA"
         },
         {
           "tipo": "feriado",
@@ -924,7 +924,7 @@
           "color": "#ec4899",
           "colorTexto": "#ffffff",
           "dia": 26,
-          "texto": "OLIMPIADAS VANGUARD"
+          "texto": "OLIMPIADAS SANTA MARTA"
         },   
         {
           "tipo": "examen",
@@ -1086,7 +1086,7 @@
           "color": "#ec4899",
           "colorTexto": "#ffffff",
           "dia": 14,
-          "texto": "ANIVERSARIO\nVANGUARD INICIAL-\nPRIMARIA Y SECUNDARIA"
+          "texto": "ANIVERSARIO\nSANTA MARTA INICIAL-\nPRIMARIA Y SECUNDARIA"
         },
         {
           "tipo": "tema",

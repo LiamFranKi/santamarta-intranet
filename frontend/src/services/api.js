@@ -8,7 +8,7 @@ const isLocalhost = hostname === 'localhost' || hostname === '127.0.0.1';
 const isDevelopment = isLocalhost; // Solo localhost es desarrollo
 
 // Determinar URL de API
-// En producción (sistema.vanguardschools.edu.pe) SIEMPRE el mismo origen + /api.
+// En producción SIEMPRE el mismo origen + /api.
 // REACT_APP_API_URL solo aplica en localhost (npm start). Si se incrusta en el
 // build, el login llama a otro dominio y Chrome lo bloquea por CORS.
 let apiUrl;

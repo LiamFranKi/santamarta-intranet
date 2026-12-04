@@ -1,3 +1,4 @@
+import BannerPsychologyOutlined from '@mui/icons-material/PsychologyOutlined';
 import React, { useEffect, useState, useCallback, useMemo, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -330,8 +331,11 @@ export default function AdminPsicologiaLista() {
   return (
     <div className="psi-page">
       <header className="psi-hero psi-hero--banner">
-        <div className="psi-hero-icon" aria-hidden="true">
-          🧠
+        <div className="psi-hero-icon sms-banner-icon-host" aria-hidden="true">
+          <span className="sms-banner-icon" aria-hidden="true"><BannerPsychologyOutlined /></span>
+          <span className="sms-banner-icon-legacy">
+            🧠
+          </span>
         </div>
         <div className="psi-hero-text">
           <h1>Psicología</h1>

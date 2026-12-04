@@ -1,3 +1,4 @@
+import BannerAccountBalanceOutlined from '@mui/icons-material/AccountBalanceOutlined';
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { esPaqueteCoordinador } from '../../utils/coordinadorAcceso';
@@ -292,8 +293,11 @@ export default function AdminInstitucional() {
     <DashboardLayout>
       <div className="inst-page">
         <header className="inst-hero">
-          <div className="inst-hero-icon" aria-hidden="true">
-            🏛️
+          <div className="inst-hero-icon sms-banner-icon-host" aria-hidden="true">
+            <span className="sms-banner-icon" aria-hidden="true"><BannerAccountBalanceOutlined /></span>
+            <span className="sms-banner-icon-legacy">
+              🏛️
+            </span>
           </div>
           <div className="inst-hero-text">
             <h1>Institucional</h1>

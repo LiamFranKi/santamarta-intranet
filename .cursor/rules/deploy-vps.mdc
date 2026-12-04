@@ -1,72 +1,22 @@
 ﻿---
-description: Comando de despliegue en el VPS (PuTTY). Adaptar segun que cambio; no reiniciar todo PM2.
+description: Despliegue de Santa Marta. No tocar la intranet ni la web de Vanguard.
 globs:
 alwaysApply: true
 ---
 
-# Despliegue en VPS (PuTTY)
+# Despliegue Santa Marta
 
-Ruta del proyecto: `/home/vanguard/intranet2026`
-Repo: https://github.com/LiamFranKi/intranet-2026
-Proceso PM2 de **esta** app: `intranet2026-backend` (NO usar `pm2 restart all` salvo que el usuario lo pida explicitamente; reinicia otras apps ajenas y demora mucho).
+Esta copia es Santa Marta. No desplegar ni reiniciar nada de Vanguard Schools.
 
-## Web publica (otro repo)
+Prohibido, aunque el usuario pida "el putty" sin aclarar el destino:
 
-Cuando el cambio es la web (`c:\web-vanguard` / vanguardschools.com), **no** usar `intranet2026-backend` ni el nombre `vanguard-web` (ese proceso no existe en el VPS).
+- `pm2 restart intranet2026-backend` y `pm2 restart all`
+- Cualquier comando en `/home/vanguard/intranet2026`
+- Cualquier comando en `/home/vanguard/web-vanguard` o el proceso `vanguard-web-test`
+- Base de datos `vanguard_intranet`
+- Dominios `vanguardschools.edu.pe` y `vanguardschools.com`
 
-- Ruta VPS: `/home/vanguard/web-vanguard`
-- Repo: https://github.com/LiamFranKi/vanguard-web
-- Proceso PM2 **siempre**: `vanguard-web-test`
+Ruta de esta app: `/home/vanguard/santamarta`
+Proceso PM2 de esta app: `santamarta-backend`
 
-**Web sin deps nuevas:**
-```bash
-cd /home/vanguard/web-vanguard && git pull origin main && npm run build && pm2 restart vanguard-web-test
-```
-
-**Web con deps nuevas** (`package.json` / lock):
-```bash
-cd /home/vanguard/web-vanguard && git pull origin main && npm install && npm run build && pm2 restart vanguard-web-test
-```
-
-Si el pull+build ya corrio y solo falto el restart: `pm2 restart vanguard-web-test`
-
-## Como armar el comando (segun lo que se subio)
-
-Incluir **solo** los pasos necesarios. Evaluar el commit/diff antes de dar el PuTTY:
-
-| Que cambio | Incluir |
-|---|---|
-| Solo `backend/` (sin `package.json`) | `git pull` + `pm2 restart intranet2026-backend` |
-| Solo `frontend/` (codigo/CSS, sin `package.json`) | `git pull` + `cd frontend && npm run build` + `pm2 restart intranet2026-backend` |
-| `frontend/package.json` / lock | `git pull` + `cd frontend && npm install && npm run build` + restart |
-| `backend/package.json` / lock | `git pull` + `cd backend && npm install` + restart (y build frontend si tambien cambio) |
-| Solo docs/SQL/migrations en repo | a menudo basta `git pull` (sin build ni restart), salvo que el backend lea esos archivos en runtime |
-
-### Plantillas
-
-**Solo backend (sin deps):**
-```bash
-cd /home/vanguard/intranet2026 && git pull origin main && pm2 restart intranet2026-backend
-```
-
-**Frontend (sin deps nuevas):**
-```bash
-cd /home/vanguard/intranet2026 && git pull origin main && cd frontend && npm run build && cd .. && pm2 restart intranet2026-backend
-```
-
-**Frontend con deps nuevas:**
-```bash
-cd /home/vanguard/intranet2026 && git pull origin main && cd frontend && npm install && npm run build && cd .. && pm2 restart intranet2026-backend
-```
-
-**Full (frontend + backend deps) — solo si aplica:**
-```bash
-cd /home/vanguard/intranet2026 && git pull origin main && cd frontend && npm install && npm run build && cd ../backend && npm install && cd .. && pm2 restart intranet2026-backend
-```
-
-## Cuando el usuario pida "subir a GitHub y el putty" / "comando putty"
-
-1. Push si hay cambios (o confirmar que ya esta subido).
-2. Enlace del repo: https://github.com/LiamFranKi/intranet-2026
-3. **Un solo comando** PuTTY adaptado a lo que cambio (minimo necesario; sin `npm install`/`npm run build` de mas; solo restart de `intranet2026-backend`).
-4. Si hay migracion SQL aparte, mencionarla aparte (no mezclarla en el one-liner salvo que el usuario la ejecute por CLI).
+Solo incluir los pasos que correspondan al cambio de Santa Marta. No inventar un restart de otro proceso.

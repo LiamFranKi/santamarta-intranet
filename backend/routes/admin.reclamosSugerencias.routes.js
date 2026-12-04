@@ -16,7 +16,6 @@ const { authenticateToken } = require('../middleware/auth');
 const { query, execute } = require('../utils/mysql');
 const { fechaMySQLLima } = require('../utils/fechaHoraLima');
 const {
-  resolveWebVanguardRoot,
   resolveWebSantaMartaRoot,
   resolveWebDataFile,
   saveWebPublicImage,
@@ -288,7 +287,7 @@ router.get('/reclamos/:id/adjunto', async (req, res) => {
     if (!filePath) {
       return res.status(404).json({
         error: 'Archivo adjunto no encontrado en el servidor',
-        hint: 'Verifique WEB_VANGUARD_ROOT y data/libro-reclamaciones/adjuntos/',
+        hint: 'No se encontró el archivo del reclamo en la web pública.',
       });
     }
     return sendFileSafe(res, filePath, adjunto_nombre || path.basename(filePath), true);
@@ -1146,7 +1145,7 @@ router.get('/trabaja/:id/cv', async (req, res) => {
     if (!filePath) {
       return res.status(404).json({
         error: 'CV no encontrado en el servidor',
-        hint: 'Verifique WEB_VANGUARD_ROOT y data/curriculums/',
+        hint: 'No se encontró el currículum en la web pública.',
       });
     }
     if (cv_mime) res.setHeader('Content-Type', cv_mime);
@@ -1743,7 +1742,7 @@ router.get('/paginas-niveles/archivo', async (req, res) => {
       return res.status(400).json({ error: 'Ruta inválida' });
     }
     const rel = ruta.replace(/^[/\\]+/, '');
-    const candidatos = [resolveWebSantaMartaRoot(), resolveWebVanguardRoot()];
+    const candidatos = [resolveWebSantaMartaRoot()];
     let abs = null;
     for (const base of candidatos) {
       const root = path.resolve(base);
@@ -1935,7 +1934,7 @@ router.put('/paginas-niveles', async (req, res) => {
 });
 
 router.get('/meta', async (_req, res) => {
-  const root = resolveWebVanguardRoot();
+  const root = resolveWebSantaMartaRoot();
   const adj = path.join(root, 'data', 'libro-reclamaciones', 'adjuntos');
   const cvs = path.join(root, 'data', 'curriculums');
   res.json({

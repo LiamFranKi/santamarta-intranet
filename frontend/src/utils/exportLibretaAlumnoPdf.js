@@ -284,7 +284,7 @@ export async function renderLibretaAlumnoPdf(datosLibreta, ciclo = 1, options = 
       }
 
       // Título de la intranet en la esquina superior derecha
-      const tituloIntranet = datosLibreta.titulo_intranet || 'INTRANET VANGUARD SCHOOLS';
+      const tituloIntranet = datosLibreta.titulo_intranet || 'INTRANET SANTA MARTA';
       doc.setFontSize(10);
       doc.setFont('helvetica', 'bold');
       doc.setTextColor(0, 0, 0); // Color negro explícito

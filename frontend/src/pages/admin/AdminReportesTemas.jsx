@@ -1,3 +1,4 @@
+import BannerTopicOutlined from '@mui/icons-material/TopicOutlined';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import DashboardLayout from '../../components/DashboardLayout';
 import SeguimientoTemasPanel from '../../components/reportes/SeguimientoTemasPanel';
@@ -345,8 +346,11 @@ export default function AdminReportesTemas() {
       <div className="art-root">
         <div className="art-inner">
           <header className="art-hero">
-            <div className="art-hero-icon" aria-hidden="true">
-              📚
+            <div className="art-hero-icon sms-banner-icon-host" aria-hidden="true">
+              <span className="sms-banner-icon" aria-hidden="true"><BannerTopicOutlined /></span>
+              <span className="sms-banner-icon-legacy">
+                📚
+              </span>
             </div>
             <div className="art-hero-text">
               <h1>Temas del aula virtual</h1>

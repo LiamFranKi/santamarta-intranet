@@ -135,7 +135,7 @@ function pdfToBuffer(build, pieTexto) {
       size: 'A4',
       margin: 40,
       bufferPages: true,
-      info: { Title: 'PIAR', Author: 'Intranet Vanguard' },
+      info: { Title: 'PIAR', Author: 'Intranet Santa Marta' },
     });
     const chunks = [];
     doc.on('data', (c) => chunks.push(c));

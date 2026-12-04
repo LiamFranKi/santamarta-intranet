@@ -1,5 +1,5 @@
 -- Elecciones escolares (alcaldía): proceso, cargos de plancha, listas, propuestas, redes, voto único por usuario.
--- Ejecutar en MySQL del colegio (vanguard_intranet). Idempotente: CREATE IF NOT EXISTS.
+-- Ejecutar en MySQL del colegio (santamarta). Idempotente: CREATE IF NOT EXISTS.
 
 CREATE TABLE IF NOT EXISTS elecciones_proceso (
   id INT(11) NOT NULL AUTO_INCREMENT,

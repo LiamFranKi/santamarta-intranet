@@ -1,3 +1,7 @@
+import BannerGroupsOutlined from '@mui/icons-material/GroupsOutlined';
+import BadgeOutlined from '@mui/icons-material/BadgeOutlined';
+import ExpandMore from '@mui/icons-material/ExpandMore';
+import SettingsOutlined from '@mui/icons-material/SettingsOutlined';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useSearchParams } from 'react-router-dom';
@@ -6,6 +10,8 @@ import { esPaqueteCoordinador } from '../../utils/coordinadorAcceso';
 import api from '../../services/api';
 import Swal from 'sweetalert2';
 import { jsPDF } from 'jspdf';
+import { QRCodeSVG } from 'qrcode.react';
+import CarnetQrPersonalModal from '../../components/admin/CarnetQrPersonalModal';
 import { fotoUsuarioAdmin } from '../../utils/adminUsuariosFoto';
 import AdminUsuariosFotoLightbox from '../../components/admin/AdminUsuariosFotoLightbox';
 import AdminMensajeQuillEditor from '../../components/admin/AdminMensajeQuillEditor';
@@ -15,6 +21,9 @@ import { mensajeHtmlTieneContenido } from '../../utils/mensajesHtml';
 import { descargarCurriculumConAviso } from '../../utils/descargarCurriculumPersonal';
 import './AdminUsuarios.css';
 import './AdminUsuariosEquipoCards.css';
+
+/** El código del huellero se conserva en la ficha, pero Santa Marta Schools no lo muestra. */
+const MOSTRAR_CODIGO_BIOMETRICO = false;
 
 function formatearSueldo(v) {
   if (v === null || v === undefined || v === '') return '—';
@@ -44,6 +53,13 @@ function nombreApoderadoDesdeFila(a) {
   return `${ap} ${nom}`.trim() || '—';
 }
 
+function codigoQrPersonal(persona) {
+  const doc = String(persona?.login_usuario || persona?.nro_documento || '').trim();
+  if (doc) return doc;
+  if (persona?.id) return `DOCENTE-${persona.id}`;
+  return '';
+}
+
 export default function AdminUsuariosEquipo() {
   const { user } = useAuth();
   const soloLectura = esPaqueteCoordinador(user?.tipo);
@@ -66,6 +82,7 @@ export default function AdminUsuariosEquipo() {
   const [modalCreate, setModalCreate] = useState(false);
   const [modalEdit, setModalEdit] = useState(null);
   const [modalInfo, setModalInfo] = useState(null);
+  const [modalCarnet, setModalCarnet] = useState(null);
   const [modalAcceso, setModalAcceso] = useState(null);
   const [modalHorario, setModalHorario] = useState(null);
   const [lightboxUrl, setLightboxUrl] = useState(null);
@@ -326,6 +343,15 @@ export default function AdminUsuariosEquipo() {
     } catch (e) {
       Swal.fire({ icon: 'error', title: 'Error', text: e.response?.data?.error || 'No se pudo guardar el acceso' });
     }
+  };
+
+  const abrirCarnetQr = (persona) => {
+    const valor = codigoQrPersonal(persona);
+    if (!valor) {
+      Swal.fire({ icon: 'info', title: 'Sin QR', text: 'Esta persona no tiene documento para generar el código.' });
+      return;
+    }
+    setModalCarnet(persona);
   };
 
   const verInfo = async (row) => {
@@ -731,8 +757,11 @@ export default function AdminUsuariosEquipo() {
   return (
     <div className="admin-usu-wrap" onClick={cerrarMenus}>
       <div className="admin-usu-header">
-        <div className="admin-usu-header-icon" aria-hidden="true">
-          👥
+        <div className="admin-usu-header-icon sms-banner-icon-host" aria-hidden="true">
+          <span className="sms-banner-icon" aria-hidden="true"><BannerGroupsOutlined /></span>
+          <span className="sms-banner-icon-legacy">
+            👥
+          </span>
         </div>
         <div className="admin-usu-header-text">
           <h1>Personal</h1>
@@ -795,12 +824,18 @@ export default function AdminUsuariosEquipo() {
             items.map((row, idx) => {
               const url = fotoUsuarioAdmin(row.foto);
               const ini = (row.nombres || 'U')[0]?.toUpperCase();
-              const colorIdx = idx % 8;
+              const colorIdx = idx % 4;
+              const estado = row.usuario_estado;
               return (
                 <article
                   key={row.id}
                   className={`admin-usu-person-card admin-usu-person-card--${colorIdx}`}
                 >
+                  {row.usuario_tipo && (estado === 'ACTIVO' || estado === 'INACTIVO') && (
+                    <span className={`admin-usu-person-status${estado === 'INACTIVO' ? ' admin-usu-person-status--inactive' : ''}`}>
+                      {estado === 'ACTIVO' ? 'Activo' : 'Inactivo'}
+                    </span>
+                  )}
                   <div
                     className={`admin-usu-person-photo-wrap${url ? ' admin-usu-person-photo-wrap--clickable' : ''}`}
                     onClick={(e) => {
@@ -827,7 +862,10 @@ export default function AdminUsuariosEquipo() {
                     )}
                   </div>
                   <h3 className="admin-usu-person-name">{nombreCompletoEquipo(row)}</h3>
-                  <p className="admin-usu-person-dni">DNI: {row.nro_documento || '—'}</p>
+                  <p className="admin-usu-person-dni">
+                    <BadgeOutlined aria-hidden="true" />
+                    DNI: {row.nro_documento || '-'}
+                  </p>
                   <div className="admin-usu-person-badge-wrap">
                     {row.usuario_tipo ? (
                       <span className="admin-usu-badge">{row.usuario_tipo}</span>
@@ -840,7 +878,9 @@ export default function AdminUsuariosEquipo() {
                     className="admin-usu-actions-btn"
                     onClick={(e) => abrirMenuOpciones(e, row)}
                   >
-                    Opciones ▾
+                    <SettingsOutlined aria-hidden="true" />
+                    Opciones
+                    <ExpandMore aria-hidden="true" />
                   </button>
                 </article>
               );
@@ -858,6 +898,9 @@ export default function AdminUsuariosEquipo() {
         >
           <button type="button" onClick={() => { verInfo(menuRow); cerrarMenus(); }}>
             ℹ️ Ver información
+          </button>
+          <button type="button" onClick={() => { abrirCarnetQr(menuRow); cerrarMenus(); }}>
+            📱 Carnet QR
           </button>
           <button type="button" onClick={() => { abrirInfoAcceso(menuRow); cerrarMenus(); }}>
             🔐 Información de acceso
@@ -968,6 +1011,7 @@ export default function AdminUsuariosEquipo() {
                         onChange={(e) => setForm({ ...form, sueldo: e.target.value })}
                       />
                     </div>
+                    {MOSTRAR_CODIGO_BIOMETRICO && (
                     <div className="admin-usu-field">
                       <label>Código biométrico (huellero)</label>
                       <input
@@ -977,6 +1021,7 @@ export default function AdminUsuariosEquipo() {
                         onChange={(e) => setForm({ ...form, codigo_biometrico: e.target.value })}
                       />
                     </div>
+                    )}
                     <div className="admin-usu-field">
                       <label>Fecha nacimiento</label>
                       <input
@@ -1113,6 +1158,7 @@ export default function AdminUsuariosEquipo() {
                         onChange={(e) => setForm({ ...form, sueldo: e.target.value })}
                       />
                     </div>
+                    {MOSTRAR_CODIGO_BIOMETRICO && (
                     <div className="admin-usu-field">
                       <label>Código biométrico (huellero)</label>
                       <input
@@ -1122,6 +1168,7 @@ export default function AdminUsuariosEquipo() {
                         onChange={(e) => setForm({ ...form, codigo_biometrico: e.target.value })}
                       />
                     </div>
+                    )}
                     <div className="admin-usu-field">
                       <label>Fecha nacimiento</label>
                       <input
@@ -1221,16 +1268,39 @@ export default function AdminUsuariosEquipo() {
               <div className="admin-usu-profile-form">
                 <div className="admin-usu-profile-section">
                   <h3>Ficha General</h3>
-                  <div className="admin-usu-info-hero">
-                    <div className="admin-usu-photo-preview">
-                      {infoFoto ? <img src={infoFoto} alt="Foto personal" /> : <div className="admin-usu-photo-ph">{(modalInfo.nombres || 'U').charAt(0)}</div>}
+                  <div className="admin-usu-info-hero admin-usu-info-hero-split">
+                    <div className="admin-usu-info-hero-main">
+                      <div className="admin-usu-photo-preview">
+                        {infoFoto ? <img src={infoFoto} alt="Foto personal" /> : <div className="admin-usu-photo-ph">{(modalInfo.nombres || 'U').charAt(0)}</div>}
+                      </div>
+                      <div>
+                        <h4>{nombreCompletoEquipo(modalInfo)}</h4>
+                        <p>{modalInfo.cargo || 'Sin cargo registrado'}</p>
+                        <span className={`admin-usu-badge ${modalInfo.usuario_id ? '' : 'admin-usu-badge-muted'}`}>
+                          {modalInfo.usuario_tipo || 'Sin acceso'}
+                        </span>
+                      </div>
                     </div>
-                    <div>
-                      <h4>{nombreCompletoEquipo(modalInfo)}</h4>
-                      <p>{modalInfo.cargo || 'Sin cargo registrado'}</p>
-                      <span className={`admin-usu-badge ${modalInfo.usuario_id ? '' : 'admin-usu-badge-muted'}`}>
-                        {modalInfo.usuario_tipo || 'Sin acceso'}
-                      </span>
+                    <div className="admin-usu-qr-group" id={`qr-personal-${modalInfo.id}`}>
+                      <span className="admin-usu-info-label">Código QR</span>
+                      <div className="admin-usu-qr-box">
+                        <QRCodeSVG
+                          value={codigoQrPersonal(modalInfo)}
+                          size={94}
+                          level="H"
+                          includeMargin={false}
+                        />
+                      </div>
+                      <button
+                        type="button"
+                        className="admin-usu-btn admin-usu-btn-secondary admin-usu-btn-compact"
+                        onClick={() => abrirCarnetQr(modalInfo)}
+                      >
+                        Ver carnet
+                      </button>
+                      {!modalInfo.usuario_id && (
+                        <span className="admin-usu-qr-note">Sin usuario: este QR no registra asistencia.</span>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -1611,6 +1681,15 @@ export default function AdminUsuariosEquipo() {
           </div>
         </div>,
         document.body
+      )}
+
+      {modalCarnet && (
+        <CarnetQrPersonalModal
+          key={modalCarnet.id}
+          persona={modalCarnet}
+          qr={codigoQrPersonal(modalCarnet)}
+          onClose={() => setModalCarnet(null)}
+        />
       )}
 
       <AdminUsuariosFotoLightbox url={lightboxUrl} onClose={() => setLightboxUrl(null)} />

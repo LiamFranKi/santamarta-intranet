@@ -9,7 +9,7 @@ import { crearFechaLima } from '../utils/fechaLima';
 import { esReunionEnCurso, irAReunionSiEnCurso } from '../utils/reunionesRutas';
 import { urlFichaSupervision, visitaIdDeEvento } from '../utils/supervisionRutas';
 
-function CalendarioWidget() {
+function CalendarioWidget({ fullWeek = false }) {
   const { user } = useAuth();
   const navigate = useNavigate();
   // Calendario muestra TODAS las actividades de TODOS los años (sin restricción)
@@ -219,10 +219,10 @@ function CalendarioWidget() {
   }
 
   // Filtrar días para móvil: solo Lunes a Viernes (índices 1-5)
-  const diasSemanaMobile = isMobile ? diasSemana.slice(1, 6) : diasSemana; // ['Lun', 'Mar', 'Mié', 'Jue', 'Vie']
+  const diasSemanaMobile = isMobile && !fullWeek ? diasSemana.slice(1, 6) : diasSemana; // ['Lun', 'Mar', 'Mié', 'Jue', 'Vie']
   
   // Filtrar días del mes para móvil: solo los que caen en Lunes (1) a Viernes (5)
-  const diasFiltrados = isMobile 
+  const diasFiltrados = isMobile && !fullWeek
     ? dias.map((dia, index) => {
         if (dia === null) return null;
         const fechaDia = new Date(añoActual, mesActual, dia);

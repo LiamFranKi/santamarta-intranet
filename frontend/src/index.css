@@ -268,3 +268,12 @@ button.btn-ghost {
   justify-content: center;
 }
 
+/* Retrato por defecto: el rostro queda arriba del dibujo de cuerpo entero. */
+img[src*="perfil-alumno-"],
+img[src*="perfil-maestro-"],
+img[src*="perfil-apoderado-"] {
+  object-fit: cover;
+  object-position: center 22%;
+  background: #f3f6fb;
+}
+

@@ -1,3 +1,4 @@
+import BannerSportsEsportsOutlined from '@mui/icons-material/SportsEsportsOutlined';
 import React, { useState, useEffect } from 'react';
 import DashboardLayout from '../../components/DashboardLayout';
 import api from '../../services/api';
@@ -253,8 +254,11 @@ function AdminAvatares() {
     <DashboardLayout>
       <div className="admin-avatares">
         <header className="admin-avatares-hero">
-          <div className="admin-avatares-hero-icon" aria-hidden="true">
-            🎮
+          <div className="admin-avatares-hero-icon sms-banner-icon-host" aria-hidden="true">
+            <span className="sms-banner-icon" aria-hidden="true"><BannerSportsEsportsOutlined /></span>
+            <span className="sms-banner-icon-legacy">
+              🎮
+            </span>
           </div>
           <div className="admin-avatares-hero-text">
             <h1>Gamificación · Avatares</h1>

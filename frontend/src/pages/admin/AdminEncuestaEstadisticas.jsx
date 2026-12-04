@@ -1,3 +1,4 @@
+import BannerQueryStatsOutlined from '@mui/icons-material/QueryStatsOutlined';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
@@ -267,6 +268,7 @@ export default function AdminEncuestaEstadisticas() {
         </div>
 
         <div className="admin-enc-stat-hero">
+          <span className="sms-banner-icon sms-banner-icon--added" aria-hidden="true"><BannerQueryStatsOutlined /></span>
           <Typography variant="h5" fontWeight={800} sx={{ color: '#1e3a5f', mb: 0.5 }}>
             {encuesta.titulo}
           </Typography>

@@ -86,7 +86,7 @@ function descargarBuffer(buffer, filename) {
  */
 export async function exportarBibliotecaPrestamosExcel({
   movimientos = [],
-  colegioNombre = 'Vanguard Schools',
+  colegioNombre = 'Santa Marta Schools',
   filtrosTexto = '',
 } = {}) {
   const lista = Array.isArray(movimientos) ? movimientos : [];
@@ -100,7 +100,7 @@ export async function exportarBibliotecaPrestamosExcel({
   };
 
   const wb = new ExcelJS.Workbook();
-  wb.creator = 'Intranet Vanguard · Biblioteca';
+  wb.creator = 'Intranet Santa Marta · Biblioteca';
   wb.created = new Date();
   const ws = wb.addWorksheet('Préstamos', {
     views: [{ showGridLines: false }],
@@ -236,7 +236,7 @@ export async function exportarBibliotecaPrestamosExcel({
   const pie = lastData + 2;
   ws.mergeCells(pie, 1, pie, COLS);
   const pieCell = ws.getCell(pie, 1);
-  pieCell.value = `Intranet Vanguard · Biblioteca escolar  ·  ${lista.length} registro${lista.length === 1 ? '' : 's'}  ·  ${generado}`;
+  pieCell.value = `Intranet Santa Marta · Biblioteca escolar  ·  ${lista.length} registro${lista.length === 1 ? '' : 's'}  ·  ${generado}`;
   pieCell.font = { italic: true, size: 8, color: { argb: 'FF64748B' }, name: 'Calibri' };
   pieCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: FILL_PIE } };
   pieCell.alignment = { horizontal: 'center', vertical: 'middle' };
@@ -259,7 +259,7 @@ export async function exportarBibliotecaPrestamosExcel({
   };
   ws.headerFooter = {
     oddHeader: '&C&BBiblioteca — Listado de préstamos',
-    oddFooter: '&LIntranet Vanguard&C&P / &N&R&D',
+    oddFooter: '&LIntranet Santa Marta&C&P / &N&R&D',
   };
 
   const buffer = await wb.xlsx.writeBuffer();

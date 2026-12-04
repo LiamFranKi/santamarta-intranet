@@ -16,18 +16,9 @@ function resolveWebSantaMartaRoot() {
   return sibling;
 }
 
+/** Nombre histórico. Esta intranet solo escribe en la carpeta de Santa Marta Schools. */
 function resolveWebVanguardRoot() {
-  if (process.env.WEB_VANGUARD_ROOT) {
-    return String(process.env.WEB_VANGUARD_ROOT).replace(/[/\\]+$/, '');
-  }
-  const sibling = path.resolve(__dirname, '..', '..', 'web-vanguard');
-  if (fs.existsSync(sibling)) return sibling;
-  const vpsDefault = '/home/vanguard/web-vanguard';
-  if (fs.existsSync(vpsDefault)) return vpsDefault;
-  if (process.env.FTP_BASE_PATH) {
-    return String(process.env.FTP_BASE_PATH).replace(/[/\\]+$/, '');
-  }
-  return sibling;
+  return resolveWebSantaMartaRoot();
 }
 
 function isUnderRoot(absPath, root) {

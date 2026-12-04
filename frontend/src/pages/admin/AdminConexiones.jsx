@@ -1,3 +1,4 @@
+import BannerHubOutlined from '@mui/icons-material/HubOutlined';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import ReactQuill from 'react-quill';
@@ -331,68 +332,60 @@ export default function AdminConexiones() {
   return (
     <DashboardLayout>
       <div className="docente-grupos admin-conexiones-page">
-        <div className="page-header">
-          <h1>Conexiones Familiares</h1>
-          <p className="grupo-subtitle">Envío masivo por cobertura/perfil y listado único de envíos.</p>
-        </div>
-
-        <div className="grupos-list-section mundo-card">
-          <div
-            className="section-controls"
-            style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}
-          >
-            <h2 className="section-title-blue">Filtros y acciones</h2>
-            <button type="button" className="admin-conexiones-btn-nuevo" onClick={abrirModalNuevo}>
-              Nueva Conexion
-            </button>
+        <header className="page-header sms-action-banner">
+          <span className="sms-banner-icon sms-banner-icon--added" aria-hidden="true"><BannerHubOutlined /></span>
+          <div className="sms-action-banner-copy">
+            <h1>Conexiones Familiares</h1>
+            <p>Envía mensajes a las familias y consulta el historial de envíos.</p>
           </div>
+          <button type="button" className="admin-conexiones-btn-nuevo" onClick={abrirModalNuevo}>
+            Nueva conexión
+          </button>
+        </header>
 
-          <div className="admin-cf-filtros">
-            <div className="form-group">
-              <label>Personal</label>
-              <select className="cf-enviar-a-select" value={filtroPersonal} onChange={(e) => setFiltroPersonal(e.target.value)}>
-                <option value="">Todos</option>
-                {opcionesPersonal.map((op) => (
-                  <option key={op.id} value={op.id}>{op.label}</option>
-                ))}
-              </select>
-            </div>
-            <div className="form-group">
-              <label>Grupo</label>
-              <select className="cf-enviar-a-select" value={filtroGrupo} onChange={(e) => setFiltroGrupo(e.target.value)}>
-                <option value="">Todos</option>
-                {grupos.map((g) => (
-                  <option key={g.id} value={g.id}>{`${g.grado}° ${g.seccion} ${g.nivel_nombre || ''}`.trim()}</option>
-                ))}
-              </select>
-            </div>
-            <div className="form-group">
-              <label>Fecha desde</label>
-              <input className="form-input" type="date" value={fechaDesde} onChange={(e) => setFechaDesde(e.target.value)} />
-            </div>
-            <div className="form-group">
-              <label>Fecha hasta</label>
-              <input className="form-input" type="date" value={fechaHasta} onChange={(e) => setFechaHasta(e.target.value)} />
-            </div>
-            <div className="form-group admin-cf-filtro-btn-wrap">
-              <label>&nbsp;</label>
-              <button type="button" className="admin-conexiones-btn-filtro" onClick={cargarConexiones}>
-                🔍 Buscar
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div className="grupos-list-section mundo-card admin-cf-historial">
-          <div className="section-controls" style={{ marginBottom: '1rem' }}>
-            <h2 className="section-title-blue">Historial de envíos</h2>
-          </div>
+        <div className="sms-comms-panel admin-cf-historial" role="region" aria-labelledby="historial-conexiones" aria-busy={loading}>
+          <h2 className="sms-comms-panel-title" id="historial-conexiones">Historial de envíos</h2>
+          <section className="sms-comms-filter-panel" aria-label="Filtros del historial">
+            <form className="admin-cf-filtros" onSubmit={(e) => { e.preventDefault(); cargarConexiones(); }}>
+              <div className="form-group">
+                <label htmlFor="AdminConexiones-filtro-0">Personal</label>
+                <select id="AdminConexiones-filtro-0" className="cf-enviar-a-select" value={filtroPersonal} onChange={(e) => setFiltroPersonal(e.target.value)}>
+                  <option value="">Todos</option>
+                  {opcionesPersonal.map((op) => (
+                    <option key={op.id} value={op.id}>{op.label}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="form-group">
+                <label htmlFor="AdminConexiones-filtro-1">Grupo</label>
+                <select id="AdminConexiones-filtro-1" className="cf-enviar-a-select" value={filtroGrupo} onChange={(e) => setFiltroGrupo(e.target.value)}>
+                  <option value="">Todos</option>
+                  {grupos.map((g) => (
+                    <option key={g.id} value={g.id}>{`${g.grado}° ${g.seccion} ${g.nivel_nombre || ''}`.trim()}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="form-group">
+                <label htmlFor="AdminConexiones-filtro-2">Fecha desde</label>
+                <input id="AdminConexiones-filtro-2" className="form-input" type="date" value={fechaDesde} onChange={(e) => setFechaDesde(e.target.value)} />
+              </div>
+              <div className="form-group">
+                <label htmlFor="AdminConexiones-filtro-3">Fecha hasta</label>
+                <input id="AdminConexiones-filtro-3" className="form-input" type="date" value={fechaHasta} onChange={(e) => setFechaHasta(e.target.value)} />
+              </div>
+              <div className="form-group admin-cf-filtro-btn-wrap">
+                <button type="submit" className="admin-conexiones-btn-filtro" disabled={loading}>
+                  Buscar
+                </button>
+              </div>
+            </form>
+          </section>
           {loading ? (
             <div className="admin-conexiones-empty">Cargando conexiones...</div>
           ) : error ? (
-            <div className="admin-conexiones-empty">{error}</div>
+            <div className="admin-conexiones-empty" role="alert">{error}</div>
           ) : items.length === 0 ? (
-            <div className="admin-conexiones-empty">No hay conexiones familiares registradas.</div>
+            <div className="sms-comms-empty"><BannerHubOutlined aria-hidden="true" /><p>No hay envíos para mostrar.</p></div>
           ) : (
             <div className="historial-mensajes-grid-container">
               <table className="historial-mensajes-table">

@@ -1,3 +1,4 @@
+import BannerLocationOnOutlined from '@mui/icons-material/LocationOnOutlined';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CircularProgress, IconButton, TextField } from '@mui/material';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
@@ -226,12 +227,13 @@ export default function AdminSedes() {
   return (
     <div className="pe-wrap as-page">
       <header className="pe-header">
+        <span className="sms-banner-icon sms-banner-icon--added" aria-hidden="true"><BannerLocationOnOutlined /></span>
         <h1>Sedes</h1>
         <p>Lista de sedes y el número siguiente de boleta o nota de débito de cada una.</p>
       </header>
 
       <div className="as-toolbar">
-        <button type="button" className="pe-btn pe-btn--primary" onClick={abrirNueva}>
+        <button type="button" className="pe-btn pe-btn--primary pe-btn--icon" onClick={abrirNueva}>
           <AddCircleOutlineIcon fontSize="small" />
           Registrar nuevo
         </button>

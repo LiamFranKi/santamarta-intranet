@@ -6,7 +6,6 @@ import AdminWebConvenios from './AdminWebConvenios';
 import './AdminWebPaginas.css';
 
 const API = '/admin/reclamos-sugerencias';
-const WEB = 'https://www.vanguardschools.com';
 
 const NIVEL_TABS = [
   {
@@ -14,21 +13,18 @@ const NIVEL_TABS = [
     label: 'Inicial',
     hint: '3, 4 y 5 años',
     montoKey: 'monto_inicial',
-    web: `${WEB}/niveles/inicial`,
   },
   {
     id: 'primaria',
     label: 'Primaria',
     hint: '1.° a 6.°',
     montoKey: 'monto_primaria',
-    web: `${WEB}/niveles/primaria`,
   },
   {
     id: 'secundaria',
     label: 'Secundaria',
     hint: '1.° a 5.°',
     montoKey: 'monto_secundaria',
-    web: `${WEB}/niveles/secundaria`,
   },
 ];
 
@@ -106,7 +102,7 @@ function NivelFoto({ ruta, alt, className }) {
         obj = URL.createObjectURL(res.data);
         if (alive) setSrc(obj);
       } catch {
-        if (alive) setSrc(`${WEB}${ruta}`);
+        if (alive) setSrc('');
       }
     })();
     return () => {
@@ -253,7 +249,7 @@ export default function AdminWebPaginas() {
       Swal.fire({
         icon: 'success',
         title: 'Banner actualizado',
-        text: 'Ya se ve en la portada de vanguardschools.com',
+        text: 'Ya se ve en la portada de esta intranet',
         timer: 1600,
         showConfirmButton: false,
         ...swalOpts,
@@ -490,9 +486,6 @@ export default function AdminWebPaginas() {
                 <h3>Educación {tab.label}</h3>
                 <p>Precio, foto de la tarjeta del inicio, banner de la página y campus.</p>
               </div>
-              <a className="wp-web-link" href={tab.web} target="_blank" rel="noopener noreferrer">
-                Ver en la web
-              </a>
             </header>
 
             <label className="wp-precio">
@@ -644,16 +637,13 @@ export default function AdminWebPaginas() {
         <article className="wp-nivel-panel">
           <header className="wp-nivel-panel__head">
             <div>
-              <p className="wp-kicker">Portada · vanguardschools.com</p>
+              <p className="wp-kicker">Portada</p>
               <h3>Banner principal del inicio</h3>
               <p>
                 Es la foto grande del campo (o la que elijan) que se ve al abrir la web, detrás de Contáctanos,
                 Visita Guiada, Admisión y Conócenos.
               </p>
             </div>
-            <a className="wp-web-link" href={WEB} target="_blank" rel="noopener noreferrer">
-              Ver portada
-            </a>
           </header>
 
           {necesitaInicio && (
@@ -696,9 +686,6 @@ export default function AdminWebPaginas() {
                 cabe dentro de la pantalla. Al tocarla, se amplía.
               </p>
             </div>
-            <a className="wp-web-link" href={WEB} target="_blank" rel="noopener noreferrer">
-              Ver portada
-            </a>
           </header>
 
           {necesitaAviso && (

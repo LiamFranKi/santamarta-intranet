@@ -34,6 +34,7 @@ const {
 } = require('../utils/alumnoPerfilExtra');
 const { sqlPersonalSinSuperadmin, personalEsSuperadmin } = require('../utils/superadminOculto');
 const { staticFsSubdir } = require('../utils/staticStorage');
+const { archivoPerfilDefecto, archivoApoderado } = require('../utils/fotoPerfilDefecto');
 
 async function hideSuperadminPersonal(res, personalId, colegioId) {
   if (await personalEsSuperadmin(query, personalId, colegioId)) {
@@ -146,6 +147,7 @@ function requireAdminOrPsicologaUsuarios(req, res, next) {
     ) {
       return next();
     }
+    if (rel.startsWith('/costos-generales')) return next();
     return res.status(403).json({ error: 'El coordinador solo puede consultar usuarios.' });
   }
   return res.status(403).json({ error: 'Solo administradores pueden gestionar usuarios' });
@@ -1905,12 +1907,12 @@ function defaultsNuevoPersonal(colegioId, body) {
   const hoy = fechaMySQLLima();
   return {
     colegio_id: colegioId,
-    sexo: 0,
+    sexo: Number.isFinite(parseInt(body.sexo, 10)) ? parseInt(body.sexo, 10) : 0,
     telefono_fijo: body.telefono_fijo != null ? String(body.telefono_fijo) : '',
     telefono_celular: body.telefono_celular != null ? String(body.telefono_celular) : '',
     linea_celular: 0,
     direccion: body.direccion != null ? String(body.direccion) : '',
-    foto: '',
+    foto: archivoPerfilDefecto('maestro', body.sexo),
     nombres: String(body.nombres || '').trim(),
     apellidos: String(body.apellidos || '').trim(),
     tipo_documento: parseInt(body.tipo_documento, 10) || 1,
@@ -2719,7 +2721,9 @@ router.post('/alumnos', uploadUsuarioFoto.single('foto'), async (req, res) => {
     }
 
     const email = String(req.body.email || '').trim();
-    const foto = req.file?.filename || ALUMNO_DEFAULTS.foto;
+    const sexoNuevo = parseInt(req.body.sexo, 10);
+    const sexoAlumno = Number.isFinite(sexoNuevo) ? sexoNuevo : ALUMNO_DEFAULTS.sexo;
+    const foto = req.file?.filename || archivoPerfilDefecto('alumno', sexoAlumno);
     const hoy = fechaMySQLLima();
 
     await execute(
@@ -2743,7 +2747,7 @@ router.post('/alumnos', uploadUsuarioFoto.single('foto'), async (req, res) => {
         ALUMNO_DEFAULTS.departamento_nacimiento_id,
         ALUMNO_DEFAULTS.provincia_nacimiento_id,
         ALUMNO_DEFAULTS.distrito_nacimiento_id,
-        ALUMNO_DEFAULTS.sexo,
+        sexoAlumno,
         email,
         foto,
         hoy,
@@ -5081,7 +5085,9 @@ router.post('/apoderados', uploadUsuarioFoto.single('foto'), async (req, res) =>
     const direccion = String(req.body.direccion || '').trim();
     let parentesco = parseInt(req.body.parentesco, 10);
     if (Number.isNaN(parentesco) || parentesco < 1 || parentesco > 4) parentesco = 1;
-    const fotoNombre = req.file && req.file.filename ? req.file.filename : null;
+    const fotoNombre = req.file && req.file.filename
+      ? req.file.filename
+      : archivoApoderado({ parentesco, nombres: nom });
 
     await execute(
       `INSERT INTO apoderados (

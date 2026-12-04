@@ -16,9 +16,11 @@ const swalOpts = {
 
 function esCategoriaMatricula(nombre) {
   const n = String(nombre || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
     .toUpperCase()
     .trim();
-  return n.includes('MATRICUL') || n === 'MATRICULA';
+  return n.includes('MATRICUL');
 }
 
 function htmlATextoPlano(html) {
@@ -333,7 +335,7 @@ export default function AdminWebMatricula({ onOpenCorreos, soloLectura = false }
               type="text"
               value={form.remitente_emails}
               onChange={(e) => setForm((f) => ({ ...f, remitente_emails: e.target.value }))}
-              placeholder="Vanguard Schools"
+              placeholder="Santa Marta Schools"
             />
           </div>
           <div className="rs-field rs-field--full">
@@ -342,7 +344,7 @@ export default function AdminWebMatricula({ onOpenCorreos, soloLectura = false }
               type="text"
               value={form.titulo_formulario_matricula}
               onChange={(e) => setForm((f) => ({ ...f, titulo_formulario_matricula: e.target.value }))}
-              placeholder="MATRICULA ONLINE - VANGUARD"
+              placeholder="MATRÍCULA ONLINE - SANTA MARTA"
             />
             <span className="rs-field-hint">Texto que ve el apoderado como encabezado del formulario.</span>
           </div>

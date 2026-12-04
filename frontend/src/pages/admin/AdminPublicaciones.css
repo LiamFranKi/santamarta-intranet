@@ -28,11 +28,10 @@
   background: #fff;
 }
 
-.admin-publicaciones-feed-card {
-  border: 1px solid rgba(74, 131, 193, 0.15);
-  border-radius: 14px;
-  background: #fff;
-  padding: 0.75rem;
+.admin-publicaciones-listado > h2 {
+  margin: 0 0 12px;
+  color: var(--sms-text, #0b1e4d);
+  font-size: 1.15rem;
 }
 
 .admin-publicaciones-listado .publicaciones-feed {
@@ -54,6 +53,14 @@
   margin-bottom: 0;
   display: flex;
   flex-direction: column;
+  background: var(--sms-surface, #fff);
+  border-color: var(--sms-line, #d9e7fa);
+  box-shadow: var(--sms-shadow);
+}
+
+.admin-publicaciones-listado .publicacion-item--grid:hover {
+  transform: none;
+  border-color: var(--sms-link, #064eb9);
 }
 
 .admin-publicaciones-listado .publicacion-item--grid .publicacion-autor {
@@ -104,7 +111,7 @@
 
 .admin-publicaciones-listado .publicacion-item--grid .publicacion-imagenes .imagen-sola,
 .admin-publicaciones-listado .publicacion-item--grid .publicacion-imagenes .imagen-multiple {
-  max-height: 120px;
+  max-height: 240px;
   width: 100%;
   object-fit: cover;
   border-radius: 10px;

@@ -1,3 +1,5 @@
+import PersonRounded from '@mui/icons-material/PersonRounded';
+import NotificationsActiveOutlined from '@mui/icons-material/NotificationsActiveOutlined';
 import React, { useMemo, useState, useEffect, useRef } from 'react';
 import { NavLink as RouterNavLink, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -26,6 +28,73 @@ import { fotoUsuarioAdmin } from '../utils/adminUsuariosFoto';
 import { esPaqueteCoordinador, esPaqueteAcademico, esCoordinador } from '../utils/coordinadorAcceso';
 import '../styles/CumpleMarcoFestivo.css';
 import './DashboardLayout.css';
+import '../pages/admin/SantaAdminHome.css';
+import '../pages/admin/SantaAdminPages.css';
+import {
+  CalendarMonthOutlined, CampaignOutlined, DarkModeOutlined, HomeOutlined, LightModeOutlined,
+  Menu as MenuIcon, PersonOutline,
+} from '@mui/icons-material';
+import santaMartaLogo from '../pages/santa-login/logo.png';
+import AccessTimeOutlined from '@mui/icons-material/AccessTimeOutlined';
+import AccountBalanceOutlined from '@mui/icons-material/AccountBalanceOutlined';
+import AccountBalanceWalletOutlined from '@mui/icons-material/AccountBalanceWalletOutlined';
+import ArticleOutlined from '@mui/icons-material/ArticleOutlined';
+import AssessmentOutlined from '@mui/icons-material/AssessmentOutlined';
+import AssignmentOutlined from '@mui/icons-material/AssignmentOutlined';
+import AutoAwesomeOutlined from '@mui/icons-material/AutoAwesomeOutlined';
+import AutoStoriesOutlined from '@mui/icons-material/AutoStoriesOutlined';
+import BadgeOutlined from '@mui/icons-material/BadgeOutlined';
+import CakeOutlined from '@mui/icons-material/CakeOutlined';
+import CategoryOutlined from '@mui/icons-material/CategoryOutlined';
+import ChatBubbleOutline from '@mui/icons-material/ChatBubbleOutline';
+import ChecklistOutlined from '@mui/icons-material/ChecklistOutlined';
+import ChevronRightOutlined from '@mui/icons-material/ChevronRightOutlined';
+import DashboardOutlined from '@mui/icons-material/DashboardOutlined';
+import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
+import EventAvailableOutlined from '@mui/icons-material/EventAvailableOutlined';
+import EventNoteOutlined from '@mui/icons-material/EventNoteOutlined';
+import EventOutlined from '@mui/icons-material/EventOutlined';
+import FactCheckOutlined from '@mui/icons-material/FactCheckOutlined';
+import FamilyRestroomOutlined from '@mui/icons-material/FamilyRestroomOutlined';
+import FolderOpenOutlined from '@mui/icons-material/FolderOpenOutlined';
+import GradeOutlined from '@mui/icons-material/GradeOutlined';
+import GroupsOutlined from '@mui/icons-material/GroupsOutlined';
+import HandymanOutlined from '@mui/icons-material/HandymanOutlined';
+import HowToVoteOutlined from '@mui/icons-material/HowToVoteOutlined';
+import HubOutlined from '@mui/icons-material/HubOutlined';
+import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined';
+import LanguageOutlined from '@mui/icons-material/LanguageOutlined';
+import LayersOutlined from '@mui/icons-material/LayersOutlined';
+import LibraryBooksOutlined from '@mui/icons-material/LibraryBooksOutlined';
+import LocalLibraryOutlined from '@mui/icons-material/LocalLibraryOutlined';
+import LocationOnOutlined from '@mui/icons-material/LocationOnOutlined';
+import LogoutOutlined from '@mui/icons-material/LogoutOutlined';
+import MailOutline from '@mui/icons-material/MailOutline';
+import ManageSearchOutlined from '@mui/icons-material/ManageSearchOutlined';
+import MeetingRoomOutlined from '@mui/icons-material/MeetingRoomOutlined';
+import MenuBookOutlined from '@mui/icons-material/MenuBookOutlined';
+import NotificationsNoneOutlined from '@mui/icons-material/NotificationsNoneOutlined';
+import PaymentsOutlined from '@mui/icons-material/PaymentsOutlined';
+import PointOfSaleOutlined from '@mui/icons-material/PointOfSaleOutlined';
+import PollOutlined from '@mui/icons-material/PollOutlined';
+import PsychologyOutlined from '@mui/icons-material/PsychologyOutlined';
+import QueryStatsOutlined from '@mui/icons-material/QueryStatsOutlined';
+import ReceiptLongOutlined from '@mui/icons-material/ReceiptLongOutlined';
+import ReportProblemOutlined from '@mui/icons-material/ReportProblemOutlined';
+import RequestQuoteOutlined from '@mui/icons-material/RequestQuoteOutlined';
+import SchoolOutlined from '@mui/icons-material/SchoolOutlined';
+import SettingsOutlined from '@mui/icons-material/SettingsOutlined';
+import ShoppingCartOutlined from '@mui/icons-material/ShoppingCartOutlined';
+import SpeedOutlined from '@mui/icons-material/SpeedOutlined';
+import SportsEsportsOutlined from '@mui/icons-material/SportsEsportsOutlined';
+import StorefrontOutlined from '@mui/icons-material/StorefrontOutlined';
+import TopicOutlined from '@mui/icons-material/TopicOutlined';
+import TranslateOutlined from '@mui/icons-material/TranslateOutlined';
+import VideocamOutlined from '@mui/icons-material/VideocamOutlined';
+import ViewListOutlined from '@mui/icons-material/ViewListOutlined';
+import VisibilityOutlined from '@mui/icons-material/VisibilityOutlined';
+import WidgetsOutlined from '@mui/icons-material/WidgetsOutlined';
+import WorkOutline from '@mui/icons-material/WorkOutline';
 
 function NavLink(props) {
   const { activo, webActiva, alguno } = useModulos();
@@ -47,6 +116,16 @@ function SiModulo({ id, children }) {
   return children;
 }
 
+function AdminSidebarIcon({ icon: Icon, children }) {
+  return (
+    <>
+      {/* El icono anterior se conserva para los menús de otros perfiles. */}
+      {children}
+      <span className="sidebar-icon sms-menu-icon" aria-hidden="true"><Icon /></span>
+    </>
+  );
+}
+
 function SgoiSidebarItem() {
   const { activo } = useModulos();
   if (!activo('sgoi')) return null;
@@ -56,7 +135,7 @@ function SgoiSidebarItem() {
         className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
         to="/admin/gestion-operativa"
       >
-        <span className="sidebar-icon">🔔</span>
+        <AdminSidebarIcon icon={WorkOutline}><span className="sidebar-icon sidebar-icon-legacy">🔔</span></AdminSidebarIcon>
         <span className="sidebar-label">Gestión operativa</span>
       </NavLink>
     </div>
@@ -72,7 +151,7 @@ function AgendaInternaSidebarItem() {
         className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
         to="/agenda-interna"
       >
-        <span className="sidebar-icon">🗓️</span>
+        <AdminSidebarIcon icon={EventNoteOutlined}><span className="sidebar-icon sidebar-icon-legacy">🗓️</span></AdminSidebarIcon>
         <span className="sidebar-label">Agenda interna</span>
       </NavLink>
     </div>
@@ -88,7 +167,7 @@ function BibliotecaSidebarItem() {
         className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
         to="/biblioteca"
       >
-        <span className="sidebar-icon">📚</span>
+        <AdminSidebarIcon icon={LocalLibraryOutlined}><span className="sidebar-icon sidebar-icon-legacy">📚</span></AdminSidebarIcon>
         <span className="sidebar-label">Biblioteca</span>
       </NavLink>
     </div>
@@ -104,7 +183,7 @@ function ChatVanguardSidebarItem() {
         className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}
         to="/chat"
       >
-        <span className="sidebar-icon">💬</span>
+        <AdminSidebarIcon icon={ChatBubbleOutline}><span className="sidebar-icon sidebar-icon-legacy">💬</span></AdminSidebarIcon>
         <span className="sidebar-label">Chat</span>
       </NavLink>
     </div>
@@ -171,6 +250,11 @@ function tituloUbicacionAulaDocente(ctx) {
 }
 
 export default function DashboardLayout({ children }) {
+  const [night, setNight] = useState(() => localStorage.getItem('santa-login-theme') === 'night');
+  const toggleTheme = () => {
+    setNight(!night);
+    localStorage.setItem('santa-login-theme', night ? 'day' : 'night');
+  };
   const { user, logout } = useAuth();
   const { activo, alguno, webActiva, configActiva } = useModulos();
   const navigate = useNavigate();
@@ -532,14 +616,18 @@ export default function DashboardLayout({ children }) {
     return window.location.origin;
   }, []);
 
-  const { logoBlanco, textoIntranet, nombreIntranet, mascotaNombre } = useColegio();
+  const { logo, logoDesdeConfig, logoBlanco, textoIntranet, nombreIntranet, mascotaNombre } = useColegio();
   const marcaIntranet = (textoIntranet || '').trim() || (nombreIntranet || '').trim() || 'Intranet';
+  const absoluto = (raw) => {
+    const value = String(raw || '');
+    if (value.startsWith('http://') || value.startsWith('https://')) return value;
+    return `${apiBaseUrl}${value.startsWith('/') ? value : `/${value}`}`;
+  };
+  const logoColorUrl = useMemo(() => (
+    logoDesdeConfig && logo ? absoluto(logo) : santaMartaLogo
+  ), [apiBaseUrl, logo, logoDesdeConfig]);
   const logoUrl = useMemo(() => {
-    if (logoBlanco) {
-      const raw = String(logoBlanco);
-      if (raw.startsWith('http://') || raw.startsWith('https://')) return raw;
-      return `${apiBaseUrl}${raw.startsWith('/') ? raw : `/${raw}`}`;
-    }
+    if (logoBlanco) return absoluto(logoBlanco);
     return `${apiBaseUrl}/assets/logos/logoblanco.png`;
   }, [apiBaseUrl, logoBlanco]);
 
@@ -560,6 +648,12 @@ export default function DashboardLayout({ children }) {
   }
   const initials = getInitials(displayName);
   const role = user?.tipo || 'USUARIO';
+  const santaAdmin = role === 'ADMINISTRADOR';
+  const logoMenu = santaAdmin && night && logoBlanco ? logoUrl : (santaAdmin ? logoColorUrl : logoUrl);
+  const santaAdminHome = santaAdmin && location.pathname === '/admin/dashboard';
+  const layoutClass = santaAdmin
+    ? `dashboard-layout sms-admin-shell${santaAdminHome ? '' : ' sms-admin-page'}`
+    : 'dashboard-layout';
   const puedeVerSgoi = usuarioPuedeSgoi(role);
   const docenteLineaUbicacionAula =
     user?.tipo === 'DOCENTE' ? textoUbicacionAulaDocente(docenteAulaUbicacion) : '';
@@ -577,7 +671,7 @@ export default function DashboardLayout({ children }) {
   );
 
   return (
-    <div className="dashboard-layout">
+    <div className={layoutClass} data-sms-theme={santaAdmin ? (night ? 'night' : 'day') : undefined}>
       <div
         className={`dashboard-overlay ${sidebarOpen ? 'open' : ''}`}
         role="button"
@@ -588,7 +682,7 @@ export default function DashboardLayout({ children }) {
         }}
       />
 
-      <aside className={`dashboard-sidebar ${sidebarOpen ? 'open' : ''}`}>
+      <aside id={santaAdmin ? 'sms-admin-sidebar' : undefined} className={`dashboard-sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="sidebar-header">
           <div
             className="sidebar-logo"
@@ -616,12 +710,17 @@ export default function DashboardLayout({ children }) {
               )
             }
           >
-            {logoUrl ? (
+            {santaAdmin ? (
+              <>
+                <img className="sidebar-logo-image" src={logoMenu || santaMartaLogo} alt="" onError={(event) => { if (event.currentTarget.getAttribute('src') !== santaMartaLogo) event.currentTarget.src = santaMartaLogo; }} />
+                <div className="sms-brand-title">{marcaIntranet}</div>
+              </>
+            ) : logoUrl ? (
               <img className="sidebar-logo-image" src={logoUrl} alt="Logo" />
             ) : (
               <div className="sidebar-logo-fallback">🏫</div>
             )}
-            <div className="logo-text">{marcaIntranet}</div>
+            {!santaAdmin && <div className="logo-text">{marcaIntranet}</div>}
           </div>
 
           <button className="sidebar-close-btn" type="button" onClick={() => setSidebarOpen(false)} aria-label="Cerrar menú">
@@ -656,7 +755,7 @@ export default function DashboardLayout({ children }) {
               <div className="sidebar-item">
                 <NavLink className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`} to="/docente/qr">
                   <span className="sidebar-icon">📱</span>
-                  <span className="sidebar-label">Mi QR</span>
+                  <span className="sidebar-label">Carnet QR</span>
                 </NavLink>
               </div>
               {/* Grupos Asignados - Solo mostrar si tiene grupos */}
@@ -958,7 +1057,7 @@ export default function DashboardLayout({ children }) {
               <div className="sidebar-item">
                 <NavLink className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`} to="/alumno/qr">
                   <span className="sidebar-icon">📱</span>
-                  <span className="sidebar-label">Mi QR</span>
+                  <span className="sidebar-label">Carnet QR</span>
                 </NavLink>
               </div>
               <div className="sidebar-item">
@@ -1091,6 +1190,12 @@ export default function DashboardLayout({ children }) {
                 <NavLink className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`} to="/admin/perfil">
                   <span className="sidebar-icon">👤</span>
                   <span className="sidebar-label">Mi Perfil</span>
+                </NavLink>
+              </div>
+              <div className="sidebar-item">
+                <NavLink className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`} to="/docente/qr">
+                  <span className="sidebar-icon">📱</span>
+                  <span className="sidebar-label">Carnet QR</span>
                 </NavLink>
               </div>
               {puedeVerSgoi && <SgoiSidebarItem />}
@@ -1272,6 +1377,12 @@ export default function DashboardLayout({ children }) {
                 </NavLink>
               </div>
               <div className="sidebar-item">
+                <NavLink className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`} to="/apoderado/qr">
+                  <span className="sidebar-icon" aria-hidden="true"><BadgeOutlined /></span>
+                  <span className="sidebar-label">Carnet QR</span>
+                </NavLink>
+              </div>
+              <div className="sidebar-item">
                 <NavLink className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`} to="/apoderado/hijos">
                   <span className="sidebar-icon">👨‍👩‍👧‍👦</span>
                   <span className="sidebar-label">Estudiantes a Cargo</span>
@@ -1359,6 +1470,12 @@ export default function DashboardLayout({ children }) {
                 <NavLink className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`} to="/admin/perfil">
                   <span className="sidebar-icon">👤</span>
                   <span className="sidebar-label">Mi Perfil</span>
+                </NavLink>
+              </div>
+              <div className="sidebar-item">
+                <NavLink className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`} to="/docente/qr">
+                  <span className="sidebar-icon">📱</span>
+                  <span className="sidebar-label">Carnet QR</span>
                 </NavLink>
               </div>
               {tienePersonalAsistencias && activo('mis-asistencias') && (
@@ -1582,6 +1699,12 @@ export default function DashboardLayout({ children }) {
                 <NavLink className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`} to="/admin/perfil">
                   <span className="sidebar-icon">👤</span>
                   <span className="sidebar-label">Mi Perfil</span>
+                </NavLink>
+              </div>
+              <div className="sidebar-item">
+                <NavLink className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`} to="/docente/qr">
+                  <span className="sidebar-icon">📱</span>
+                  <span className="sidebar-label">Carnet QR</span>
                 </NavLink>
               </div>
               <SgoiSidebarItem />
@@ -1896,16 +2019,24 @@ export default function DashboardLayout({ children }) {
             <>
               <div className="sidebar-item">
                 <NavLink className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`} to="/admin/dashboard" end>
-                  <span className="sidebar-icon">📊</span>
+                  <AdminSidebarIcon icon={DashboardOutlined}><span className="sidebar-icon sidebar-icon-legacy">📊</span></AdminSidebarIcon>
                   <span className="sidebar-label">Dashboard</span>
                 </NavLink>
               </div>
               <div className="sidebar-item">
                 <NavLink className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`} to="/admin/perfil">
-                  <span className="sidebar-icon">👤</span>
+                  <AdminSidebarIcon icon={PersonOutline}><span className="sidebar-icon sidebar-icon-legacy">👤</span></AdminSidebarIcon>
                   <span className="sidebar-label">Mi Perfil</span>
                 </NavLink>
               </div>
+              {role !== 'ADMINISTRADOR' && (
+              <div className="sidebar-item">
+                <NavLink className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`} to="/docente/qr">
+                  <AdminSidebarIcon icon={BadgeOutlined}><span className="sidebar-icon sidebar-icon-legacy">📱</span></AdminSidebarIcon>
+                  <span className="sidebar-label">Carnet QR</span>
+                </NavLink>
+              </div>
+              )}
               {puedeVerSgoi && <SgoiSidebarItem />}
               {tienePersonalAsistencias && activo('mis-asistencias') && (
                 <div className="sidebar-item">
@@ -1915,7 +2046,7 @@ export default function DashboardLayout({ children }) {
                     onClick={() => setMostrarModalAsistencias(true)}
                     style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer' }}
                   >
-                    <span className="sidebar-icon">⏰</span>
+                    <AdminSidebarIcon icon={AccessTimeOutlined}><span className="sidebar-icon sidebar-icon-legacy">⏰</span></AdminSidebarIcon>
                     <span className="sidebar-label">Mis Asistencias</span>
                   </button>
                 </div>
@@ -1923,7 +2054,7 @@ export default function DashboardLayout({ children }) {
               <SiModulo id="institucional">
               <div className="sidebar-item">
                 <NavLink className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`} to="/admin/institucional">
-                  <span className="sidebar-icon">🏛️</span>
+                  <AdminSidebarIcon icon={AccountBalanceOutlined}><span className="sidebar-icon sidebar-icon-legacy">🏛️</span></AdminSidebarIcon>
                   <span className="sidebar-label">Institucional</span>
                 </NavLink>
               </div>
@@ -1931,7 +2062,7 @@ export default function DashboardLayout({ children }) {
               {webActiva && (
               <div className="sidebar-item">
                 <NavLink className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`} to="/admin/comunicaciones/web">
-                  <span className="sidebar-icon">🌐</span>
+                  <AdminSidebarIcon icon={LanguageOutlined}><span className="sidebar-icon sidebar-icon-legacy">🌐</span></AdminSidebarIcon>
                   <span className="sidebar-label">Web</span>
                 </NavLink>
               </div>
@@ -1943,7 +2074,7 @@ export default function DashboardLayout({ children }) {
               {activo('reportes.estadisticas') && (
                 <div className="sidebar-item">
                   <NavLink className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`} to="/admin/estadisticas">
-                    <span className="sidebar-icon">📈</span>
+                    <AdminSidebarIcon icon={QueryStatsOutlined}><span className="sidebar-icon sidebar-icon-legacy">📈</span></AdminSidebarIcon>
                     <span className="sidebar-label">Estadísticas</span>
                   </NavLink>
                 </div>
@@ -1951,7 +2082,7 @@ export default function DashboardLayout({ children }) {
               {role === 'ADMINISTRADOR' && activo('kiosco') && (
               <div className="sidebar-item">
                 <NavLink className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`} to="/kiosco">
-                  <span className="sidebar-icon">☕</span>
+                  <AdminSidebarIcon icon={StorefrontOutlined}><span className="sidebar-icon sidebar-icon-legacy">☕</span></AdminSidebarIcon>
                   <span className="sidebar-label">Kiosco cafetín</span>
                 </NavLink>
               </div>
@@ -1959,7 +2090,7 @@ export default function DashboardLayout({ children }) {
               <SiModulo id="matriculas">
               <div className="sidebar-item">
                 <NavLink className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`} to="/admin/matriculas">
-                  <span className="sidebar-icon">📋</span>
+                  <AdminSidebarIcon icon={AssignmentOutlined}><span className="sidebar-icon sidebar-icon-legacy">📋</span></AdminSidebarIcon>
                   <span className="sidebar-label">Matrículas</span>
                 </NavLink>
               </div>
@@ -1971,22 +2102,22 @@ export default function DashboardLayout({ children }) {
                   onClick={() => toggleSubmenu('usuarios')}
                 >
                   <div className="sidebar-menu-toggle-content">
-                    <span className="sidebar-icon">👥</span>
+                    <AdminSidebarIcon icon={GroupsOutlined}><span className="sidebar-icon sidebar-icon-legacy">👥</span></AdminSidebarIcon>
                     <span className="sidebar-label">Usuarios</span>
                   </div>
-                  <span className="sidebar-menu-arrow">▶</span>
+                  <span className="sidebar-menu-arrow" aria-hidden="true"><span className="sidebar-icon-legacy">▶</span><ChevronRightOutlined className="sms-menu-arrow" /></span>
                 </button>
                 <div ref={(el) => { submenuRefs.current.usuarios = el; }} className={`sidebar-submenu ${expandedMenus.usuarios ? 'expanded' : ''}`}>
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/usuarios/equipo">
-                    <span className="sidebar-icon" aria-hidden>👔</span>
+                    <AdminSidebarIcon icon={BadgeOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>👔</span></AdminSidebarIcon>
                     <span className="sidebar-label">Personal</span>
                   </NavLink>
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/usuarios/alumnos">
-                    <span className="sidebar-icon" aria-hidden>🎓</span>
+                    <AdminSidebarIcon icon={SchoolOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>🎓</span></AdminSidebarIcon>
                     <span className="sidebar-label">Alumnos</span>
                   </NavLink>
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/usuarios/apoderados">
-                    <span className="sidebar-icon" aria-hidden>👨‍👩‍👧</span>
+                    <AdminSidebarIcon icon={FamilyRestroomOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>👨‍👩‍👧</span></AdminSidebarIcon>
                     <span className="sidebar-label">Apoderados</span>
                   </NavLink>
                 </div>
@@ -1999,57 +2130,57 @@ export default function DashboardLayout({ children }) {
                   onClick={() => toggleSubmenu('academico')}
                 >
                   <div className="sidebar-menu-toggle-content">
-                    <span className="sidebar-icon">🎓</span>
+                    <AdminSidebarIcon icon={SchoolOutlined}><span className="sidebar-icon sidebar-icon-legacy">🎓</span></AdminSidebarIcon>
                     <span className="sidebar-label">Académico</span>
                   </div>
-                  <span className="sidebar-menu-arrow">▶</span>
+                  <span className="sidebar-menu-arrow" aria-hidden="true"><span className="sidebar-icon-legacy">▶</span><ChevronRightOutlined className="sms-menu-arrow" /></span>
                 </button>
                 <div ref={(el) => { submenuRefs.current.academico = el; }} className={`sidebar-submenu ${expandedMenus.academico ? 'expanded' : ''}`}>
                   <SiModulo id="academico.cneb">
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/cneb">
-                    <span className="sidebar-icon" aria-hidden>📗</span>
+                    <AdminSidebarIcon icon={MenuBookOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>📗</span></AdminSidebarIcon>
                     <span className="sidebar-label">CNEB</span>
                   </NavLink>
                   </SiModulo>
                   <SiModulo id="academico.niveles">
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/academico/niveles">
-                    <span className="sidebar-icon" aria-hidden>🔢</span>
+                    <AdminSidebarIcon icon={LayersOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>🔢</span></AdminSidebarIcon>
                     <span className="sidebar-label">Niveles</span>
                   </NavLink>
                   </SiModulo>
                   <SiModulo id="academico.grados">
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/academico/grados">
-                    <span className="sidebar-icon" aria-hidden>📑</span>
+                    <AdminSidebarIcon icon={ViewListOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>📑</span></AdminSidebarIcon>
                     <span className="sidebar-label">Grados</span>
                   </NavLink>
                   </SiModulo>
                   <SiModulo id="academico.cursos">
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/academico/cursos">
-                    <span className="sidebar-icon" aria-hidden>📚</span>
+                    <AdminSidebarIcon icon={AutoStoriesOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>📚</span></AdminSidebarIcon>
                     <span className="sidebar-label">Cursos</span>
                   </NavLink>
                   </SiModulo>
                   <SiModulo id="academico.asignaturas">
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/academico/asignaturas">
-                    <span className="sidebar-icon" aria-hidden>📖</span>
+                    <AdminSidebarIcon icon={LibraryBooksOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>📖</span></AdminSidebarIcon>
                     <span className="sidebar-label">Asignaturas</span>
                   </NavLink>
                   </SiModulo>
                   <SiModulo id="academico.areas">
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/academico/areas">
-                    <span className="sidebar-icon" aria-hidden>🗂️</span>
+                    <AdminSidebarIcon icon={CategoryOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>🗂️</span></AdminSidebarIcon>
                     <span className="sidebar-label">Áreas</span>
                   </NavLink>
                   </SiModulo>
                   {activo('academico.horario-gen') && (
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/horario-gen">
-                    <span className="sidebar-icon" aria-hidden>🗓️</span>
+                    <AdminSidebarIcon icon={CalendarMonthOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>🗓️</span></AdminSidebarIcon>
                     <span className="sidebar-label">Generar Horarios</span>
                   </NavLink>
                   )}
                   <SiModulo id="academico.gamificacion">
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/avatares">
-                    <span className="sidebar-icon" aria-hidden>🎮</span>
+                    <AdminSidebarIcon icon={SportsEsportsOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>🎮</span></AdminSidebarIcon>
                     <span className="sidebar-label">Gamificación</span>
                   </NavLink>
                   </SiModulo>
@@ -2064,46 +2195,46 @@ export default function DashboardLayout({ children }) {
                   onClick={() => toggleSubmenu('herramientas')}
                 >
                   <div className="sidebar-menu-toggle-content">
-                    <span className="sidebar-icon">🧰</span>
+                    <AdminSidebarIcon icon={HandymanOutlined}><span className="sidebar-icon sidebar-icon-legacy">🧰</span></AdminSidebarIcon>
                     <span className="sidebar-label">Herramientas</span>
                   </div>
-                  <span className="sidebar-menu-arrow">▶</span>
+                  <span className="sidebar-menu-arrow" aria-hidden="true"><span className="sidebar-icon-legacy">▶</span><ChevronRightOutlined className="sms-menu-arrow" /></span>
                 </button>
                 <div ref={(el) => { submenuRefs.current.herramientas = el; }} className={`sidebar-submenu ${expandedMenus.herramientas ? 'expanded' : ''}`}>
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/documentos-gestion">
-                    <span className="sidebar-icon" aria-hidden>📄</span>
+                    <AdminSidebarIcon icon={FolderOpenOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>📄</span></AdminSidebarIcon>
                     <span className="sidebar-label">Documentos</span>
                   </NavLink>
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/herramientas/examenes">
-                    <span className="sidebar-icon" aria-hidden>📝</span>
+                    <AdminSidebarIcon icon={FactCheckOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>📝</span></AdminSidebarIcon>
                     <span className="sidebar-label">Examenes</span>
                   </NavLink>
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/herramientas/encuestas">
-                    <span className="sidebar-icon" aria-hidden>📋</span>
+                    <AdminSidebarIcon icon={PollOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>📋</span></AdminSidebarIcon>
                     <span className="sidebar-label">Encuestas</span>
                   </NavLink>
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/herramientas/elecciones">
-                    <span className="sidebar-icon" aria-hidden>🗳️</span>
+                    <AdminSidebarIcon icon={HowToVoteOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>🗳️</span></AdminSidebarIcon>
                     <span className="sidebar-label">Elecciones</span>
                   </NavLink>
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/herramientas/vocabularios">
-                    <span className="sidebar-icon" aria-hidden>📚</span>
+                    <AdminSidebarIcon icon={TranslateOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>📚</span></AdminSidebarIcon>
                     <span className="sidebar-label">Vocabularios</span>
                   </NavLink>
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/herramientas/disenador-fichas">
-                    <span className="sidebar-icon" aria-hidden>✨</span>
+                    <AdminSidebarIcon icon={AutoAwesomeOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>✨</span></AdminSidebarIcon>
                     <span className="sidebar-label">Fichas IA</span>
                   </NavLink>
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/herramientas/supervision">
-                    <span className="sidebar-icon" aria-hidden>🎯</span>
+                    <AdminSidebarIcon icon={VisibilityOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>🎯</span></AdminSidebarIcon>
                     <span className="sidebar-label">Supervisión</span>
                   </NavLink>
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/herramientas/tardanzas">
-                    <span className="sidebar-icon" aria-hidden>⏱️</span>
+                    <AdminSidebarIcon icon={AccessTimeOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>⏱️</span></AdminSidebarIcon>
                     <span className="sidebar-label">Tardanzas</span>
                   </NavLink>
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/herramientas/reuniones">
-                    <span className="sidebar-icon" aria-hidden>🤝</span>
+                    <AdminSidebarIcon icon={VideocamOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>🤝</span></AdminSidebarIcon>
                     <span className="sidebar-label">Reuniones</span>
                   </NavLink>
                   {role === 'ADMINISTRADOR' && activo('herramientas.vanguarcito') && (
@@ -2113,7 +2244,8 @@ export default function DashboardLayout({ children }) {
                     }
                     to="/vanguarcito"
                   >
-                    <IconoMascotaMenu />
+                    {/* Icono anterior del asistente: <IconoMascotaMenu /> */}
+                    <AdminSidebarIcon icon={AutoAwesomeOutlined} />
                     <span className="sidebar-label">{mascotaNombre}</span>
                   </NavLink>
                   )}
@@ -2123,7 +2255,7 @@ export default function DashboardLayout({ children }) {
               {role !== 'ADMINISTRADOR' && activo('kiosco') && (
               <div className="sidebar-item">
                 <NavLink className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`} to="/kiosco">
-                  <span className="sidebar-icon">☕</span>
+                  <AdminSidebarIcon icon={StorefrontOutlined}><span className="sidebar-icon sidebar-icon-legacy">☕</span></AdminSidebarIcon>
                   <span className="sidebar-label">Kiosco cafetín</span>
                 </NavLink>
               </div>
@@ -2136,34 +2268,34 @@ export default function DashboardLayout({ children }) {
                   onClick={() => toggleSubmenu('comunicaciones')}
                 >
                   <div className="sidebar-menu-toggle-content">
-                    <span className="sidebar-icon">📣</span>
+                    <AdminSidebarIcon icon={CampaignOutlined}><span className="sidebar-icon sidebar-icon-legacy">📣</span></AdminSidebarIcon>
                     <span className="sidebar-label">Comunicaciones</span>
                   </div>
-                  <span className="sidebar-menu-arrow">▶</span>
+                  <span className="sidebar-menu-arrow" aria-hidden="true"><span className="sidebar-icon-legacy">▶</span><ChevronRightOutlined className="sms-menu-arrow" /></span>
                 </button>
                 <div ref={(el) => { submenuRefs.current.comunicaciones = el; }} className={`sidebar-submenu ${expandedMenus.comunicaciones ? 'expanded' : ''}`}>
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/comunicaciones/publicaciones">
-                    <span className="sidebar-icon" aria-hidden>📰</span>
+                    <AdminSidebarIcon icon={ArticleOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>📰</span></AdminSidebarIcon>
                     <span className="sidebar-label">Publicaciones</span>
                   </NavLink>
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/comunicaciones/conexiones">
-                    <span className="sidebar-icon" aria-hidden>🔗</span>
+                    <AdminSidebarIcon icon={HubOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>🔗</span></AdminSidebarIcon>
                     <span className="sidebar-label">Conexiones</span>
                   </NavLink>
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/comunicaciones/comunicados">
-                    <span className="sidebar-icon" aria-hidden>📢</span>
+                    <AdminSidebarIcon icon={CampaignOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>📢</span></AdminSidebarIcon>
                     <span className="sidebar-label">Comunicados</span>
                   </NavLink>
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/comunicaciones/actividades">
-                    <span className="sidebar-icon" aria-hidden>📅</span>
+                    <AdminSidebarIcon icon={EventAvailableOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>📅</span></AdminSidebarIcon>
                     <span className="sidebar-label">Actividades</span>
                   </NavLink>
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/comunicaciones/eventos">
-                    <span className="sidebar-icon" aria-hidden>🎪</span>
-                    <span className="sidebar-label">Eventos (Ver todo)</span>
+                    <AdminSidebarIcon icon={EventOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>🎪</span></AdminSidebarIcon>
+                    <span className="sidebar-label">Eventos</span>
                   </NavLink>
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/comunicaciones/notificaciones">
-                    <span className="sidebar-icon" aria-hidden>🔔</span>
+                    <AdminSidebarIcon icon={NotificationsNoneOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>🔔</span></AdminSidebarIcon>
                     <span className="sidebar-label">Notificaciones</span>
                   </NavLink>
                 </div>
@@ -2177,10 +2309,10 @@ export default function DashboardLayout({ children }) {
                   onClick={() => toggleSubmenu('pagosFacturas')}
                 >
                   <div className="sidebar-menu-toggle-content">
-                    <span className="sidebar-icon">💳</span>
+                    <AdminSidebarIcon icon={ReceiptLongOutlined}><span className="sidebar-icon sidebar-icon-legacy">💳</span></AdminSidebarIcon>
                     <span className="sidebar-label">Pagos/Facturas</span>
                   </div>
-                  <span className="sidebar-menu-arrow">▶</span>
+                  <span className="sidebar-menu-arrow" aria-hidden="true"><span className="sidebar-icon-legacy">▶</span><ChevronRightOutlined className="sms-menu-arrow" /></span>
                 </button>
                 <div
                   ref={(el) => {
@@ -2189,23 +2321,23 @@ export default function DashboardLayout({ children }) {
                   className={`sidebar-submenu ${expandedMenus.pagosFacturas ? 'expanded' : ''}`}
                 >
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/pagos-facturas/buscar-pagos">
-                    <span className="sidebar-icon" aria-hidden>💳</span>
+                    <AdminSidebarIcon icon={PaymentsOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>💳</span></AdminSidebarIcon>
                     <span className="sidebar-label">Pagos escolares</span>
                   </NavLink>
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/pagos-facturas/productos">
-                    <span className="sidebar-icon" aria-hidden>📦</span>
+                    <AdminSidebarIcon icon={Inventory2Outlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>📦</span></AdminSidebarIcon>
                     <span className="sidebar-label">Productos</span>
                   </NavLink>
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/pagos-facturas/ventas">
-                    <span className="sidebar-icon" aria-hidden>🛒</span>
+                    <AdminSidebarIcon icon={PointOfSaleOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>🛒</span></AdminSidebarIcon>
                     <span className="sidebar-label">Ventas</span>
                   </NavLink>
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/pagos-facturas/compras">
-                    <span className="sidebar-icon" aria-hidden>🧾</span>
+                    <AdminSidebarIcon icon={ShoppingCartOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>🧾</span></AdminSidebarIcon>
                     <span className="sidebar-label">Compras</span>
                   </NavLink>
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/pagos-facturas/caja-chica">
-                    <span className="sidebar-icon" aria-hidden>💵</span>
+                    <AdminSidebarIcon icon={AccountBalanceWalletOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>💵</span></AdminSidebarIcon>
                     <span className="sidebar-label">Caja Chica</span>
                   </NavLink>
                 </div>
@@ -2214,7 +2346,7 @@ export default function DashboardLayout({ children }) {
               <SiModulo id="psicologia">
               <div className="sidebar-item">
                 <NavLink className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`} to="/admin/psicologia">
-                  <span className="sidebar-icon">🧠</span>
+                  <AdminSidebarIcon icon={PsychologyOutlined}><span className="sidebar-icon sidebar-icon-legacy">🧠</span></AdminSidebarIcon>
                   <span className="sidebar-label">Psicología</span>
                 </NavLink>
               </div>
@@ -2238,7 +2370,7 @@ export default function DashboardLayout({ children }) {
                   </div>
                   <div className="sidebar-item">
                     <NavLink className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`} to="/docente/hijos">
-                      <span className="sidebar-icon">👨‍👩‍👧‍👦</span>
+                      <AdminSidebarIcon icon={GroupsOutlined}><span className="sidebar-icon sidebar-icon-legacy">👨‍👩‍👧‍👦</span></AdminSidebarIcon>
                       <span className="sidebar-label">Estudiantes a Cargo</span>
                     </NavLink>
                   </div>
@@ -2251,43 +2383,43 @@ export default function DashboardLayout({ children }) {
                   onClick={() => toggleSubmenu('reportes')}
                 >
                   <div className="sidebar-menu-toggle-content">
-                    <span className="sidebar-icon">📈</span>
+                    <AdminSidebarIcon icon={AssessmentOutlined}><span className="sidebar-icon sidebar-icon-legacy">📈</span></AdminSidebarIcon>
                     <span className="sidebar-label">Reportes</span>
                   </div>
-                  <span className="sidebar-menu-arrow">▶</span>
+                  <span className="sidebar-menu-arrow" aria-hidden="true"><span className="sidebar-icon-legacy">▶</span><ChevronRightOutlined className="sms-menu-arrow" /></span>
                 </button>
                 <div ref={(el) => { submenuRefs.current.reportes = el; }} className={`sidebar-submenu ${expandedMenus.reportes ? 'expanded' : ''}`}>
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/reportes/general">
-                    <span className="sidebar-icon" aria-hidden>🗂️</span>
+                    <AdminSidebarIcon icon={DescriptionOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>🗂️</span></AdminSidebarIcon>
                     <span className="sidebar-label">General</span>
                   </NavLink>
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/reportes/temas">
-                    <span className="sidebar-icon" aria-hidden>📚</span>
+                    <AdminSidebarIcon icon={TopicOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>📚</span></AdminSidebarIcon>
                     <span className="sidebar-label">Temas</span>
                   </NavLink>
                   {activo('reportes.asistencias') && (
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/reportes/asistencias">
-                    <span className="sidebar-icon" aria-hidden>✅</span>
+                    <AdminSidebarIcon icon={ChecklistOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>✅</span></AdminSidebarIcon>
                     <span className="sidebar-label">Asistencias</span>
                   </NavLink>
                   )}
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/reportes/notas">
-                    <span className="sidebar-icon" aria-hidden>📊</span>
+                    <AdminSidebarIcon icon={GradeOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>📊</span></AdminSidebarIcon>
                     <span className="sidebar-label">Notas</span>
                   </NavLink>
                   {activo('reportes.estadisticas') && (
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/reportes/estadisticas">
-                    <span className="sidebar-icon" aria-hidden>📈</span>
+                    <AdminSidebarIcon icon={QueryStatsOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>📈</span></AdminSidebarIcon>
                     <span className="sidebar-label">Estadísticas</span>
                   </NavLink>
                   )}
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/reportes/deudores">
-                    <span className="sidebar-icon" aria-hidden>📋</span>
+                    <AdminSidebarIcon icon={RequestQuoteOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>📋</span></AdminSidebarIcon>
                     <span className="sidebar-label">Deudores</span>
                   </NavLink>
                   {activo('reportes.incidencias') && (
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/reportes/incidencias">
-                    <span className="sidebar-icon" aria-hidden>⚠️</span>
+                    <AdminSidebarIcon icon={ReportProblemOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>⚠️</span></AdminSidebarIcon>
                     <span className="sidebar-label">Incidencias</span>
                   </NavLink>
                   )}
@@ -2297,7 +2429,7 @@ export default function DashboardLayout({ children }) {
               {activo('auditoria') && (
               <div className="sidebar-item">
                 <NavLink className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`} to="/admin/auditoria">
-                  <span className="sidebar-icon">🧾</span>
+                  <AdminSidebarIcon icon={ManageSearchOutlined}><span className="sidebar-icon sidebar-icon-legacy">🧾</span></AdminSidebarIcon>
                   <span className="sidebar-label">Auditoría</span>
                 </NavLink>
               </div>
@@ -2310,26 +2442,26 @@ export default function DashboardLayout({ children }) {
                   onClick={() => toggleSubmenu('configuracion')}
                 >
                   <div className="sidebar-menu-toggle-content">
-                    <span className="sidebar-icon">⚙️</span>
+                    <AdminSidebarIcon icon={SettingsOutlined}><span className="sidebar-icon sidebar-icon-legacy">⚙️</span></AdminSidebarIcon>
                     <span className="sidebar-label">Configuración</span>
                   </div>
-                  <span className="sidebar-menu-arrow">▶</span>
+                  <span className="sidebar-menu-arrow" aria-hidden="true"><span className="sidebar-icon-legacy">▶</span><ChevronRightOutlined className="sms-menu-arrow" /></span>
                 </button>
                 <div ref={(el) => { submenuRefs.current.configuracion = el; }} className={`sidebar-submenu ${expandedMenus.configuracion ? 'expanded' : ''}`}>
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/config" end>
-                    <span className="sidebar-icon" aria-hidden>📋</span>
+                    <AdminSidebarIcon icon={DescriptionOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>📋</span></AdminSidebarIcon>
                     <span className="sidebar-label">General</span>
                   </NavLink>
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/config/cumpleanos">
-                    <span className="sidebar-icon" aria-hidden>🎂</span>
+                    <AdminSidebarIcon icon={CakeOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>🎂</span></AdminSidebarIcon>
                     <span className="sidebar-label">Cumpleaños</span>
                   </NavLink>
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/config/indicadores">
-                    <span className="sidebar-icon" aria-hidden>📊</span>
+                    <AdminSidebarIcon icon={SpeedOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>📊</span></AdminSidebarIcon>
                     <span className="sidebar-label">Indicadores</span>
                   </NavLink>
                   <NavLink className={({ isActive }) => `sidebar-sublink ${isActive ? 'active' : ''}`} to="/admin/config/sedes">
-                    <span className="sidebar-icon" aria-hidden>🏢</span>
+                    <AdminSidebarIcon icon={LocationOnOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>🏢</span></AdminSidebarIcon>
                     <span className="sidebar-label">Sedes</span>
                   </NavLink>
                 </div>
@@ -2337,7 +2469,7 @@ export default function DashboardLayout({ children }) {
               )}
               <div className="sidebar-item">
                 <NavLink className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`} to="/admin/mensajes">
-                  <span className="sidebar-icon">✉️</span>
+                  <AdminSidebarIcon icon={MailOutline}><span className="sidebar-icon sidebar-icon-legacy">✉️</span></AdminSidebarIcon>
                   <span className="sidebar-label">Mensajes</span>
                 </NavLink>
               </div>
@@ -2347,7 +2479,7 @@ export default function DashboardLayout({ children }) {
           {user?.es_superadmin && (
           <div className="sidebar-item">
             <NavLink className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`} to="/admin/apertura">
-              <span className="sidebar-icon" aria-hidden>🏫</span>
+              <AdminSidebarIcon icon={MeetingRoomOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>🏫</span></AdminSidebarIcon>
               <span className="sidebar-label">Apertura</span>
             </NavLink>
           </div>
@@ -2355,14 +2487,14 @@ export default function DashboardLayout({ children }) {
           {user?.es_superadmin && (
           <div className="sidebar-item">
             <NavLink className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`} to="/admin/modulos">
-              <span className="sidebar-icon" aria-hidden>🧩</span>
+              <AdminSidebarIcon icon={WidgetsOutlined}><span className="sidebar-icon sidebar-icon-legacy" aria-hidden>🧩</span></AdminSidebarIcon>
               <span className="sidebar-label">Módulos</span>
             </NavLink>
           </div>
           )}
           <div className="sidebar-item">
             <button className="sidebar-link sidebar-link-button" type="button" onClick={() => logout()}>
-              <span className="sidebar-icon sidebar-icon-logout" aria-hidden="true">🚪</span>
+              <AdminSidebarIcon icon={LogoutOutlined}><span className="sidebar-icon sidebar-icon-logout sidebar-icon-legacy" aria-hidden="true">🚪</span></AdminSidebarIcon>
               <span className="sidebar-label">Cerrar sesión</span>
             </button>
           </div>
@@ -2372,9 +2504,8 @@ export default function DashboardLayout({ children }) {
       <div className="dashboard-content">
         <header className="dashboard-header">
           <button className="header-menu-btn" type="button" onClick={() => setSidebarOpen(true)} aria-label="Abrir menú">
-            ☰
+            {santaAdmin ? <MenuIcon /> : '☰'}
           </button>
-
           <div className="header-left">
             <div className="header-user">
               <div className="user-avatar">
@@ -2404,6 +2535,12 @@ export default function DashboardLayout({ children }) {
           </div>
 
           <div className="header-actions">
+            {santaAdmin && (
+              <button type="button" className="sms-header-control sms-theme-toggle" onClick={toggleTheme}
+                aria-label={night ? 'Activar modo día' : 'Activar modo noche'}>
+                {night ? <LightModeOutlined /> : <DarkModeOutlined />}
+              </button>
+            )}
             {(role === 'DOCENTE'
               || role === 'ALUMNO'
               || role === 'APODERADO'
@@ -2413,9 +2550,9 @@ export default function DashboardLayout({ children }) {
               || role === 'PSICOLOGA'
               || role === 'DIRECTOR'
               || role === 'COORDINADOR'
-              || role === 'CONTADOR') && activo('comunicaciones.notificaciones') && <NotificacionesWidget />}
+              || role === 'CONTADOR') && activo('comunicaciones.notificaciones') && <NotificacionesWidget triggerIcon={santaAdmin ? <NotificationsActiveOutlined aria-hidden="true" /> : undefined} />}
             <button
-              className="header-btn"
+              className={santaAdmin ? 'header-btn sms-header-control sms-header-profile' : 'header-btn'}
               type="button"
               title="Mi Perfil"
               onClick={() =>
@@ -2432,13 +2569,13 @@ export default function DashboardLayout({ children }) {
                 )
               }
             >
-              👤
+              {santaAdmin ? <PersonRounded aria-hidden="true" /> : '👤'}
             </button>
-            <button className="header-btn header-btn-logout" type="button" title="Cerrar sesión" onClick={() => logout()}>
-              <svg className="logout-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <button className={santaAdmin ? 'header-btn sms-header-control sms-header-exit' : 'header-btn header-btn-logout'} type="button" title="Cerrar sesión" onClick={() => logout()}>
+              {santaAdmin ? <LogoutOutlined aria-hidden="true" /> : (<svg className="logout-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="12" cy="12" r="9" stroke="#ef4444" strokeWidth="2" fill="none"/>
                 <line x1="12" y1="3" x2="12" y2="12" stroke="#ef4444" strokeWidth="2" strokeLinecap="round"/>
-              </svg>
+              </svg>)}
             </button>
           </div>
         </header>
@@ -2453,6 +2590,23 @@ export default function DashboardLayout({ children }) {
           }`}
         >
           <main className="dashboard-main">{children}</main>
+          {santaAdmin && (
+            <nav className="sms-dock" aria-label="Navegación móvil">
+              <NavLink to="/admin/dashboard" end><HomeOutlined />Inicio</NavLink>
+              {activo('agenda') ? (
+                <NavLink className="sms-dock-agenda" to="/agenda-interna"><CalendarMonthOutlined />Agenda</NavLink>
+              ) : (
+                <NavLink className="sms-dock-agenda" to="/admin/comunicaciones/actividades"><CalendarMonthOutlined />Actividades</NavLink>
+              )}
+              <button type="button" className="sms-dock-menu" aria-controls="sms-admin-sidebar"
+                aria-expanded={sidebarOpen} onClick={() => setSidebarOpen((open) => !open)}>
+                <span className="sms-dock-menu-icon"><MenuIcon aria-hidden="true" /></span>
+                <span className="sms-dock-menu-label">Menú</span>
+              </button>
+              <NavLink className="sms-dock-reports" to="/admin/reportes/general"><AssessmentOutlined />Reportes</NavLink>
+              <NavLink to="/admin/config"><SettingsOutlined />Configuración</NavLink>
+            </nav>
+          )}
           
           {/* Columna derecha: solo se monta en web/tablet para evitar requests ocultos en móvil */}
           {!isMobile && location.pathname !== '/chat' && !location.pathname.startsWith('/chat/') && (role === 'DOCENTE' || role === 'CONTADOR' || role === 'ALUMNO' || role === 'APODERADO') && (
@@ -2495,6 +2649,7 @@ export default function DashboardLayout({ children }) {
         {(user?.tipo === 'DOCENTE' || tienePersonalAsistencias) && (
           <ModalAsistencias
             isOpen={mostrarModalAsistencias}
+            theme={santaAdmin ? (night ? 'night' : 'day') : undefined}
             onClose={() => setMostrarModalAsistencias(false)}
           />
         )}

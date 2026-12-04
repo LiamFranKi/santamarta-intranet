@@ -1,3 +1,4 @@
+import BannerEventNoteOutlined from '@mui/icons-material/EventNoteOutlined';
 import React, { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Swal from 'sweetalert2';
@@ -279,6 +280,7 @@ export default function AdminHorarioGen() {
     <DashboardLayout>
       <div className="hg-page">
         <header className="hg-hero">
+          <span className="sms-banner-icon sms-banner-icon--added" aria-hidden="true"><BannerEventNoteOutlined /></span>
           <div>
             <h1>Generar Horarios</h1>
           </div>

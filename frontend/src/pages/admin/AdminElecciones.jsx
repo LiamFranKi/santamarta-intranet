@@ -1,3 +1,4 @@
+import BannerHowToVoteOutlined from '@mui/icons-material/HowToVoteOutlined';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CircularProgress } from '@mui/material';
@@ -101,8 +102,11 @@ export default function AdminElecciones() {
     <DashboardLayout>
       <div className="admin-elcc-wrap">
         <header className="admin-elcc-hero admin-elcc-hero--banner">
-          <div className="admin-elcc-hero-icon" aria-hidden="true">
-            🗳
+          <div className="admin-elcc-hero-icon sms-banner-icon-host" aria-hidden="true">
+            <span className="sms-banner-icon" aria-hidden="true"><BannerHowToVoteOutlined /></span>
+            <span className="sms-banner-icon-legacy">
+              🗳
+            </span>
           </div>
           <div className="admin-elcc-hero-text">
             <h1>Elecciones escolares</h1>

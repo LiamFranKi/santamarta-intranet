@@ -290,7 +290,7 @@ function buildAvisoVestimenta({ nombreAlumno, fechaFormateada, horaFormateada, c
 }
 
 function htmlCorreoOlvidoQr({ nombreAlumno, fecha, hora, colegioNombre, mensaje, descuento = 0.5 }) {
-  const colegio = colegioNombre || 'Vanguard Schools';
+  const colegio = colegioNombre || 'Santa Marta Schools';
   const tag = formatDescuentoLabel(descuento);
   return `
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background:#f3f4f6;padding:20px;">
@@ -351,7 +351,7 @@ function buildAvisoOlvidoQr({ nombreAlumno, fechaFormateada, horaFormateada, con
 }
 
 function htmlCorreoVestimenta({ nombreAlumno, fecha, hora, colegioNombre, mensaje, descuento = 0.5 }) {
-  const colegio = colegioNombre || 'Vanguard Schools';
+  const colegio = colegioNombre || 'Santa Marta Schools';
   const tag = formatDescuentoLabel(descuento);
   return `
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background:#f3f4f6;padding:20px;">
@@ -628,6 +628,31 @@ router.post('/registrar', async (req, res) => {
           } catch (error) {
             console.error(`❌ [ASISTENCIA] Error procesando asistencia en matriculas_asistencias:`, error);
             // No fallar el registro principal si falla esto
+          }
+        } else {
+          try {
+            const personalRows = await query(
+              `SELECT p.id AS personal_id, p.nombres, p.apellidos, p.hora_entrada, p.sueldo,
+                      u.id AS usuario_id, u.tipo
+               FROM usuarios u
+               INNER JOIN personal p ON p.id = u.personal_id
+               WHERE u.id = ? AND u.colegio_id = ?
+               LIMIT 1`,
+              [usuario_id, colegio_id]
+            );
+            if (personalRows[0]) {
+              const { notificarAdminsTardanzaPersonal } = require('../services/tardanzaPersonalNotificacionService');
+              await notificarAdminsTardanzaPersonal({
+                colegioId: colegio_id,
+                personal: personalRows[0],
+                fecha: fechaHoy,
+                horaMarcacion: horaActual,
+                accionUpsert: 'insertado',
+                origen: 'qr',
+              });
+            }
+          } catch (eTarPers) {
+            console.warn('[ASISTENCIA] notif tardanza personal QR:', eTarPers.message);
           }
         }
       } 

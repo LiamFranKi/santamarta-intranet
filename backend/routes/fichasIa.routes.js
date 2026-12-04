@@ -47,7 +47,7 @@ const puedeUsar = (tipo) =>
 async function contextoMascota(req) {
   const colegioId = Number(req.user?.colegio_id) || 1;
   const mascota = await leerMascota(colegioId);
-  const colegioNombre = (await leerIdentidadColegio(colegioId).catch(() => null))?.titulo || 'Vanguard Schools';
+  const colegioNombre = (await leerIdentidadColegio(colegioId).catch(() => null))?.titulo || 'Santa Marta Schools';
   return {
     colegioId,
     nombre: mascota.nombre,
@@ -445,7 +445,7 @@ router.post('/trabajos', uploadOrigen.single('archivo_pdf'), async (req, res) =>
     const modo_diseno = String(req.body.modo_diseno || 'plantilla').toLowerCase() === 'libre'
       ? 'libre'
       : 'plantilla';
-    // Diseño libre exige Vanguarcito
+    // Diseño libre exige el asistente del colegio
     const usar_ia =
       modo_diseno === 'libre'
         ? true

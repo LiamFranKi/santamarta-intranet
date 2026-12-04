@@ -1,3 +1,4 @@
+import BannerPaymentsOutlined from '@mui/icons-material/PaymentsOutlined';
 import React, { useEffect, useMemo, useState } from 'react';
 import DashboardLayout from '../../components/DashboardLayout';
 import api from '../../services/api';
@@ -171,8 +172,11 @@ export default function AdminReportesDeudores() {
     <DashboardLayout>
       <div className="dashboard-container admin-deudores-reporte">
         <header className="admin-deudores-hero">
-          <div className="admin-deudores-hero-icon" aria-hidden="true">
-            💰
+          <div className="admin-deudores-hero-icon sms-banner-icon-host" aria-hidden="true">
+            <span className="sms-banner-icon" aria-hidden="true"><BannerPaymentsOutlined /></span>
+            <span className="sms-banner-icon-legacy">
+              💰
+            </span>
           </div>
           <div className="admin-deudores-hero-text">
             <h1>Deudores</h1>

@@ -244,8 +244,8 @@ function enriquecerTeoriaMatematica(teoria, ctx) {
 function renderFichaHtml(ctxIn, archivoPlantilla) {
   const ctx = {
     ...ctxIn,
-    nombreMascota: String(ctxIn?.nombreMascota || '').trim() || 'Vanguarcito',
-    colegioNombre: String(ctxIn?.colegioNombre || '').trim() || 'Vanguard Schools',
+    nombreMascota: String(ctxIn?.nombreMascota || '').trim() || 'Santa Marta',
+    colegioNombre: String(ctxIn?.colegioNombre || '').trim() || 'Santa Marta Schools',
   };
   const plantilla =
     archivoPlantilla ||
@@ -387,7 +387,7 @@ function renderFichaHtml(ctxIn, archivoPlantilla) {
     });
   }
 
-  const subtituloExtra = [subtituloGrado(ctx.grado, ctx.grupoEtiqueta), ctx.area, ctx.colegioNombre || 'Vanguard Schools', String(ctx.anio || new Date().getFullYear())]
+  const subtituloExtra = [subtituloGrado(ctx.grado, ctx.grupoEtiqueta), ctx.area, ctx.colegioNombre || 'Santa Marta Schools', String(ctx.anio || new Date().getFullYear())]
     .filter(Boolean)
     .join(' · ');
 

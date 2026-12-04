@@ -55,7 +55,7 @@ export default function VanguarcitoChat() {
   }, [mensajes, enviando]);
 
   const sinCupo = estado && !estado.ilimitado && Number(estado.restantes) <= 0;
-  const nombre = estado?.nombre || 'Vanguarcito';
+  const nombre = estado?.nombre || 'Santa Marta';
 
   const enviar = async (valor) => {
     const pregunta = String(valor ?? texto).trim();

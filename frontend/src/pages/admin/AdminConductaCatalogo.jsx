@@ -1,3 +1,4 @@
+import BannerFactCheckOutlined from '@mui/icons-material/FactCheckOutlined';
 import React, { useCallback, useEffect, useState } from 'react';
 import api from '../../services/api';
 import Swal from 'sweetalert2';
@@ -146,6 +147,7 @@ export default function AdminConductaCatalogo() {
   return (
     <div className="cond-cat">
       <section className="cond-cat-hero">
+        <span className="sms-banner-icon sms-banner-icon--added" aria-hidden="true"><BannerFactCheckOutlined /></span>
         <div>
           <p className="cond-cat-kicker">Desde el bimestre 4 de 2026</p>
           <h3>Cada falta resta directo a la nota</h3>

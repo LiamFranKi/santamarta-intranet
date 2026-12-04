@@ -39,7 +39,7 @@ const MODULOS = [
   { clave: 'herramientas.supervision', grupo: 'Herramientas', nombre: 'Supervisión', defecto: true },
   { clave: 'herramientas.tardanzas', grupo: 'Herramientas', nombre: 'Tardanzas', defecto: true },
   { clave: 'herramientas.reuniones', grupo: 'Herramientas', nombre: 'Reuniones', defecto: true },
-  { clave: 'herramientas.vanguarcito', grupo: 'Herramientas', nombre: 'Vanguarcito', defecto: false },
+  { clave: 'herramientas.vanguarcito', grupo: 'Herramientas', nombre: 'Santa Marta', defecto: false },
 
   { clave: 'comunicaciones.publicaciones', grupo: 'Comunicaciones', nombre: 'Publicaciones', defecto: true },
   { clave: 'comunicaciones.conexiones', grupo: 'Comunicaciones', nombre: 'Conexiones', defecto: true },

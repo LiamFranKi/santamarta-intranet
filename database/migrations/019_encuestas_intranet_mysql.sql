@@ -1,7 +1,7 @@
 -- =============================================================================
--- Encuestas intranet v2: audiencias múltiples, tipos de pregunta (vanguard-like),
+-- Encuestas intranet v2: audiencias múltiples, tipos de pregunta,
 -- respuestas ligadas al usuario (sin pedir nombre ni grado en el formulario).
--- Ejecutar UNA VEZ en vanguard_intranet. Si alguna columna ya existe, omitir esa línea.
+-- Ejecutar UNA VEZ en santamarta. Si alguna columna ya existe, omitir esa línea.
 -- =============================================================================
 
 CREATE TABLE IF NOT EXISTS encuestas_audiencias (

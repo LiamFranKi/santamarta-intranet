@@ -27,8 +27,12 @@ async function loadPdfBytes({ archivoValor, archivoIdForDebug }) {
     throw new Error(`Archivo sin valor (id=${archivoIdForDebug || '??'})`);
   }
 
-  if (/^https?:\/\//i.test(String(archivoValor).trim())) {
-    const r = await axios.get(String(archivoValor).trim(), { responseType: 'arraybuffer', timeout: 30000 });
+  const url = String(archivoValor).trim();
+  if (/^https?:\/\//i.test(url)) {
+    if (/vanguardschools/i.test(url)) {
+      throw new Error('El archivo apunta a otro colegio y no se descarga');
+    }
+    const r = await axios.get(url, { responseType: 'arraybuffer', timeout: 30000 });
     return Buffer.from(r.data);
   }
 

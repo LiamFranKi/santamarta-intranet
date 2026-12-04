@@ -1,3 +1,4 @@
+import BannerInventory2Outlined from '@mui/icons-material/Inventory2Outlined';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { CircularProgress, IconButton, InputAdornment, MenuItem, TextField, Tooltip } from '@mui/material';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
@@ -657,6 +658,7 @@ export default function AdminProductos() {
     <DashboardLayout>
       <div className="pe-wrap">
         <header className="pe-header">
+          <span className="sms-banner-icon sms-banner-icon--added" aria-hidden="true"><BannerInventory2Outlined /></span>
           <h1>Productos</h1>
           <p>Catálogo de productos, categorías y subcategorías para ventas y compras.</p>
         </header>

@@ -1,0 +1,119 @@
+.docente-actividades.admin-activities {
+  background: transparent;
+  min-height: 0;
+}
+
+.admin-activities .admin-activities-agenda {
+  padding: clamp(14px, 2.4vw, 28px);
+  border: 1px solid var(--sms-line, #d9e7fa);
+  border-radius: 18px;
+  background: var(--sms-surface, #fff);
+  color: var(--sms-text, #0b1e4d);
+  box-shadow: var(--sms-shadow);
+}
+
+.admin-activities .admin-activities-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--sms-line, #d9e7fa);
+}
+
+.admin-activities-agenda :is(h2, h3, p) { margin: 0; }
+.admin-activities-agenda h2 { font-size: 1.15rem; }
+.admin-activities-agenda h3 { font-size: 1rem; }
+.admin-activities-agenda p { color: var(--sms-muted, #465a76); }
+.admin-activities-toolbar p { margin-top: 4px; font-size: 0.85rem; }
+
+.admin-activities-month {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.admin-activities-month select {
+  min-height: 40px;
+  min-width: 132px;
+  padding: 6px 8px;
+  border: 1px solid var(--sms-line, #d9e7fa);
+  border-radius: 8px;
+  background: var(--sms-surface, #fff);
+  color: inherit;
+  font: inherit;
+}
+
+.admin-activities .admin-activities-state {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: clamp(24px, 4vw, 46px) 8px 12px;
+  text-align: center;
+}
+
+.admin-activities-state svg {
+  box-sizing: content-box;
+  padding: 10px;
+  border-radius: 12px;
+  background: #e6f0ff;
+  color: #0759bf;
+}
+
+.admin-activities-list {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-activities-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--sms-line, #d9e7fa);
+  border-radius: 12px;
+}
+
+.admin-activities-date {
+  display: grid;
+  place-content: center;
+  min-width: 48px;
+  min-height: 52px;
+  border-radius: 8px;
+  background: #e6f0ff;
+  color: #0759bf;
+  text-align: center;
+  font-size: 0.75rem;
+}
+
+.admin-activities-date strong { font-size: 1.15rem; }
+.admin-activities-copy { display: grid; gap: 4px; overflow-wrap: anywhere; }
+.admin-activities-copy p { white-space: pre-line; }
+.admin-activities-actions { display: flex; gap: 6px; }
+
+.admin-activities-actions button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--sms-line, #d9e7fa);
+  border-radius: 8px;
+  background: var(--sms-surface, #fff);
+  color: #0759bf;
+  cursor: pointer;
+}
+
+.admin-activities-actions button:last-child { color: #b42336; }
+.admin-activities-actions button:hover { border-color: currentColor; }
+
+@media (max-width: 480px) {
+  .admin-activities-item { grid-template-columns: auto minmax(0, 1fr); }
+  .admin-activities-actions { grid-column: 2; }
+}

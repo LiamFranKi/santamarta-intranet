@@ -18,7 +18,7 @@ async function ensurePlantillaDefault(colegio_id) {
 
   const result = await execute(
     `INSERT INTO fichas_ia_plantillas (colegio_id, codigo, nombre, grado, area, archivo_plantilla, version, activo)
-     VALUES (?, 'vanguard_default', 'Ficha Vanguard (predeterminada)', NULL, NULL, ?, 1, 1)`,
+     VALUES (?, 'vanguard_default', 'Ficha Santa Marta (predeterminada)', NULL, NULL, ?, 1, 1)`,
     [colegio_id, DEFAULT_TEMPLATE]
   );
   return result.insertId;

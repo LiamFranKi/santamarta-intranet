@@ -6,6 +6,7 @@ const crypto = require('crypto');
 const ExcelJS = require('exceljs');
 const { query, mysqlReadPool } = require('./mysql');
 const { fechaMySQLLima } = require('./fechaHoraLima');
+const { archivoPerfilDefecto, archivoApoderado } = require('./fotoPerfilDefecto');
 
 const PERFILES = new Set([
   'ADMINISTRADOR',
@@ -557,7 +558,7 @@ async function aplicarPlan(conn, colegioId, anio, plan) {
       telefono_celular: '',
       linea_celular: 0,
       direccion: '',
-      foto: '',
+      foto: archivoPerfilDefecto('maestro', p.sexo),
       nombres: p.nombres,
       apellidos: p.apellidos,
       tipo_documento: 1,
@@ -621,7 +622,7 @@ async function aplicarPlan(conn, colegioId, anio, plan) {
       distrito_nacimiento_id: 0,
       sexo: a.sexo,
       email: '',
-      foto: '',
+      foto: archivoPerfilDefecto('alumno', a.sexo),
       fecha_inscripcion: hoy,
       observaciones: 'Apertura',
       nro_hermanos: 0,
@@ -689,7 +690,7 @@ async function aplicarPlan(conn, colegioId, anio, plan) {
       fecha_nacimiento: '1980-01-01',
       pais_nacimiento_id: 0,
       email: a.correo,
-      foto: null,
+      foto: archivoApoderado({ parentesco: a.parentesco, nombres: a.nombres }),
       firma_digital: '',
     });
     apoderadoId.set(a.dni, id);
@@ -918,7 +919,7 @@ async function instalarColegio(body) {
         telefono_celular: '',
         linea_celular: 0,
         direccion: '',
-        foto: '',
+        foto: archivoPerfilDefecto('maestro', 0),
         nombres: String(p.nombres).trim(),
         apellidos: String(p.apellidos).trim(),
         tipo_documento: 1,

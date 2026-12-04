@@ -1,3 +1,4 @@
+import BannerEventOutlined from '@mui/icons-material/EventOutlined';
 import React, { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useAuth } from '../../context/AuthContext';
@@ -9,15 +10,6 @@ import { QRCodeSVG } from 'qrcode.react';
 import { buildEventoAsistenciasReport, exportEventoAsistenciasPdf } from '../../utils/eventoAsistenciasReport';
 import { formatFechaCortaCardEsPe, formatFechaLargaEsPe } from '../../utils/fechaSoloDia';
 import './AdminEventos.css';
-
-const PASTEL_CARD_BGS = [
-  'linear-gradient(145deg, #e8f4fc 0%, #dceef9 100%)',
-  'linear-gradient(145deg, #fdf2f8 0%, #fce7f3 100%)',
-  'linear-gradient(145deg, #f0fdf4 0%, #dcfce7 100%)',
-  'linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%)',
-  'linear-gradient(145deg, #f5f3ff 0%, #ede9fe 100%)',
-  'linear-gradient(145deg, #ecfeff 0%, #cffafe 100%)'
-];
 
 function labelGrupo(g) {
   const parts = [g.nivel_nombre, g.curso_nombre, g.grado != null ? `${g.grado}°` : '', g.seccion].filter(Boolean);
@@ -44,6 +36,7 @@ export default function AdminEventos() {
   const soloLectura = esPaqueteCoordinador(user?.tipo);
   const [loading, setLoading] = useState(true);
   const [eventos, setEventos] = useState([]);
+  const [estadoFiltro, setEstadoFiltro] = useState('');
   const [gruposDisponibles, setGruposDisponibles] = useState([]);
   const [modalOpen, setModalOpen] = useState(false);
   const [editId, setEditId] = useState(null);
@@ -525,96 +518,122 @@ export default function AdminEventos() {
       document.body
     );
 
+  const eventosVisibles = eventos.filter((evento) => !estadoFiltro || evento.estado === estadoFiltro);
+
   return (
     <DashboardLayout>
       <div className="admin-evento-page-wrap">
-        <div className="admin-evento-toolbar">
-          <div className="admin-evento-page-header">
+        <header className="admin-evento-toolbar admin-evento-page-header sms-action-banner">
+          <span className="sms-banner-icon sms-banner-icon--added" aria-hidden="true"><BannerEventOutlined /></span>
+          <div className="sms-action-banner-copy">
             <h1>Eventos institucionales</h1>
             <p>
               Crea eventos y comparte el enlace o QR para registro de asistencia (apoderados y visitantes).
             </p>
           </div>
           {!soloLectura && (
-          <button type="button" className="admin-evento-btn-primary" onClick={openNuevo}>
-            Nuevo evento
-          </button>
+            <button type="button" className="admin-evento-btn-primary" onClick={openNuevo}>
+              Nuevo evento
+            </button>
           )}
-        </div>
+        </header>
 
-        {loading ? (
-          <p>Cargando…</p>
-        ) : (
-          <div className="admin-evento-grid">
-            {eventos.map((ev, idx) => {
-              const hi = formatHoraEvento(ev.hora_inicio);
-              const hf = formatHoraEvento(ev.hora_fin);
-              const horaTxt =
-                hi && hf ? `${hi} – ${hf}` : hi ? `Desde ${hi}` : hf ? `Hasta ${hf}` : null;
-              const badgeClass =
-                ev.estado === 'ACTIVO'
-                  ? 'admin-evento-card__badge admin-evento-card__badge--activo'
-                  : ev.estado === 'CERRADO'
-                    ? 'admin-evento-card__badge admin-evento-card__badge--cerrado'
-                    : 'admin-evento-card__badge admin-evento-card__badge--borrador';
-              const bg = PASTEL_CARD_BGS[idx % PASTEL_CARD_BGS.length];
-              return (
-                <article key={ev.id} className="admin-evento-card" style={{ background: bg }}>
-                  <div className="admin-evento-card__top">
-                    {ev.token_publico ? (
-                      <div className="admin-evento-card__qr-mini" aria-hidden>
-                        <QRCodeSVG value={`${publicUrlBase}${ev.token_publico}`} size={64} level="M" />
-                      </div>
-                    ) : (
-                      <div className="admin-evento-card__qr-mini" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem' }}>📅</div>
-                    )}
-                    <div className="admin-evento-card__meta">
-                      <h3 className="admin-evento-card__title">{ev.titulo}</h3>
-                      <p className="admin-evento-card__line">
-                        {ev.fecha_evento ? formatFechaCard(ev.fecha_evento) : 'Sin fecha'}
-                        {ev.lugar ? ` · ${ev.lugar}` : ''}
-                      </p>
-                      {horaTxt && <p className="admin-evento-card__hora">🕐 {horaTxt}</p>}
-                      <span className={badgeClass}>{ev.estado}</span>
-                    </div>
-                  </div>
-                  <div className="admin-evento-card__actions">
-                    <button
-                      type="button"
-                      className="admin-evento-card__btn admin-evento-card__btn--qr"
-                      disabled={!ev.token_publico}
-                      onClick={() => ev.token_publico && setQrModal({ titulo: ev.titulo, token: ev.token_publico })}
-                    >
-                      Ver QR
-                    </button>
-                    <button type="button" className="admin-evento-card__btn admin-evento-card__btn--asis" onClick={() => abrirAsistencias(ev)}>
-                      Ver asistencias
-                    </button>
-                  </div>
-                  {!soloLectura && (
-                  <div className="admin-evento-card__footer">
-                    <button
-                      type="button"
-                      className="admin-evento-card__btn-foot admin-evento-card__btn-foot--edit"
-                      onClick={() => openEditar(ev.id)}
-                    >
-                      Editar
-                    </button>
-                    <button
-                      type="button"
-                      className="admin-evento-card__btn-foot admin-evento-card__btn-foot--delete"
-                      onClick={() => eliminar(ev.id)}
-                    >
-                      Eliminar
-                    </button>
-                  </div>
-                  )}
-                </article>
-              );
-            })}
-            {!eventos.length && <p style={{ color: '#5c6378', gridColumn: '1 / -1' }}>No hay eventos aún.</p>}
+        <section className="admin-evento-agenda" aria-labelledby="admin-evento-agenda-title" aria-busy={loading}>
+          <div className="admin-evento-agenda__toolbar">
+            <div>
+              <h2 id="admin-evento-agenda-title">Agenda de eventos</h2>
+              {!loading && (
+                <p aria-live="polite">{eventosVisibles.length} {eventosVisibles.length === 1 ? 'evento' : 'eventos'}</p>
+              )}
+            </div>
+            <label>
+              Estado
+              <select value={estadoFiltro} onChange={(e) => setEstadoFiltro(e.target.value)}>
+                <option value="">Todos los estados</option>
+                <option value="ACTIVO">Activos</option>
+                <option value="BORRADOR">Borradores</option>
+                <option value="CERRADO">Cerrados</option>
+              </select>
+            </label>
           </div>
-        )}
+          {loading ? (
+            <p className="admin-evento-agenda__empty" role="status">Cargando eventos…</p>
+          ) : !eventosVisibles.length ? (
+            <div className="admin-evento-agenda__empty">
+              <BannerEventOutlined aria-hidden="true" />
+              <h3>{estadoFiltro ? 'No hay eventos con este estado' : 'No hay eventos registrados'}</h3>
+              {!estadoFiltro && !soloLectura && <p>Usa «Nuevo evento» para registrar el primero.</p>}
+            </div>
+          ) : (
+            <div className="admin-evento-grid">
+              {eventosVisibles.map((ev) => {
+                const hi = formatHoraEvento(ev.hora_inicio);
+                const hf = formatHoraEvento(ev.hora_fin);
+                const horaTxt =
+                  hi && hf ? `${hi} – ${hf}` : hi ? `Desde ${hi}` : hf ? `Hasta ${hf}` : null;
+                const badgeClass =
+                  ev.estado === 'ACTIVO'
+                    ? 'admin-evento-card__badge admin-evento-card__badge--activo'
+                    : ev.estado === 'CERRADO'
+                      ? 'admin-evento-card__badge admin-evento-card__badge--cerrado'
+                      : 'admin-evento-card__badge admin-evento-card__badge--borrador';
+                return (
+                  <article key={ev.id} className="admin-evento-card">
+                    <div className="admin-evento-card__top">
+                      {ev.token_publico ? (
+                        <div className="admin-evento-card__qr-mini" aria-hidden>
+                          <QRCodeSVG value={`${publicUrlBase}${ev.token_publico}`} size={64} level="M" />
+                        </div>
+                      ) : (
+                        <div className="admin-evento-card__qr-mini admin-evento-card__qr-mini--placeholder" aria-hidden="true"><BannerEventOutlined /></div>
+                      )}
+                      <div className="admin-evento-card__meta">
+                        <h3 className="admin-evento-card__title">{ev.titulo}</h3>
+                        <p className="admin-evento-card__line">
+                          {ev.fecha_evento ? formatFechaCard(ev.fecha_evento) : 'Sin fecha'}
+                          {ev.lugar ? ` · ${ev.lugar}` : ''}
+                        </p>
+                        {horaTxt && <p className="admin-evento-card__hora">{horaTxt}</p>}
+                        <span className={badgeClass}>{ev.estado}</span>
+                      </div>
+                    </div>
+                    <div className="admin-evento-card__actions">
+                      <button
+                        type="button"
+                        className="admin-evento-card__btn admin-evento-card__btn--qr"
+                        disabled={!ev.token_publico}
+                        onClick={() => ev.token_publico && setQrModal({ titulo: ev.titulo, token: ev.token_publico })}
+                      >
+                        Ver QR
+                      </button>
+                      <button type="button" className="admin-evento-card__btn admin-evento-card__btn--asis" onClick={() => abrirAsistencias(ev)}>
+                        Ver asistencias
+                      </button>
+                    </div>
+                    {!soloLectura && (
+                    <div className="admin-evento-card__footer">
+                      <button
+                        type="button"
+                        className="admin-evento-card__btn-foot admin-evento-card__btn-foot--edit"
+                        onClick={() => openEditar(ev.id)}
+                      >
+                        Editar
+                      </button>
+                      <button
+                        type="button"
+                        className="admin-evento-card__btn-foot admin-evento-card__btn-foot--delete"
+                        onClick={() => eliminar(ev.id)}
+                      >
+                        Eliminar
+                      </button>
+                    </div>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </section>
 
         {modalNode}
         {qrModalNode}

@@ -38,7 +38,7 @@ export function urlDeEsteColegio(urlOrPath) {
   return s;
 }
 
-/** Reescribe nuevo.vanguard y otros dominios legacy → base actual. */
+/** Reescribe dominios antiguos guardados en la base → base actual. */
 export function normalizeLegacyStaticUrl(urlOrPath) {
   return urlDeEsteColegio(urlOrPath);
 }

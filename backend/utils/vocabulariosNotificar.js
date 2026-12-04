@@ -155,7 +155,7 @@ async function notificarVocabularioNuevo(ctx) {
 
   try {
     const colegioRows = await query(`SELECT nombre FROM colegios WHERE id = ? LIMIT 1`, [colegio_id]);
-    const colegioNombre = colegioRows.length ? colegioRows[0].nombre : 'Vanguard Schools';
+    const colegioNombre = colegioRows.length ? colegioRows[0].nombre : 'Santa Marta Schools';
 
     const destinatarios = await recolectarDestinatariosGrupo(query, colegio_id, grupo_id);
     if (!destinatarios.length) {

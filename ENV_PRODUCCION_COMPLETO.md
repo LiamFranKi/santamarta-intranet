@@ -9,7 +9,7 @@ Este es el archivo que debes copiar al VPS. **Ya tiene todo configurado**, inclu
 MYSQL_HOST=localhost
 MYSQL_PORT=3306
 MYSQL_USER=vanguard
-MYSQL_PASSWORD=QI_jkA]RsHF_gUDN
+MYSQL_PASSWORD=cambia_esta_clave
 MYSQL_DATABASE=vanguard_intranet
 
 # PostgreSQL
@@ -39,12 +39,12 @@ FRONTEND_URL=https://intranet.vanguardschools.com
 EMAIL_HOST=smtp.gmail.com
 EMAIL_PORT=587
 EMAIL_USER=walterlozanoalcalde@gmail.com
-EMAIL_PASSWORD=ldvkcmqxshxdkupv
+EMAIL_PASSWORD=cambia_esta_clave
 EMAIL_FROM=walterlozanoalcalde@gmail.com
 
 # PWA - Notificaciones Push (✅ IMPORTANTE - Ya configurado)
 VAPID_PUBLIC_KEY=BHamMvc50IaZsThiAsM2tKzYQT0RfdYO0oeL9y3GCKhoWFPi1wAoAVdnObnNAmvNe2lYLrLtDCFksVixtetfBNA
-VAPID_PRIVATE_KEY=gytyf_oJzJqUfIBPeajxyaYwboUslwNqf2jY4ZtHbbA
+VAPID_PRIVATE_KEY=cambia_esta_clave
 VAPID_EMAIL=walterlozanoalcalde@gmail.com
 
 # FTP/SFTP para subida automática

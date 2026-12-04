@@ -50,7 +50,7 @@ async function abrirPdfApi(ruta) {
     Swal.fire({
       icon: 'error',
       title: 'No se pudo abrir el PDF',
-      text: e.response?.data?.error || 'Verifique que el archivo exista en web-vanguard/public/utiles',
+      text: e.response?.data?.error || 'No se encontró el PDF en la carpeta de esta intranet',
       ...swalOpts,
     });
   }
@@ -356,7 +356,7 @@ export default function AdminWebUtiles({ soloLectura = false }) {
             )}
           </div>
           <p className="rs-muted" style={{ marginBottom: '0.75rem' }}>
-            Los PDF se guardan en web-vanguard/public/utiles/ y la ruta en BD queda /utiles/archivo.pdf
+            Los PDF se guardan en la web de Santa Marta Schools y la ruta queda /utiles/archivo.pdf
           </p>
 
           {grados.length === 0 ? (

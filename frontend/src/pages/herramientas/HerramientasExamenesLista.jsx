@@ -1,3 +1,4 @@
+import BannerAssignmentOutlined from '@mui/icons-material/AssignmentOutlined';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import {
@@ -100,6 +101,7 @@ export default function HerramientasExamenesLista({ variant = 'admin' }) {
     <DashboardLayout>
       <div className="hex-exam-wrap">
         <div className="hex-exam-hero">
+          <span className="sms-banner-icon sms-banner-icon--added" aria-hidden="true"><BannerAssignmentOutlined /></span>
           <h1>Exámenes de herramientas</h1>
           <p>
             Crea evaluaciones con <strong>audiencias</strong> (alumnos, personal por cargo, todo el personal o todos),{' '}

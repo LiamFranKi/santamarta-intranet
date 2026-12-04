@@ -1,5 +1,5 @@
 /**
- * Matrícula online pública — sistema.vanguard (sin login).
+ * Matrícula online pública (sin login).
  * Montaje: /api/public/matricula-online
  */
 const express = require('express');
@@ -14,7 +14,9 @@ const { MATRICULA_ESTADO } = require('../utils/matriculaEstados');
 const { SEGURO_OPCIONES, esSeguroIdValido } = require('../utils/seguroOpciones');
 const { enviarEmailsMatriculaOnline, gradoLabel } = require('../utils/matriculaOnlineEmail');
 const { staticFsSubdir, getPublicStaticBaseUrl } = require('../utils/staticStorage');
+const { archivoPerfilDefecto, archivoApoderado } = require('../utils/fotoPerfilDefecto');
 const { fechaMySQLLima } = require('../utils/fechaHoraLima');
+const { sqlEsCategoriaMatricula } = require('../utils/categoriaMatricula');
 
 function resolverAniosMatricula(colegio) {
   const anioMatriculas = parseInt(colegio?.anio_matriculas, 10);
@@ -150,7 +152,7 @@ async function documentosMatricula(colegio_id) {
      FROM institucional_documentos d
      INNER JOIN institucional_categorias c ON c.id = d.categoria_id AND c.colegio_id = d.colegio_id
      WHERE d.colegio_id = ? AND d.activo = 1
-       AND (UPPER(TRIM(c.nombre)) LIKE '%MATRICUL%' OR UPPER(TRIM(c.nombre)) = 'MATRICULA')
+       AND ${sqlEsCategoriaMatricula('c.nombre')}
      ORDER BY c.orden ASC, d.created_at ASC`,
     [colegio_id]
   );
@@ -202,7 +204,7 @@ router.get('/', async (req, res) => {
       fondo_url: configMap.matricula_fondo
         ? `${getPublicStaticBaseUrl()}/Static/Image/Fondos/${configMap.matricula_fondo}`
         : null,
-      colegio_nombre: colegio.titulo_intranet || configMap.remitente_emails || 'Vanguard Schools',
+      colegio_nombre: colegio.titulo_intranet || configMap.remitente_emails || 'Santa Marta Schools',
       /** Año Matrículas de configuración (visible en formulario y correos). */
       anio_matricula: anioDisplay,
       niveles: niveles || [],
@@ -566,7 +568,7 @@ router.post('/', uploadMatricula.fields([{ name: 'foto_dni', maxCount: 1 }, { na
             ALUMNO_DEFAULTS.distrito_nacimiento_id,
             sexoAl,
             emailAl,
-            ALUMNO_DEFAULTS.foto,
+            archivoPerfilDefecto('alumno', sexoAl),
             hoy,
             ALUMNO_DEFAULTS.observaciones,
             ALUMNO_DEFAULTS.nro_hermanos,
@@ -671,7 +673,7 @@ router.post('/', uploadMatricula.fields([{ name: 'foto_dni', maxCount: 1 }, { na
             fnAp,
             0,
             emailAp,
-            null,
+            archivoApoderado({ parentesco, nombres: nomAp }),
             firmaFile,
           ]
         );

@@ -5,6 +5,7 @@ const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
 const { query, execute, getAnioActivo } = require('../utils/mysql');
+const { esArchivoPerfilDefecto, fotoParaGuardar } = require('../utils/fotoPerfilDefecto');
 const { promedioCursoVisible } = require('../utils/promedioCurso');
 const { sqlUsuariosSinSuperadmin } = require('../utils/superadminOculto');
 const { authenticateToken, requireUserType } = require('../middleware/auth');
@@ -2180,13 +2181,12 @@ router.put('/perfil', uploadAlumno.single('foto'), async (req, res) => {
     }
 
     const alumnoData = alumno[0];
-    
-    let fotoPath = alumnoData.foto;
+
+    let fotoPath = fotoParaGuardar(alumnoData.foto, 'alumno', sexo != null && sexo !== '' ? sexo : alumnoData.sexo);
 
     // Si se subió una nueva foto
     if (req.file) {
-      // Eliminar foto anterior si existe
-      if (alumnoData.foto && alumnoData.foto !== '') {
+      if (alumnoData.foto && alumnoData.foto !== '' && !esArchivoPerfilDefecto(alumnoData.foto)) {
         const oldFotoPath = `${require('../utils/staticStorage').staticFsSubdir('Image', 'Fotos')}/${path.basename(alumnoData.foto)}`;
         if (fs.existsSync(oldFotoPath)) {
           fs.unlinkSync(oldFotoPath);
@@ -2373,7 +2373,7 @@ router.get('/qr', async (req, res) => {
       [colegio_id]
     );
 
-    const colegioNombre = colegio.length > 0 ? colegio[0].nombre : 'Vanguard Schools';
+    const colegioNombre = colegio.length > 0 ? colegio[0].nombre : 'Santa Marta Schools';
     const matriculaData = matricula.length > 0 ? matricula[0] : null;
 
     const anioCarnet =

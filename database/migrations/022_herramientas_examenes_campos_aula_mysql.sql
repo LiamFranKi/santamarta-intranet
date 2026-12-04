@@ -1,5 +1,5 @@
 -- Campos alineados con el examen virtual del aula (sin registro académico): tiempo, tipo de puntaje, orden, bloque de contexto.
--- Ejecutar UNA VEZ en vanguard_intranet tras 021.
+-- Ejecutar UNA VEZ en santamarta tras 021.
 -- Si MySQL devuelve "Duplicate column name", esas columnas ya existen: no repetir el ALTER completo.
 
 ALTER TABLE herramientas_examenes

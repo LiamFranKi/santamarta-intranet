@@ -92,7 +92,7 @@ async function importarActividadesDirecto() {
         try {
           let fechaInicio, fechaFin;
           const descripcion = evento.texto || '';
-          const lugar = 'Colegio Vanguard';
+          const lugar = 'Santa Marta';
           const detalles = evento.tipo || '';
 
           // Determinar fechas según si tiene día único o rango

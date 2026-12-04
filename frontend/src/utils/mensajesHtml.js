@@ -53,8 +53,7 @@ export function procesarHTMLMensaje(html) {
     if (fixed.startsWith('blob:')) {
       return `<img${before} src="${fixed}"${after}>`;
     }
-    // Corrige URLs mal concatenadas como:
-    // https://midominio.comhttps://sistema.vanguardschools.edu.pe/Static/Archivos/...
+    // Corrige URLs mal concatenadas (dominio viejo pegado al dominio actual).
     fixed = fixed.replace(/^(https?:\/\/[^/\s"'<>]+)(https?:\/\/.*)$/i, '$2');
     fixed = urlDeEsteColegio(fixed) || fixed;
     if (/^https?:\/\//i.test(fixed)) {

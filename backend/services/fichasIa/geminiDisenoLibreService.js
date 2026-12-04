@@ -184,7 +184,7 @@ Incluye en practica:
 `
     : '';
 
-  const quien = String(nombreMascota || '').trim() || 'Vanguarcito';
+  const quien = String(nombreMascota || '').trim() || 'Santa Marta';
   const prompt = `Eres corrector y didacta en español de Perú. La mascota del colegio se llama ${quien}. Si el texto nombra una mascota, usa solo ese nombre. SOLO JSON válido.
 
 Tema: ${titulo || 'Tema'}
@@ -501,7 +501,7 @@ async function generarHtmlDisenoLibre(params) {
       nombreMascota,
       inlineAssets: true,
       esMatematica: false,
-      colegioNombre: (await leerIdentidadColegio(colegioId).catch(() => null))?.titulo || 'Vanguard Schools',
+      colegioNombre: (await leerIdentidadColegio(colegioId).catch(() => null))?.titulo || 'Santa Marta Schools',
     },
     'plantilla-vanguard-guia-practica.hbs'
   );

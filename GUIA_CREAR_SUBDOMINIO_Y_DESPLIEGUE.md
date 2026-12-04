@@ -139,7 +139,7 @@ PORT=5000
 MYSQL_HOST=localhost
 MYSQL_PORT=3306
 MYSQL_USER=vanguard
-MYSQL_PASSWORD=QI_jkA]RsHF_gUDN
+MYSQL_PASSWORD=cambia_esta_clave
 MYSQL_DATABASE=vanguard_intranet
 
 # JWT Secret

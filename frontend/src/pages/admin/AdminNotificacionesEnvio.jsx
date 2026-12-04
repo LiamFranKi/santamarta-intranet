@@ -1,3 +1,4 @@
+import BannerNotificationsNoneOutlined from '@mui/icons-material/NotificationsNoneOutlined';
 import React, { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Swal from 'sweetalert2';
@@ -282,79 +283,68 @@ export default function AdminNotificacionesEnvio() {
   return (
     <DashboardLayout>
       <div className="docente-grupos admin-conexiones-page admin-notif-envio-page">
-        <div className="page-header">
-          <h1>Notificaciones</h1>
-          <p className="grupo-subtitle">
-            Envío masivo a campanita y dispositivos (push). El mensaje completo queda en la intranet; en el celular
-            puede verse resumido.
-          </p>
-        </div>
-
-        <div className="grupos-list-section mundo-card">
-          <div
-            className="section-controls"
-            style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}
-          >
-            <h2 className="section-title-blue">Filtros y acciones</h2>
-            {!soloLectura && (
+        <header className="page-header sms-action-banner">
+          <span className="sms-banner-icon sms-banner-icon--added" aria-hidden="true"><BannerNotificationsNoneOutlined /></span>
+          <div className="sms-action-banner-copy">
+            <h1>Notificaciones</h1>
+            <p>Envía avisos a la intranet y a dispositivos con notificaciones activadas.</p>
+          </div>
+          {!soloLectura && (
             <button type="button" className="admin-conexiones-btn-nuevo" onClick={abrirModalNuevo}>
-              + Nueva Notificación
+              Nueva notificación
             </button>
-            )}
-          </div>
+          )}
+        </header>
 
-          <div className="admin-cf-filtros">
-            <div className="form-group">
-              <label>Remitente</label>
-              <select
-                className="cf-enviar-a-select"
-                value={filtroRemitente}
-                onChange={(e) => setFiltroRemitente(e.target.value)}
-              >
-                <option value="">Todos</option>
-                {opcionesRemitente.map((op) => (
-                  <option key={op.id} value={op.id}>
-                    {op.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="form-group">
-              <label>Grupo</label>
-              <select className="cf-enviar-a-select" value={filtroGrupo} onChange={(e) => setFiltroGrupo(e.target.value)}>
-                <option value="">Todos</option>
-                {grupos.map((g) => (
-                  <option key={g.id} value={g.id}>{`${g.grado}° ${g.seccion} ${g.nivel_nombre || ''}`.trim()}</option>
-                ))}
-              </select>
-            </div>
-            <div className="form-group">
-              <label>Fecha desde</label>
-              <input className="form-input" type="date" value={fechaDesde} onChange={(e) => setFechaDesde(e.target.value)} />
-            </div>
-            <div className="form-group">
-              <label>Fecha hasta</label>
-              <input className="form-input" type="date" value={fechaHasta} onChange={(e) => setFechaHasta(e.target.value)} />
-            </div>
-            <div className="form-group admin-cf-filtro-btn-wrap">
-              <label>&nbsp;</label>
-              <button type="button" className="admin-conexiones-btn-filtro" onClick={cargarEnvios}>
-                🔍 Buscar
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div className="grupos-list-section mundo-card admin-cf-historial">
-          <div className="section-controls" style={{ marginBottom: '1rem' }}>
-            <h2 className="section-title-blue">Historial de envíos</h2>
-          </div>
+        <div className="sms-comms-panel admin-cf-historial" role="region" aria-labelledby="historial-notificaciones" aria-busy={loading}>
+          <h2 className="sms-comms-panel-title" id="historial-notificaciones">Historial de envíos</h2>
+          <section className="sms-comms-filter-panel" aria-label="Filtros del historial">
+            <form className="admin-cf-filtros" onSubmit={(e) => { e.preventDefault(); cargarEnvios(); }}>
+              <div className="form-group">
+                <label htmlFor="AdminNotificacionesEnvio-filtro-0">Remitente</label>
+                <select id="AdminNotificacionesEnvio-filtro-0"
+                  className="cf-enviar-a-select"
+                  value={filtroRemitente}
+                  onChange={(e) => setFiltroRemitente(e.target.value)}
+                >
+                  <option value="">Todos</option>
+                  {opcionesRemitente.map((op) => (
+                    <option key={op.id} value={op.id}>
+                      {op.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="form-group">
+                <label htmlFor="AdminNotificacionesEnvio-filtro-1">Grupo</label>
+                <select id="AdminNotificacionesEnvio-filtro-1" className="cf-enviar-a-select" value={filtroGrupo} onChange={(e) => setFiltroGrupo(e.target.value)}>
+                  <option value="">Todos</option>
+                  {grupos.map((g) => (
+                    <option key={g.id} value={g.id}>{`${g.grado}° ${g.seccion} ${g.nivel_nombre || ''}`.trim()}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="form-group">
+                <label htmlFor="AdminNotificacionesEnvio-filtro-2">Fecha desde</label>
+                <input id="AdminNotificacionesEnvio-filtro-2" className="form-input" type="date" value={fechaDesde} onChange={(e) => setFechaDesde(e.target.value)} />
+              </div>
+              <div className="form-group">
+                <label htmlFor="AdminNotificacionesEnvio-filtro-3">Fecha hasta</label>
+                <input id="AdminNotificacionesEnvio-filtro-3" className="form-input" type="date" value={fechaHasta} onChange={(e) => setFechaHasta(e.target.value)} />
+              </div>
+              <div className="form-group admin-cf-filtro-btn-wrap">
+                <button type="submit" className="admin-conexiones-btn-filtro" disabled={loading}>
+                  Buscar
+                </button>
+              </div>
+            </form>
+          </section>
           {loading ? (
             <div className="admin-conexiones-empty">Cargando historial...</div>
           ) : error ? (
-            <div className="admin-conexiones-empty">{error}</div>
+            <div className="admin-conexiones-empty" role="alert">{error}</div>
           ) : items.length === 0 ? (
-            <div className="admin-conexiones-empty">No hay notificaciones enviadas. Use «+ Nueva Notificación».</div>
+            <div className="sms-comms-empty"><BannerNotificationsNoneOutlined aria-hidden="true" /><p>No hay envíos para mostrar.</p></div>
           ) : (
             <div className="historial-mensajes-grid-container">
               <table className="historial-mensajes-table">

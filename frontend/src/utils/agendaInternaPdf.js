@@ -159,7 +159,7 @@ function dibujarSemana(doc, week, eventos, opts) {
   doc.text('Agenda interna', margin + 26, 11);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8);
-  doc.text(`${colegioNombre || 'Vanguard Schools'}  ·  uso interno, no se publica en la web`, margin + 26, 16.5);
+  doc.text(`${colegioNombre || 'Santa Marta Schools'}  ·  uso interno, no se publica en la web`, margin + 26, 16.5);
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);

@@ -4,6 +4,7 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 const { query, execute, getAnioActivo } = require('../utils/mysql');
+const { esArchivoPerfilDefecto, fotoParaGuardar } = require('../utils/fotoPerfilDefecto');
 const {
   redondearMediaArriba,
   calcularPromedioPorcentual,
@@ -100,7 +101,7 @@ const { tryInsertPushCronDedup, fechaLimaYmd } = require('../utils/pushCronDedup
 const { normalizarUrlsImagenesEnHtml, urlArchivoMensajeStatic } = require('../utils/mensajesHtml');
 const { adjuntarArchivosListaMensajes } = require('../utils/mensajesArchivosLista');
 const { enriquecerTareasConArchivos } = require('../utils/tareasArchivosEnriquecer');
-const { staticFsSubdir, joinStaticFs, getPublicStaticBaseUrl, urlStaticFotos, buildStaticArchivoUrl } = require('../utils/staticStorage');
+const { staticFsSubdir, joinStaticFs, getPublicStaticBaseUrl, urlStaticFotos, buildStaticArchivoUrl, normalizeLegacyStaticUrl } = require('../utils/staticStorage');
 const { mergeTemasPdfsToFile, sendMergedPdf } = require('../utils/temasMergePdf');
 const { resolverTemaDestinoId } = require('../utils/copiarContenidoAsignatura');
 const { contextoAulaCneb, listarSesionesAula } = require('../utils/cnebAulaAsignatura');
@@ -1168,7 +1169,7 @@ async function crearNotificacionesApoderados(params) {
       if (enviarCorreo && isEmailEnvioHabilitado()) {
         try {
           const colegioInfo = await query(`SELECT nombre FROM colegios WHERE id = ?`, [colegio_id]);
-          const colegioNombre = colegioInfo.length > 0 ? colegioInfo[0].nombre : 'Vanguard Schools';
+          const colegioNombre = colegioInfo.length > 0 ? colegioInfo[0].nombre : 'Santa Marta Schools';
           const usuariosConEmail = await query(
             `SELECT DISTINCT u.id, COALESCE(ap.email, p.email) as email
              FROM usuarios u
@@ -1995,7 +1996,7 @@ router.get('/qr', async (req, res) => {
       [colegio_id]
     );
 
-    const colegioNombre = colegio.length > 0 ? colegio[0].nombre : 'Vanguard Schools';
+    const colegioNombre = colegio.length > 0 ? colegio[0].nombre : 'Santa Marta Schools';
 
     // Generar código QR (puede ser el DNI o un ID único)
     const qrData = docenteData.nro_documento || `DOCENTE-${docenteData.id}`;
@@ -2055,7 +2056,8 @@ router.put('/perfil', uploadPersonal.single('foto'), async (req, res) => {
     }
 
     const docente = personal[0];
-    
+    let fotoPath = fotoParaGuardar(docente.foto, 'maestro', docente.sexo);
+
     // Guardar datos anteriores para auditoría
     const datosAnteriores = {
       nombres: docente.nombres,
@@ -2068,12 +2070,10 @@ router.put('/perfil', uploadPersonal.single('foto'), async (req, res) => {
       foto: docente.foto
     };
     
-    let fotoPath = docente.foto;
-
     // Si se subió una nueva foto
     if (req.file) {
-      // Eliminar foto anterior si existe
-      if (docente.foto && docente.foto !== '') {
+      // No borrar el retrato compartido.
+      if (docente.foto && docente.foto !== '' && !esArchivoPerfilDefecto(docente.foto)) {
         // Eliminar foto anterior si existe (puede estar en Static/Image/Fotos/ o en uploads/personal/ por compatibilidad)
         const oldFotoPathStatic = `${require('../utils/staticStorage').staticFsSubdir('Image', 'Fotos')}/${path.basename(docente.foto)}`;
         const oldFotoPath = oldFotoPathStatic;
@@ -2187,15 +2187,11 @@ router.put('/perfil', uploadPersonal.single('foto'), async (req, res) => {
     if (fotoEnBD && fotoEnBD !== '') {
       const isProduction = process.env.NODE_ENV === 'production';
       // Si ya es una ruta completa (empieza con /uploads/), construir URL completa
-      if (fotoEnBD.startsWith('/uploads/')) {
-        if (isProduction) {
-          fotoUrl = `https://vanguardschools.edu.pe${fotoEnBD}`;
-        } else {
-          fotoUrl = `http://localhost:5000${fotoEnBD}`;
-        }
+      if (fotoEnBD.startsWith('/uploads/') || fotoEnBD.startsWith('/Static/')) {
+        const base = getPublicStaticBaseUrl();
+        fotoUrl = base ? `${base}${fotoEnBD}` : `http://localhost:5000${fotoEnBD}`;
       } else if (fotoEnBD.startsWith('http')) {
-        // Si ya es una URL completa, usarla directamente
-        fotoUrl = fotoEnBD;
+        fotoUrl = normalizeLegacyStaticUrl(fotoEnBD);
       } else {
         // Es solo el nombre del archivo
         // Usar el dominio del sistema PHP para servir fotos (igual que publicaciones)
@@ -3399,26 +3395,7 @@ router.get('/cursos', async (req, res) => {
     const cursosConImagenes = cursos.map(curso => {
       let cursoImagenUrl = null;
       if (curso.curso_imagen && curso.curso_imagen !== '') {
-        const isProduction = process.env.NODE_ENV === 'production';
-        
-        // Si ya es una URL completa, usarla directamente
-        if (curso.curso_imagen.startsWith('http')) {
-          cursoImagenUrl = curso.curso_imagen;
-        } else if (curso.curso_imagen.startsWith('/Static/')) {
-          // Ruta del sistema anterior
-          if (isProduction) {
-            cursoImagenUrl = `https://vanguardschools.edu.pe${curso.curso_imagen}`;
-          } else {
-            cursoImagenUrl = `http://localhost:5000${curso.curso_imagen}`;
-          }
-        } else {
-          // Solo el nombre del archivo, construir ruta completa en /Static/Archivos/
-          if (isProduction) {
-            cursoImagenUrl = `https://vanguardschools.edu.pe/Static/Archivos/${curso.curso_imagen}`;
-          } else {
-            cursoImagenUrl = `http://localhost:5000/Static/Archivos/${curso.curso_imagen}`;
-          }
-        }
+        cursoImagenUrl = buildStaticArchivoUrl(curso.curso_imagen);
       }
       
       return {
@@ -10535,12 +10512,11 @@ router.put('/hijos/:hijoId/datos', uploadAlumnoHijo.single('foto'), async (req, 
     }
 
     const alumnoData = alumno[0];
-    let fotoPath = alumnoData.foto;
+    let fotoPath = fotoParaGuardar(alumnoData.foto, 'alumno', alumnoData.sexo);
 
     // Si se subió una nueva foto
     if (req.file) {
-      // Eliminar foto anterior si existe
-      if (alumnoData.foto && alumnoData.foto !== '') {
+      if (alumnoData.foto && alumnoData.foto !== '' && !esArchivoPerfilDefecto(alumnoData.foto)) {
         const oldFotoPath = `${require('../utils/staticStorage').staticFsSubdir('Image', 'Fotos')}/${path.basename(alumnoData.foto)}`;
         if (fs.existsSync(oldFotoPath)) {
           fs.unlinkSync(oldFotoPath);
@@ -10843,7 +10819,7 @@ router.get('/hijos/:hijoId/qr', async (req, res) => {
       [colegio_id]
     );
 
-    const colegioNombre = colegio.length > 0 ? colegio[0].nombre : 'Vanguard Schools';
+    const colegioNombre = colegio.length > 0 ? colegio[0].nombre : 'Santa Marta Schools';
     const matriculaData = matricula.length > 0 ? matricula[0] : null;
 
     const anioCarnet =
@@ -13943,7 +13919,7 @@ router.get('/hijos/:hijoId/libreta', async (req, res) => {
     );
     const tituloIntranet = (colegioInfo && colegioInfo.length > 0 && colegioInfo[0].titulo_intranet) 
       ? colegioInfo[0].titulo_intranet 
-      : 'INTRANET VANGUARD SCHOOLS';
+      : 'INTRANET SANTA MARTA';
 
     // === LIBRETA CUALITATIVA (INICIAL) ===
     if (esCualitativa) {
@@ -16590,7 +16566,7 @@ router.post('/mensajes/enviar', uploadMensajes.array('archivos', 10), async (req
             if (email && email.includes('@') && !emailsUnicos.has(email)) emailsUnicos.set(email, u.email);
           });
           const colegioInfo = await query(`SELECT nombre FROM colegios WHERE id = ?`, [colegio_id]);
-          const colegioNombre = colegioInfo.length > 0 ? colegioInfo[0].nombre : 'Vanguard Schools';
+          const colegioNombre = colegioInfo.length > 0 ? colegioInfo[0].nombre : 'Santa Marta Schools';
           const tituloNotif = esConexionEnvio ? 'Mensaje — Conexiones familiares' : 'Nuevo mensaje del docente';
           const refMail = refGrupoNotif ? ` Origen: ${refGrupoNotif}.` : '';
           const contenidoNotif = `Remitente: ${remitenteNombre}.${refMail} Asunto: "${(asuntoEnviar || 'Sin asunto').substring(0, 150)}". Ingrese a Mensajes para ver el contenido.`;
@@ -17578,7 +17554,7 @@ router.post('/publicaciones', uploadPublicacionesCompleto.fields([
         console.log('📢 [PUBLICACIONES] Iniciando creación de notificaciones...');
 
         const colegioRow = await query('SELECT nombre FROM colegios WHERE id = ? LIMIT 1', [colegio_id]);
-        const colegioNombre = colegioRow.length ? colegioRow[0].nombre : 'Vanguard Schools';
+        const colegioNombre = colegioRow.length ? colegioRow[0].nombre : 'Santa Marta Schools';
         
         // Obtener nombre del docente que crea la publicación
         const docenteInfo = await query(
@@ -23701,7 +23677,7 @@ router.post('/actividades/importar-calendario', async (req, res) => {
         try {
           let fechaInicio, fechaFin;
           const descripcion = evento.texto || '';
-          const lugar = 'Colegio Vanguard';
+          const lugar = 'Santa Marta';
           const detalles = evento.tipo || '';
 
           // Determinar fechas según si tiene día único o rango
@@ -24822,7 +24798,7 @@ async function verificarTareasPorVencer() {
         if (apoderadoUsuarioIds.length > 0 && isEmailEnvioHabilitado()) {
           try {
             const colegioInfo = await query(`SELECT nombre FROM colegios WHERE id = ?`, [tarea.colegio_id]);
-            const colegioNombre = colegioInfo.length > 0 ? colegioInfo[0].nombre : 'Vanguard Schools';
+            const colegioNombre = colegioInfo.length > 0 ? colegioInfo[0].nombre : 'Santa Marta Schools';
             const usuariosConEmail = await query(
               `SELECT DISTINCT u.id, COALESCE(ap.email, p.email) as email
                FROM usuarios u
@@ -25137,7 +25113,7 @@ async function verificarTareasVencidasSinEntrega() {
         if (isEmailEnvioHabilitado()) {
           try {
             const colegioInfo = await query(`SELECT nombre FROM colegios WHERE id = ?`, [tarea.colegio_id]);
-            const colegioNombre = colegioInfo[0]?.nombre || 'Vanguard Schools';
+            const colegioNombre = colegioInfo[0]?.nombre || 'Santa Marta Schools';
             const usuariosConEmail = await query(
               `SELECT DISTINCT u.id, COALESCE(ap.email, p.email) as email
                FROM usuarios u

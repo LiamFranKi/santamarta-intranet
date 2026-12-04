@@ -54,7 +54,7 @@ Si tienes temas con enlaces que no tienen protocolo (http:// o https://), ejecut
 ```bash
 # Conectarse a MySQL
 mysql -u vanguard -p vanguard_intranet
-# Contraseña: QI_jkA]RsHF_gUDN
+# Contraseña: cambia_esta_clave
 
 # Ejecutar el script de normalización
 source ~/intranet2026/backend/scripts/normalizar_enlaces_temas.sql

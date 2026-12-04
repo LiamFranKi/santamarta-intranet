@@ -1,5 +1,5 @@
 /**
- * Campanita + push al recibir un mensaje de Chat Vanguard.
+ * Campanita + push al recibir un mensaje del chat.
  * Una fila sin leer por persona y conversación: si siguen escribiendo, se actualiza
  * esa fila (no se llena la bandeja). El push sale solo cuando aparece el aviso nuevo.
  */

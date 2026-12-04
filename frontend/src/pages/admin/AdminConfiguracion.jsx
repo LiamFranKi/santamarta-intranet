@@ -1,3 +1,4 @@
+import BannerSettingsOutlined from '@mui/icons-material/SettingsOutlined';
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useModulos } from '../../context/ModulosContext';
@@ -16,6 +17,7 @@ import AdminMascotaColegio from './AdminMascotaColegio';
 import AdminPermisosEntrada from './AdminPermisosEntrada';
 import AdminApariencia from './AdminApariencia';
 import AdminConductaCatalogo from './AdminConductaCatalogo';
+import PanelCostosGenerales from './PanelCostosGenerales';
 import './AdminConfiguracion.css';
 
 function ConfigTabIcon({ name }) {
@@ -195,7 +197,7 @@ const CONFIG_TABS = [
     icon: 'pagos',
     tone: 'violet',
     helpTitle: 'Pensiones y vencimientos',
-    help: 'Ciclo, cantidad de pensiones, moneda, bloqueo de deudores y fechas de vencimiento por mes.',
+    help: 'Ciclo, cantidad de pensiones, moneda, bloqueo de deudores, fechas de vencimiento y la lista de tarifas del colegio.',
   },
   {
     id: 'notas',
@@ -218,6 +220,7 @@ const CONFIG_TABS = [
     label: 'Apariencia',
     icon: 'apariencia',
     tone: 'rose',
+    oculto: true,
     helpTitle: 'Apariencia',
     help: 'Plantilla del ingreso, de la web y colores.',
   },
@@ -1529,7 +1532,13 @@ function AdminConfiguracion() {
 
   const cicloLabel = CICLOS.find(c => c.value === parseInt(config.ciclo_notas))?.label || 'Ciclo';
   const totalNotas = parseInt(config.total_notas) || 4;
-  const opcionesPago = ['Matrícula', ...Array.from({ length: parseInt(config.total_pensiones) || 10 }, (_, i) => `Pensión ${i + 1}`)];
+  const totalPensiones = parseInt(config.total_pensiones, 10) || 10;
+  const inicioCobro = Number(config.inicio_pensiones);
+  const inicioMes = Number.isFinite(inicioCobro) ? inicioCobro : 0;
+  const opcionesPago = ['Matrícula', ...Array.from({ length: totalPensiones }, (_, i) => {
+    if (parseInt(config.ciclo_pensiones, 10) !== 0) return `Pensión ${i + 1}`;
+    return `Pensión ${MESES[(inicioMes + i) % 12].label}`;
+  })];
   const tabActiva = visibleTabs.find((t) => t.id === activeTab) || visibleTabs[0];
 
   return (
@@ -1559,8 +1568,11 @@ function AdminConfiguracion() {
         </div>
       )}
       <header className="config-hero">
-        <div className="config-hero-icon" aria-hidden="true">
-          <ConfigTabIcon name="general" />
+        <div className="config-hero-icon sms-banner-icon-host" aria-hidden="true">
+          <span className="sms-banner-icon" aria-hidden="true"><BannerSettingsOutlined /></span>
+          <span className="sms-banner-icon-legacy">
+            <ConfigTabIcon name="general" />
+          </span>
         </div>
         <div className="config-hero-text">
           <h1>Configuración General</h1>
@@ -1656,7 +1668,7 @@ function AdminConfiguracion() {
                   value={config.texto_intranet}
                   onChange={handleInputChange}
                 />
-                <small>Es el nombre junto al logo en el menú, en la pantalla de ingreso, en la pestaña del navegador y el nombre al instalar la aplicación. Si lo deja vacío, se muestra VanguardNet.</small>
+                <small>Es el nombre junto al logo en el menú, en la pantalla de ingreso, en la pestaña del navegador y el nombre al instalar la aplicación. Si lo deja vacío, se muestra SantaMartaNet.</small>
               </div>
               <div className="form-group">
                 <label>Teléfonos de contacto</label>
@@ -1676,9 +1688,9 @@ function AdminConfiguracion() {
                   name="correo_contacto"
                   value={config.correo_contacto}
                   onChange={handleInputChange}
-                  placeholder="admin@vanguardschools.edu.pe"
+                  placeholder="admin@santamartaschools.com"
                 />
-                <small>Lo que se ve hoy en la web y en el correo de matrícula es admin@vanguardschools.edu.pe. Si escribe otro, la web y ese correo usan el nuevo.</small>
+                <small>Este correo se usa en la web y en el correo de matrícula. Si escribe otro, esos avisos usan el nuevo.</small>
               </div>
               <div className="form-group form-group--full">
                 <label>Dirección de contacto</label>
@@ -1795,7 +1807,7 @@ function AdminConfiguracion() {
                   accept=".jpg,.jpeg,.png"
                   onChange={handleFileChange}
                 />
-                <small>Currículum del personal y carnet QR del alumno.</small>
+                <small>Currículum del personal, carnet QR del alumno y carnet QR del personal.</small>
               </div>
               </div>
             </div>
@@ -2259,8 +2271,8 @@ function AdminConfiguracion() {
               <span className="config-panel-card-ico" aria-hidden="true"><ConfigTabIcon name="pagos" /></span>
               Pagos
             </div>
-            <div className="config-section">
-            <div className="form-grid">
+            <div className="config-section cfg-pagos-section">
+            <div className="cfg-pagos-grid">
               <div className="form-group">
                 <label>Ciclo de Pensiones</label>
                 <select
@@ -2329,7 +2341,7 @@ function AdminConfiguracion() {
                 </select>
               </div>
               {config.bloquear_deudores === 'SI' && (
-                <div className="form-group">
+                <div className="form-group full-width">
                   <label>Bloquear deudores hasta el mes de</label>
                   <select
                     name="bloquear_deudores_hasta_mes"
@@ -2347,7 +2359,7 @@ function AdminConfiguracion() {
                 </div>
               )}
             </div>
-            <div className="card-actions">
+            <div className="card-actions cfg-pagos-actions">
               <button 
                 type="button" 
                 onClick={() => handleSaveSection([
@@ -2368,49 +2380,39 @@ function AdminConfiguracion() {
               <span className="config-panel-card-ico" aria-hidden="true"><ConfigTabIcon name="pagos" /></span>
               Vencimiento de pensiones
             </div>
-            <div className="config-section">
-            <div className="config-table-wrap">
-            <table className="rangos-table rangos-table--vencimientos">
-              <tbody>
-                <tr>
-                  <th>Matrícula</th>
-                  <td>
-                    <input
-                      type="text"
-                      placeholder="dd-mm"
-                      value={config.pensiones_vencimiento[-1] || ''}
-                      onChange={(e) => handleVencimientoPensionChange(-1, e.target.value)}
-                    />
-                  </td>
-                </tr>
-                {opcionesPago.slice(1).map((pago, index) => (
-                  <tr key={index}>
-                    <th>{pago}</th>
-                    <td>
-                      <input
-                        type="text"
-                        placeholder="dd-mm"
-                        value={config.pensiones_vencimiento[index + 1] || ''}
-                        onChange={(e) => handleVencimientoPensionChange(index + 1, e.target.value)}
-                      />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            </div>
-            <div className="form-grid">
-              <div className="form-group">
-                <label>Días de tolerancia</label>
+            <div className="config-section cfg-pagos-section">
+            <div className="cfg-vence-grid">
+              <label className="cfg-vence-item">
+                <span>Matrícula</span>
+                <input
+                  type="text"
+                  placeholder="dd-mm"
+                  value={config.pensiones_vencimiento[-1] || ''}
+                  onChange={(e) => handleVencimientoPensionChange(-1, e.target.value)}
+                />
+              </label>
+              {opcionesPago.slice(1).map((pago, index) => (
+                <label className="cfg-vence-item" key={pago}>
+                  <span>{pago}</span>
+                  <input
+                    type="text"
+                    placeholder="dd-mm"
+                    value={config.pensiones_vencimiento[index + 1] || ''}
+                    onChange={(e) => handleVencimientoPensionChange(index + 1, e.target.value)}
+                  />
+                </label>
+              ))}
+              <label className="cfg-vence-item">
+                <span>Días de tolerancia</span>
                 <input
                   type="number"
                   name="dias_tolerancia"
                   value={config.dias_tolerancia}
                   onChange={handleInputChange}
                 />
-              </div>
+              </label>
             </div>
-            <div className="card-actions">
+            <div className="card-actions cfg-pagos-actions">
               <button 
                 type="button" 
                 onClick={() => handleSaveSection([
@@ -2424,6 +2426,7 @@ function AdminConfiguracion() {
             </div>
             </div>
           </div>
+          <PanelCostosGenerales />
           </>
           )}
 

@@ -1,6 +1,6 @@
 -- =============================================================================
 -- Examen Herramientas / Exámenes: CNEB para docentes
--- Base: vanguard_intranet (phpMyAdmin → SQL → Continuar)
+-- Base: santamarta (phpMyAdmin → SQL → Continuar)
 -- Fuente: Currículo Nacional de la Educación Básica (MINEDU),
 --         RM N. 281-2016-MINEDU y RM N. 159-2017-MINEDU.
 --

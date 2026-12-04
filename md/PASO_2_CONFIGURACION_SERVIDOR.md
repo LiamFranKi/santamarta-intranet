@@ -14,7 +14,7 @@
 - **Host:** mysql.vanguardschools.edu.pe
 - **Puerto:** 3306
 - **Usuario:** vanguard
-- **Contraseña:** QI_jkA]RsHF_gUDN
+- **Contraseña:** cambia_esta_clave
 - **Base de datos:** vanguard_intranet
 
 ### SMTP (Gmail)

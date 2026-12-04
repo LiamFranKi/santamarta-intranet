@@ -1,3 +1,4 @@
+import BannerMeetingRoomOutlined from '@mui/icons-material/MeetingRoomOutlined';
 import React, { useEffect, useState } from 'react';
 import api from '../../services/api';
 import AperturaFormularioColegio from '../../components/apertura/AperturaFormularioColegio';
@@ -129,7 +130,12 @@ export default function AdminApertura() {
   return (
     <div className="apertura-admin">
       <header className="apertura-hero">
-        <div className="apertura-hero-icon" aria-hidden>📋</div>
+        <div className="apertura-hero-icon sms-banner-icon-host" aria-hidden>
+          <span className="sms-banner-icon" aria-hidden="true"><BannerMeetingRoomOutlined /></span>
+          <span className="sms-banner-icon-legacy">
+            📋
+          </span>
+        </div>
         <div>
           <h1>Apertura y padrón</h1>
           <p>

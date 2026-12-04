@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { assetsDir, urlAssets } = require('../../utils/fichasIaPaths');
 
-/** Orden de preferencia para la mascota “Vanguarcito” en la intranet. */
+/** Orden de preferencia para la mascota del colegio en la intranet. */
 const CANDIDATOS_MASCOTA = [
   'vanguarcito.png',
   'mascota-vanguarcito.png',

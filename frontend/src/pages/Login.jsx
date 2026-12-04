@@ -1,6 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import Swal from 'sweetalert2';
+import {
+  ArrowForward, AutoStoriesOutlined, DarkMode, LightModeOutlined, LockOutlined,
+  MenuBookOutlined, PersonOutline, VisibilityOffOutlined, VisibilityOutlined,
+} from '@mui/icons-material';
+import santaLogo from './santa-login/logo.png';
+import './SantaLogin.css';
 import { useAuth } from '../context/AuthContext';
 import { useColegio } from '../context/ColegioContext';
 import { rutaPostLoginSegunRol } from '../utils/hijosDeepLink';
@@ -8,6 +14,14 @@ import './Login.css';
 import './LoginPlantillas.css';
 
 function Login() {
+  const [night, setNight] = useState(() => localStorage.getItem('santa-login-theme') === 'night');
+  const toggleNight = () => {
+    const nextNight = !night;
+    setNight(nextNight);
+    localStorage.setItem('santa-login-theme', nextNight ? 'night' : 'day');
+  };
+  const [loadedDayBackground, setLoadedDayBackground] = useState('');
+  const [failedLogoUrl, setFailedLogoUrl] = useState('');
   const [usuario, setUsuario] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -20,6 +34,8 @@ function Login() {
     error: errorColegio,
     logo,
     logoDesdeConfig,
+    logoBlanco,
+    logoBlancoDesdeConfig,
     textoIntranet,
     nombreIntranet,
     loginPlantilla,
@@ -57,14 +73,33 @@ function Login() {
     return `${apiBaseUrl}${raw.startsWith('/') ? raw : `/${raw}`}`;
   }, [apiBaseUrl, loginFondo, loginFondoModo]);
 
+  useEffect(() => {
+    if (plantilla !== 'actual' || !fondoUrl) return undefined;
+
+    const image = new Image();
+    image.onload = () => setLoadedDayBackground(fondoUrl);
+    image.src = fondoUrl;
+
+    return () => {
+      image.onload = null;
+    };
+  }, [fondoUrl, plantilla]);
+
   const logoUrl = useMemo(() => {
     if (logoDesdeConfig && logo) {
       const raw = String(logo);
       if (raw.startsWith('http://') || raw.startsWith('https://')) return raw;
       return `${apiBaseUrl}${raw.startsWith('/') ? raw : `/${raw}`}`;
     }
-    return `${apiBaseUrl}/assets/logos/logo.png`;
+    return santaLogo;
   }, [apiBaseUrl, logo, logoDesdeConfig]);
+
+  const logoBlancoUrl = useMemo(() => {
+    if (!logoBlancoDesdeConfig || !logoBlanco) return '';
+    const raw = String(logoBlanco);
+    if (raw.startsWith('http://') || raw.startsWith('https://')) return raw;
+    return `${apiBaseUrl}${raw.startsWith('/') ? raw : `/${raw}`}`;
+  }, [apiBaseUrl, logoBlanco, logoBlancoDesdeConfig]);
 
   useEffect(() => {
     if (isAuthenticated && user) {
@@ -144,6 +179,106 @@ function Login() {
       setSubmitting(false);
     }
   };
+
+
+  if (plantilla === 'actual') {
+    const logoPreferido = night && logoBlancoUrl ? logoBlancoUrl : logoUrl;
+    const logoVisible = logoPreferido === failedLogoUrl
+      ? (logoUrl !== failedLogoUrl ? logoUrl : santaLogo)
+      : logoPreferido;
+    return (
+      <main
+        className="santa-login"
+        data-theme={night ? 'night' : 'day'}
+        style={!night && fondoUrl && loadedDayBackground === fondoUrl ? { '--santa-campus': `url("${fondoUrl}")` } : undefined}
+      >
+        <div className="santa-login__layout">
+          <button
+            className="santa-login__theme"
+            type="button"
+            aria-label={night ? 'Activar modo día' : 'Activar modo noche'}
+            onClick={toggleNight}
+          >
+            {night ? <LightModeOutlined /> : <DarkMode />}
+          </button>
+          <header className="santa-login__intro">
+            <p className="santa-login__eyebrow">Intranet institucional</p>
+            <h1>{nombreVisible}</h1>
+            <p className="santa-login__description">Conectados para aprender,<br />acompañar y crecer juntos.</p>
+            <div className="santa-login__levels">
+              <span><AutoStoriesOutlined /> Inicial</span>
+              <span><MenuBookOutlined /> Primaria</span>
+            </div>
+          </header>
+
+          <section className="santa-login__card" aria-labelledby="santa-login-title">
+            <div className="santa-login__brand">
+              <img
+                src={logoVisible}
+                alt=""
+                onError={() => {
+                  if (logoPreferido !== santaLogo) setFailedLogoUrl(logoPreferido);
+                }}
+              />
+              <p>{nombreVisible}</p>
+            </div>
+            <h2 id="santa-login-title">Iniciar Sesión</h2>
+            <p className="santa-login__subtitle">Ingresa tus credenciales para acceder a la intranet.</p>
+
+            <form className="santa-login__form" onSubmit={handleSubmit} aria-busy={submitting}>
+              <label className="santa-login__field">
+                <PersonOutline />
+                <input
+                  aria-label="Usuario o correo institucional"
+                  placeholder="Usuario o correo institucional"
+                  autoComplete="username"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  value={usuario}
+                  onChange={(event) => setUsuario(event.target.value)}
+                  disabled={submitting}
+                />
+              </label>
+              <div className="santa-login__field">
+                <LockOutlined />
+                <input
+                  aria-label="Contraseña"
+                  placeholder="Contraseña"
+                  autoComplete="current-password"
+                  type={showPassword ? 'text' : 'password'}
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  disabled={submitting}
+                />
+                <button
+                  type="button"
+                  aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                  onClick={() => setShowPassword((visible) => !visible)}
+                >
+                  {showPassword ? <VisibilityOffOutlined /> : <VisibilityOutlined />}
+                </button>
+              </div>
+              <details className="santa-login__help">
+                <summary>¿Olvidaste tu contraseña?</summary>
+                <p>Comunícate con la administración del colegio para recuperar el acceso.</p>
+              </details>
+              <button className="santa-login__submit" type="submit" disabled={submitting}>
+                {submitting ? 'Ingresando…' : <>Ingresar a la Intranet <ArrowForward /></>}
+              </button>
+              {loadingColegio && <p className="santa-login__status" role="status">Cargando configuración del colegio…</p>}
+              {errorColegio && !loadingColegio && (
+                <p className="santa-login__status" role="alert">No se pudo cargar la configuración del colegio.</p>
+              )}
+              {puedeAperturar && (
+                <p className="santa-login__status">Esta base todavía no tiene colegio. <a href="/apertura">Aperturar el sistema</a></p>
+              )}
+            </form>
+          </section>
+        </div>
+        <div className="santa-login__ribbon" aria-hidden="true" />
+      </main>
+    );
+  }
 
   const fondoStyle = fondoUrl
     ? { background: `center / cover no-repeat url("${fondoUrl}")` }

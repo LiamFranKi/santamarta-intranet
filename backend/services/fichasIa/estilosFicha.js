@@ -1,5 +1,5 @@
 /**
- * Estilos de ficha (plantillas de maquetación + prompt Vanguarcito).
+ * Estilos de ficha (plantillas de maquetación + prompt del asistente).
  */
 const ESTILOS = {
   general: {

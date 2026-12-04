@@ -11,7 +11,7 @@ async function marcaCorreo(fallback, colegioId = 1) {
   } catch (_) {
     /* se usa el respaldo */
   }
-  return String(fallback || 'Vanguard Schools').trim() || 'Vanguard Schools';
+  return String(fallback || 'Santa Marta Schools').trim() || 'Santa Marta Schools';
 }
 
 /**
@@ -479,7 +479,7 @@ async function enviarCorreoAsistencia(destinatario, datos) {
           : `SALIDA - ${nombreAlumno} salió del colegio - ${hora}`);
 
     const mailOptions = {
-      from: `"${colegioNombre || 'Vanguard Schools'}" <${fromUser}>`,
+      from: `"${colegioNombre || 'Santa Marta Schools'}" <${fromUser}>`,
       to: emailDestino,
       subject: asunto,
       html: template,
@@ -521,7 +521,7 @@ function esEmailValido(email) {
   return e.length > 0 && e.includes('@') && !e.includes(' ') && e.indexOf('@') > 0 && e.indexOf('@') < e.length - 1;
 }
 
-async function enviarCorreoNotificacion(destinatario, titulo, mensaje, colegioNombre = 'Vanguard Schools', categoria = 'GENERAL') {
+async function enviarCorreoNotificacion(destinatario, titulo, mensaje, colegioNombre = 'Santa Marta Schools', categoria = 'GENERAL') {
   if (!isEmailEnvioHabilitado()) {
     return resultadoCorreoDeshabilitado();
   }
@@ -601,7 +601,7 @@ async function enviarCorreoNotificacion(destinatario, titulo, mensaje, colegioNo
  * Correo de cumpleaños: cuerpo HTML de plantilla (solo contenido interno) envuelto en marco festivo email-safe.
  * Úsalo cuando automatices el envío al cumpleañero (asunto sin pasar por generarTemplateNotificacion).
  */
-async function enviarCorreoCumpleanosHtml(destinatario, asunto, innerHtmlBody, colegioNombre = 'Vanguard Schools') {
+async function enviarCorreoCumpleanosHtml(destinatario, asunto, innerHtmlBody, colegioNombre = 'Santa Marta Schools') {
   if (!isEmailEnvioHabilitado()) {
     return resultadoCorreoDeshabilitado();
   }
@@ -661,7 +661,7 @@ async function enviarCorreoHtml(
   destinatario,
   asunto,
   htmlBody,
-  colegioNombre = 'Vanguard Schools',
+  colegioNombre = 'Santa Marta Schools',
   categoria = 'GENERAL',
   options = {}
 ) {

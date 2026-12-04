@@ -1,3 +1,4 @@
+import BannerPointOfSaleOutlined from '@mui/icons-material/PointOfSaleOutlined';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CircularProgress, InputAdornment, MenuItem, TextField } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
@@ -302,6 +303,7 @@ export default function AdminVentas() {
     <DashboardLayout>
       <div className="pe-wrap">
         <header className="pe-header">
+          <span className="sms-banner-icon sms-banner-icon--added" aria-hidden="true"><BannerPointOfSaleOutlined /></span>
           <h1>Ventas</h1>
           <p>Registro de ventas con numeración de boleta por sede y serie (001/002/003).</p>
         </header>

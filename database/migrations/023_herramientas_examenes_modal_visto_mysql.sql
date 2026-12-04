@@ -1,5 +1,5 @@
 -- Registro de que el usuario ya vio el aviso modal de un examen de herramientas (una vez por examen).
--- Ejecutar UNA VEZ en vanguard_intranet tras 022.
+-- Ejecutar UNA VEZ en santamarta tras 022.
 
 CREATE TABLE IF NOT EXISTS herramientas_examenes_modal_visto (
   id INT(11) NOT NULL AUTO_INCREMENT,

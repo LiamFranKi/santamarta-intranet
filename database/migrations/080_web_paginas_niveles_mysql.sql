@@ -1,4 +1,4 @@
--- Inversión pública por nivel (páginas /niveles/* de web-vanguard).
+-- Inversión pública por nivel (páginas /niveles/* de la web de Santa Marta).
 -- Un monto por nivel: todas las tarjetas de grado de ese nivel muestran el mismo precio.
 -- Una sola fila (id = 1). La intranet la edita; la web lee MySQL (o GET /api/public/paginas-niveles).
 

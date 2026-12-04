@@ -4,6 +4,7 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 const { query, execute, getAnioActivo } = require('../utils/mysql');
+const { esArchivoPerfilDefecto, fotoParaGuardar } = require('../utils/fotoPerfilDefecto');
 const { redondearMediaArriba, promedioCursoVisible, aplicarPromediosVisibles } = require('../utils/promedioCurso');
 const { leerHojasLibreta } = require('../utils/libretaHojas');
 const { esCualitativoNivel, anexarPruebaEnNiveles } = require('../utils/cnebTipoNivel');
@@ -868,7 +869,7 @@ router.put('/perfil/foto', uploadPersonal.single('foto'), async (req, res) => {
 
     const apoderadoId = apoderado[0].id;
     const oldFoto = apoderado[0].foto;
-    if (oldFoto && String(oldFoto).trim() !== '') {
+    if (oldFoto && String(oldFoto).trim() !== '' && !esArchivoPerfilDefecto(oldFoto)) {
       const oldFotoPath = path.join(
         require('../utils/staticStorage').staticFsSubdir('Image', 'Fotos'),
         path.basename(String(oldFoto))
@@ -1741,7 +1742,7 @@ router.get('/hijos/:hijoId/qr', async (req, res) => {
       [colegio_id]
     );
 
-    const colegioNombre = colegio.length > 0 ? colegio[0].nombre : 'Vanguard Schools';
+    const colegioNombre = colegio.length > 0 ? colegio[0].nombre : 'Santa Marta Schools';
     const matriculaData = matricula.length > 0 ? matricula[0] : null;
 
     const anioCarnet =
@@ -2652,7 +2653,7 @@ router.get('/hijos/:hijoId/libreta', async (req, res) => {
     );
     const tituloIntranet = (colegioInfo && colegioInfo.length > 0 && colegioInfo[0].titulo_intranet) 
       ? colegioInfo[0].titulo_intranet 
-      : 'INTRANET VANGUARD SCHOOLS';
+      : 'INTRANET SANTA MARTA';
 
     // === LIBRETA CUALITATIVA (INICIAL) ===
     if (esCualitativa) {
@@ -5301,7 +5302,7 @@ router.post('/mensajes/enviar', uploadMensajes.array('archivos', 10), async (req
               if (email && email.includes('@') && !emailsUnicos.has(email)) emailsUnicos.set(email, u.email);
             });
             const colegioInfo = await query(`SELECT nombre FROM colegios WHERE id = ?`, [colegio_id]);
-            const colegioNombre = colegioInfo.length > 0 ? colegioInfo[0].nombre : 'Vanguard Schools';
+            const colegioNombre = colegioInfo.length > 0 ? colegioInfo[0].nombre : 'Santa Marta Schools';
             const tituloNotif = 'Nuevo mensaje';
             const contenidoNotif = `Remitente: ${remitenteNombre}. Asunto: "${(asunto || 'Sin asunto').substring(0, 150)}". Ingrese a Mensajes para ver el contenido.`;
             for (const email of emailsUnicos.values()) {
@@ -5683,11 +5684,11 @@ router.put('/hijos/:hijoId/datos', uploadAlumnoHijo.single('foto'), async (req, 
     }
 
     const alumnoData = alumno[0];
-    let fotoPath = alumnoData.foto;
+    let fotoPath = fotoParaGuardar(alumnoData.foto, 'alumno', alumnoData.sexo);
 
     // Si se subió una nueva foto
     if (req.file) {
-      if (alumnoData.foto && alumnoData.foto !== '') {
+      if (alumnoData.foto && alumnoData.foto !== '' && !esArchivoPerfilDefecto(alumnoData.foto)) {
         const oldFotoPath = `${require('../utils/staticStorage').staticFsSubdir('Image', 'Fotos')}/${path.basename(alumnoData.foto)}`;
         if (fs.existsSync(oldFotoPath)) {
           fs.unlinkSync(oldFotoPath);

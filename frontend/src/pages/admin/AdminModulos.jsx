@@ -1,3 +1,4 @@
+import BannerWidgetsOutlined from '@mui/icons-material/WidgetsOutlined';
 import React, { useMemo, useState } from 'react';
 import api from '../../services/api';
 import { useModulos } from '../../context/ModulosContext';
@@ -59,7 +60,12 @@ export default function AdminModulos() {
   return (
     <div className="modulos-page">
       <header className="modulos-hero">
-        <div className="modulos-hero-icon" aria-hidden>▦</div>
+        <div className="modulos-hero-icon sms-banner-icon-host" aria-hidden>
+          <span className="sms-banner-icon" aria-hidden="true"><BannerWidgetsOutlined /></span>
+          <span className="sms-banner-icon-legacy">
+            ▦
+          </span>
+        </div>
         <div className="modulos-hero-text">
           <h1>Módulos del sistema</h1>
           <p>Enciende o apaga lo que ve cada cargo. Si no tocas nada, el colegio sigue igual.</p>

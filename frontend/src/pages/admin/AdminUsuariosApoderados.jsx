@@ -1,3 +1,4 @@
+import BannerFamilyRestroomOutlined from '@mui/icons-material/FamilyRestroomOutlined';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useSearchParams } from 'react-router-dom';
@@ -9,6 +10,7 @@ import { fotoUsuarioAdmin } from '../../utils/adminUsuariosFoto';
 import AdminUsuariosFotoLightbox from '../../components/admin/AdminUsuariosFotoLightbox';
 import AdminMensajeQuillEditor from '../../components/admin/AdminMensajeQuillEditor';
 import { mensajeHtmlTieneContenido } from '../../utils/mensajesHtml';
+import CarnetQrPersonalModal from '../../components/admin/CarnetQrPersonalModal';
 import './AdminUsuarios.css';
 import './AdminUsuariosEquipoCards.css';
 
@@ -78,6 +80,7 @@ export default function AdminUsuariosApoderados() {
   const [openMenu, setOpenMenu] = useState(null);
   const [menuCoords, setMenuCoords] = useState({ top: 0, left: 0 });
   const [menuRow, setMenuRow] = useState(null);
+  const [modalCarnet, setModalCarnet] = useState(null);
   const [menuAnchorRect, setMenuAnchorRect] = useState(null);
   const menuPortalRef = useRef(null);
 
@@ -620,8 +623,11 @@ export default function AdminUsuariosApoderados() {
   return (
     <div className="admin-usu-wrap" onClick={cerrarMenus}>
       <div className="admin-usu-header">
-        <div className="admin-usu-header-icon" aria-hidden="true">
-          👨‍👩‍👧
+        <div className="admin-usu-header-icon sms-banner-icon-host" aria-hidden="true">
+          <span className="sms-banner-icon" aria-hidden="true"><BannerFamilyRestroomOutlined /></span>
+          <span className="sms-banner-icon-legacy">
+            👨‍👩‍👧
+          </span>
         </div>
         <div className="admin-usu-header-text">
           <h1>Apoderados</h1>
@@ -770,6 +776,15 @@ export default function AdminUsuariosApoderados() {
         </div>
       )}
 
+      {modalCarnet && (
+        <CarnetQrPersonalModal
+          key={modalCarnet.id}
+          persona={modalCarnet}
+          perfil="apoderado"
+          onClose={() => setModalCarnet(null)}
+        />
+      )}
+
       {openMenu && menuRow && createPortal(
         <div
           ref={menuPortalRef}
@@ -779,6 +794,9 @@ export default function AdminUsuariosApoderados() {
         >
           <button type="button" onClick={() => { verInfo(menuRow); cerrarMenus(); }}>
             ℹ️ Ver Información
+          </button>
+          <button type="button" onClick={() => { setModalCarnet(menuRow); cerrarMenus(); }}>
+            📱 Carnet QR
           </button>
           <button type="button" onClick={() => { abrirModalMensaje(menuRow); cerrarMenus(); }}>
             ✉️ Enviar Mensaje
