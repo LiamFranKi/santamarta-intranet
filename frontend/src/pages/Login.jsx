@@ -20,7 +20,6 @@ function Login() {
     setNight(nextNight);
     localStorage.setItem('santa-login-theme', nextNight ? 'night' : 'day');
   };
-  const [loadedDayBackground, setLoadedDayBackground] = useState('');
   const [failedLogoUrl, setFailedLogoUrl] = useState('');
   const [usuario, setUsuario] = useState('');
   const [password, setPassword] = useState('');
@@ -72,18 +71,6 @@ function Login() {
     if (raw.startsWith('http://') || raw.startsWith('https://')) return raw;
     return `${apiBaseUrl}${raw.startsWith('/') ? raw : `/${raw}`}`;
   }, [apiBaseUrl, loginFondo, loginFondoModo]);
-
-  useEffect(() => {
-    if (plantilla !== 'actual' || !fondoUrl) return undefined;
-
-    const image = new Image();
-    image.onload = () => setLoadedDayBackground(fondoUrl);
-    image.src = fondoUrl;
-
-    return () => {
-      image.onload = null;
-    };
-  }, [fondoUrl, plantilla]);
 
   const logoUrl = useMemo(() => {
     if (logoDesdeConfig && logo) {
@@ -190,7 +177,6 @@ function Login() {
       <main
         className="santa-login"
         data-theme={night ? 'night' : 'day'}
-        style={!night && fondoUrl && loadedDayBackground === fondoUrl ? { '--santa-campus': `url("${fondoUrl}")` } : undefined}
       >
         <div className="santa-login__layout">
           <button
