@@ -511,29 +511,6 @@
 .sms-mobile-identity { display: none; }
 @media (max-width: 767px) {
   .sms-academic-summary { row-gap: 6px; }
-  .sms-academic-summary > .sms-academic-item { grid-row: 2; }
-  .sms-mobile-identity {
-    display: flex;
-    grid-column: 2;
-    grid-row: 1;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    color: var(--sms-text);
-    font-size: .79rem;
-    font-weight: 800;
-  }
-  .sms-mobile-identity img {
-    width: 21px;
-    height: 21px;
-    object-fit: contain;
-  }
-  .sms-mobile-logo--white { display: none; }
-}
-
-@media (max-width: 767px) and (display-mode: browser) {
-  .sms-mobile-identity { display: none; }
-  .sms-academic-summary > .sms-academic-item { grid-row: auto; }
 }
 
 .sms-widgets > .sms-calendar { --sms-widget-tint: #e9f2ff; --sms-widget-night: #283b58; }
