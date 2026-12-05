@@ -1,3 +1,11 @@
+:is(.sms-admin-shell, body:has(.sms-admin-shell)) {
+  --sms-sidebar: linear-gradient(165deg, #28674e, #20533f);
+}
+
+:is(.sms-admin-shell[data-sms-theme='night'], body:has(.sms-admin-shell[data-sms-theme='night'])) {
+  --sms-sidebar: linear-gradient(165deg, #1a4e86, #123864);
+}
+
 .sms-admin-shell {
   --sms-navy: #0b1e4d;
   --sms-royal: #0d6efd;
@@ -7,8 +15,7 @@
   --sms-bg: #f4f8ff;
   --sms-navbar: #d8efdf;
   --sms-navbar-line: #b5d8c1;
-  --sms-navbar-control: linear-gradient(145deg, #1262cd, #0846a4);
-  --sms-sidebar: linear-gradient(165deg, #28674e, #20533f);
+  --sms-navbar-control: var(--sms-sidebar);
   --sms-sidebar-active: #1d4f3b;
   --sms-sidebar-accent: #ade6bb;
   --sms-sidebar-line: #31745a;
@@ -28,8 +35,6 @@
 .sms-admin-shell[data-sms-theme='night'] {
   --sms-navbar: #d7ebfb;
   --sms-navbar-line: #b9d4ee;
-  --sms-navbar-control: linear-gradient(145deg, #23835c, #14583d);
-  --sms-sidebar: linear-gradient(165deg, #1a4e86, #123864);
   --sms-sidebar-active: #0e2f56;
   --sms-sidebar-accent: #c5ddf8;
   --sms-sidebar-line: #24598a;

@@ -1,3 +1,4 @@
+import { AssignmentOutlined, CalendarMonthOutlined, MailOutline, MenuBookOutlined, SchoolOutlined } from '@mui/icons-material';
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate, useLocation } from 'react-router-dom';
@@ -499,17 +500,6 @@ function AlumnoDashboard() {
     }
   };
 
-  // Colores pasteles distintos para cada card del dashboard
-  const coloresPastelesDashboard = [
-    'linear-gradient(135deg, #ffe0f0 0%, #ffcce5 100%)', // Rosa pastel
-    'linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%)', // Cyan pastel
-    'linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%)', // Verde pastel
-    'linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%)', // Naranja pastel
-    'linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%)', // Púrpura pastel
-    'linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%)', // Azul pastel
-    'linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%)', // Rosa claro pastel
-  ];
-
   const anioLectivo = matricula?.anio_lectivo ?? new Date().getFullYear();
   const textoUbicacionGrado =
     matricula &&
@@ -752,44 +742,23 @@ function AlumnoDashboard() {
 
         <EleccionesCampanaBanner />
 
-        {/* Tarjetas de estadísticas - 4 columnas */}
-        <div className="stats-grid-4">
-          <div className="stat-card mundo-card" onClick={abrirModalCursos} style={{ cursor: 'pointer', background: coloresPastelesDashboard[0] }}>
-            <div className="stat-icon">📚</div>
-            <div className="stat-content">
-              <div className="stat-number">{estadisticas?.cursosAsignados || 0}</div>
-              <div className="stat-label">Mis Cursos</div>
-            </div>
-          </div>
-
-          <div className="stat-card mundo-card" onClick={abrirModalDocentes} style={{ cursor: 'pointer', background: coloresPastelesDashboard[1] }}>
-            <div className="stat-icon">👨‍🏫</div>
-            <div className="stat-content">
-              <div className="stat-number">{estadisticas?.totalDocentes || 0}</div>
-              <div className="stat-label">Total Docentes</div>
-            </div>
-          </div>
-
-          <div className="stat-card mundo-card" onClick={abrirModalMatriculas} style={{ cursor: 'pointer', background: coloresPastelesDashboard[2] }}>
-            <div className="stat-icon">📋</div>
-            <div className="stat-content">
-              <div className="stat-number">{estadisticas?.totalMatriculas || 0}</div>
-              <div className="stat-label">Total Matrículas</div>
-            </div>
-          </div>
-
-          <div className="stat-card mundo-card" onClick={irAMensajes} style={{ cursor: 'pointer', background: coloresPastelesDashboard[3] }}>
-            <div className="stat-icon">✉️</div>
-            <div className="stat-content">
-              <div className="stat-number">{estadisticas?.mensajesNoLeidos || 0}</div>
-              <div className="stat-label">Mensajes No Leídos</div>
-            </div>
-          </div>
-        </div>
+        <section className="sms-profile-metricas sms-profile-metricas--four" aria-label="Resumen del alumno">
+          {[
+            { label: 'Mis cursos', value: estadisticas?.cursosAsignados, icon: MenuBookOutlined, tone: 'blue', action: abrirModalCursos },
+            { label: 'Total docentes', value: estadisticas?.totalDocentes, icon: SchoolOutlined, tone: 'violet', action: abrirModalDocentes },
+            { label: 'Total matrículas', value: estadisticas?.totalMatriculas, icon: AssignmentOutlined, tone: 'green', action: abrirModalMatriculas },
+            { label: 'Mensajes no leídos', value: estadisticas?.mensajesNoLeidos, icon: MailOutline, tone: 'red', action: irAMensajes },
+          ].map(({ label, value, icon: Icon, tone, action }) => (
+            <button key={label} type="button" className={'sms-profile-metrica sms-tone-' + tone} onClick={action}>
+              <span className="sms-profile-metrica-label"><span aria-hidden="true"><Icon /></span>{label}</span>
+              <strong>{value ?? 0}</strong>
+            </button>
+          ))}
+        </section>
 
         {/* Próximos Eventos */}
         <div className="dashboard-section">
-          <h2 className="section-title">📅 Próximos Eventos</h2>
+          <h2 className="section-title"><CalendarMonthOutlined aria-hidden="true" /> Próximos eventos</h2>
           {todosEventos.length > 0 ? (
             <>
               <div className="eventos-grid">

@@ -1,3 +1,4 @@
+import AlumnoBannerHowToVoteOutlined from '@mui/icons-material/HowToVoteOutlined';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { CircularProgress } from '@mui/material';
@@ -86,7 +87,7 @@ export default function AlumnoEleccionProceso() {
       </div>
 
       <header className="elcc-alum-hero elcc-alum-hero--pastel">
-        <h1>{proceso.titulo}</h1>
+        <h1 className="sms-personal-banner-title"><span className="sms-personal-banner-icon" aria-hidden="true"><AlumnoBannerHowToVoteOutlined /></span><span>{proceso.titulo}</span></h1>
         {proceso.descripcion && <p>{proceso.descripcion}</p>}
         {!puede_participar && (
           <p style={{ opacity: 0.95 }}>Información de campaña visible para toda la comunidad. Para votar: {motivo_bloqueo}</p>

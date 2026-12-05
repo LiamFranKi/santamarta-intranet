@@ -1,3 +1,4 @@
+import PersonalBannerPsychologyOutlined from '@mui/icons-material/PsychologyOutlined';
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import DashboardLayout from '../components/DashboardLayout';
@@ -161,7 +162,7 @@ export default function DocentePsicologiaDerivar() {
     <DashboardLayout>
       <div className="psi-doc-page" style={{ maxWidth: 720 }}>
         <div className="psi-doc-hero">
-          <h1>{titulo}</h1>
+          <h1 className="sms-personal-banner-title"><span className="sms-personal-banner-icon" aria-hidden="true"><PersonalBannerPsychologyOutlined /></span><span>{titulo}</span></h1>
           <p>
             Esta ficha llegará al equipo de psicología / administración con su nombre como docente referente. Sea objetivo en la descripción
             del caso.

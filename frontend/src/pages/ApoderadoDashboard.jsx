@@ -1,3 +1,4 @@
+import { AssignmentOutlined, CalendarMonthOutlined, FamilyRestroomOutlined, MailOutline, MenuBookOutlined } from '@mui/icons-material';
 import React, { useState, useEffect, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate, useLocation } from 'react-router-dom';
@@ -278,60 +279,32 @@ function ApoderadoDashboard() {
     navigate('/apoderado/hijos');
   };
 
-  // Colores pasteles distintos para cada card del dashboard
-  const coloresPastelesDashboard = [
-    'linear-gradient(135deg, #ffe0f0 0%, #ffcce5 100%)', // Rosa pastel
-    'linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%)', // Cyan pastel
-    'linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%)', // Verde pastel
-    'linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%)', // Naranja pastel
-    'linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%)', // Púrpura pastel
-    'linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%)', // Azul pastel
-    'linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%)', // Rosa claro pastel
-  ];
-
   return (
     <DashboardLayout>
       <div className="alumno-dashboard">
         <EleccionesCampanaBanner />
 
-        {/* Tarjetas de estadísticas */}
-        <div className="stats-grid-4">
-          <div className="stat-card mundo-card" onClick={irAHijos} style={{ cursor: 'pointer', background: coloresPastelesDashboard[0] }}>
-            <div className="stat-icon">👨‍👩‍👧‍👦</div>
-            <div className="stat-content">
-              <div className="stat-number">{estadisticas?.totalHijos || 0}</div>
-              <div className="stat-label">Estudiantes a Cargo</div>
-            </div>
-          </div>
-
-          <div className="stat-card mundo-card" style={{ background: coloresPastelesDashboard[1] }}>
-            <div className="stat-icon">📚</div>
-            <div className="stat-content">
-              <div className="stat-number">{estadisticas?.totalCursos || 0}</div>
-              <div className="stat-label">Total Cursos</div>
-            </div>
-          </div>
-
-          <div className="stat-card mundo-card" style={{ background: coloresPastelesDashboard[2] }}>
-            <div className="stat-icon">📋</div>
-            <div className="stat-content">
-              <div className="stat-number">{estadisticas?.totalMatriculas || 0}</div>
-              <div className="stat-label">Total Matrículas</div>
-            </div>
-          </div>
-
-          <div className="stat-card mundo-card" onClick={irAMensajes} style={{ cursor: 'pointer', background: coloresPastelesDashboard[3] }}>
-            <div className="stat-icon">✉️</div>
-            <div className="stat-content">
-              <div className="stat-number">{estadisticas?.mensajesNoLeidos || 0}</div>
-              <div className="stat-label">Mensajes No Leídos</div>
-            </div>
-          </div>
-        </div>
+        <section className="sms-profile-metricas sms-profile-metricas--four" aria-label="Resumen familiar">
+          {[
+            { label: 'Hijos a cargo', value: estadisticas?.totalHijos, icon: FamilyRestroomOutlined, tone: 'violet', action: irAHijos },
+            { label: 'Total cursos', value: estadisticas?.totalCursos, icon: MenuBookOutlined, tone: 'blue' },
+            { label: 'Total matrículas', value: estadisticas?.totalMatriculas, icon: AssignmentOutlined, tone: 'green' },
+            { label: 'Mensajes no leídos', value: estadisticas?.mensajesNoLeidos, icon: MailOutline, tone: 'red', action: irAMensajes },
+          ].map(({ label, value, icon: Icon, tone, action }) => {
+            const clase = 'sms-profile-metrica sms-tone-' + tone;
+            const contenido = <>
+              <span className="sms-profile-metrica-label"><span aria-hidden="true"><Icon /></span>{label}</span>
+              <strong>{value ?? 0}</strong>
+            </>;
+            return action
+              ? <button key={label} type="button" className={clase} onClick={action}>{contenido}</button>
+              : <article key={label} className={clase}>{contenido}</article>;
+          })}
+        </section>
 
         {/* Próximos Eventos */}
         <div className="dashboard-section">
-          <h2 className="section-title">📅 Próximos Eventos</h2>
+          <h2 className="section-title"><CalendarMonthOutlined aria-hidden="true" /> Próximos eventos</h2>
           {todosEventos.length > 0 ? (
             <>
               <div className="eventos-grid">

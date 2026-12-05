@@ -1,3 +1,4 @@
+import PersonalBannerCampaignOutlined from '@mui/icons-material/CampaignOutlined';
 import React, { useState, useEffect } from 'react';
 import DashboardLayout from '../components/DashboardLayout';
 import api from '../services/api';
@@ -272,7 +273,7 @@ function DocenteComunicados() {
     <DashboardLayout>
       <div className="docente-comunicados">
         <div className="page-header">
-          <h1>Comunicados</h1>
+          <h1 className="sms-personal-banner-title"><span className="sms-personal-banner-icon" aria-hidden="true"><PersonalBannerCampaignOutlined /></span><span>Comunicados</span></h1>
           <p>Comunicados y anuncios oficiales del colegio</p>
         </div>
 

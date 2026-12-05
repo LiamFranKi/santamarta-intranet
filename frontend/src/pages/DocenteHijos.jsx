@@ -1,3 +1,5 @@
+import PersonalBannerMenuBookOutlined from '@mui/icons-material/MenuBookOutlined';
+import PersonalBannerFamilyRestroomOutlined from '@mui/icons-material/FamilyRestroomOutlined';
 import React, { useState, useEffect, useRef } from 'react';
 import { getPublicStaticBaseUrl, urlDeEsteColegio } from '../utils/staticUrl';
 import { createPortal } from 'react-dom';
@@ -3402,7 +3404,7 @@ function DocenteHijos() {
           <div className="page-header">
             <div className="header-content">
               <div>
-                <h1>📚 Cursos Asignados</h1>
+                <h1 className="sms-personal-banner-title"><span className="sms-personal-banner-icon" aria-hidden="true"><PersonalBannerMenuBookOutlined /></span><span>Cursos Asignados</span></h1>
                 <p>Cursos de {hijoSeleccionado?.nombres} {hijoSeleccionado?.apellido_paterno}</p>
               </div>
               <button 
@@ -3529,7 +3531,7 @@ function DocenteHijos() {
     <DashboardLayout>
       <div className="docente-hijos">
         <div className="page-header">
-          <h1>👨‍👩‍👧‍👦 Estudiantes a Cargo</h1>
+          <h1 className="sms-personal-banner-title"><span className="sms-personal-banner-icon" aria-hidden="true"><PersonalBannerFamilyRestroomOutlined /></span><span>Estudiantes a Cargo</span></h1>
           <p>Gestiona la información de tus hijos estudiantes</p>
         </div>
 

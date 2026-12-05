@@ -1,3 +1,4 @@
+import AlumnoBannerHowToVoteOutlined from '@mui/icons-material/HowToVoteOutlined';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CircularProgress } from '@mui/material';
@@ -67,7 +68,7 @@ export default function AlumnoElecciones() {
   const inner = (
     <div className="elcc-alum-hub elcc-alum-hub--flush">
       <header className="elcc-alum-hero elcc-alum-hero--pastel">
-        <h1>{isCampana ? 'Jornada electoral' : 'Elecciones en el colegio'}</h1>
+        <h1 className="sms-personal-banner-title"><span className="sms-personal-banner-icon" aria-hidden="true"><AlumnoBannerHowToVoteOutlined /></span><span>{isCampana ? 'Jornada electoral' : 'Elecciones en el colegio'}</span></h1>
         <p>
           {isCampana
             ? 'Revisa las listas y propuestas. El botón de votación solo se habilita si estás convocado y dentro del horario.'

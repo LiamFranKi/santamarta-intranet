@@ -35,3 +35,7 @@
   border-radius: 12px;
   box-shadow: 0 6px 20px rgb(17 52 96 / 15%);
 }
+
+.alumno-qr-carnet + .alumno-qr-carnet {
+  margin-top: 12px;
+}

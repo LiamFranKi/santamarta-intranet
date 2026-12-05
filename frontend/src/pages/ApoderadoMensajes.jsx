@@ -1,3 +1,4 @@
+import ApodBannerMailOutline from '@mui/icons-material/MailOutline';
 import React, { useState, useEffect, useCallback } from 'react';
 import { getPublicStaticBaseUrl, urlDeEsteColegio } from '../utils/staticUrl';
 import { createPortal } from 'react-dom';
@@ -742,11 +743,8 @@ function ApoderadoMensajes() {
     <DashboardLayout>
       <div className="alumno-mensajes docente-mensajes">
         <header className="msg-hero">
-          <div className="msg-hero-icon" aria-hidden="true">
-            ✉
-          </div>
           <div className="msg-hero-text">
-            <h1>Mensajes</h1>
+            <h1 className="sms-personal-banner-title"><span className="sms-personal-banner-icon" aria-hidden="true"><ApodBannerMailOutline /></span><span>Mensajes</span></h1>
             <p>
               Bandeja interna del colegio: lee, responde y envía mensajes con adjuntos. Los no leídos se
               destacan en la lista.

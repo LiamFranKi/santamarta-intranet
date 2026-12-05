@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
+import './styles/santa-mobile-actions.css';
 
 // Suprimir advertencia de findDOMNode de ReactQuill (problema conocido de la librería)
 // Esta advertencia no afecta la funcionalidad y será resuelta en futuras versiones de ReactQuill

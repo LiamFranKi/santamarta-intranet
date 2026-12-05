@@ -1,3 +1,4 @@
+import AlumnoBannerCalendarMonthOutlined from '@mui/icons-material/CalendarMonthOutlined';
 import React, { useState, useEffect, useMemo } from 'react';
 import DashboardLayout from '../components/DashboardLayout';
 import api from '../services/api';
@@ -584,7 +585,7 @@ function AlumnoHorario() {
         <div className="page-header">
           <div className="header-content">
             <div>
-              <h1>📅 Mi Horario</h1>
+              <h1 className="sms-personal-banner-title"><span className="sms-personal-banner-icon" aria-hidden="true"><AlumnoBannerCalendarMonthOutlined /></span><span>Mi Horario</span></h1>
               <p>Horario de clases del año académico actual</p>
             </div>
             {horario && horario.length > 0 && (

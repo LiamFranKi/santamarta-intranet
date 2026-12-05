@@ -1,3 +1,4 @@
+import PersonalBannerFactCheckOutlined from '@mui/icons-material/FactCheckOutlined';
 import React, { useEffect, useMemo, useState } from 'react';
 import DashboardLayout from '../components/DashboardLayout';
 import api from '../services/api';
@@ -97,7 +98,7 @@ export default function DocenteCneb() {
               <span className="cneb-badge">Docente</span>
               <span>Solo sus aulas</span>
             </div>
-            <h1>Evaluación CNEB</h1>
+            <h1 className="sms-personal-banner-title"><span className="sms-personal-banner-icon" aria-hidden="true"><PersonalBannerFactCheckOutlined /></span><span>Evaluación CNEB</span></h1>
             <p>
               Arme la sesión (inicio, desarrollo y cierre), marque el cotejo y registre la conclusión
               descriptiva AD/A/B/C. No cambia las notas 0–20 ni la libreta vigente.

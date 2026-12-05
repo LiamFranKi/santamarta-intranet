@@ -1,3 +1,4 @@
+import AlumnoBannerMenuBookOutlined from '@mui/icons-material/MenuBookOutlined';
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
@@ -579,7 +580,7 @@ function AlumnoCursos() {
     <DashboardLayout>
       <div className="alumno-cursos">
         <div className="page-header">
-          <h1>📚 Mis Cursos</h1>
+          <h1 className="sms-personal-banner-title"><span className="sms-personal-banner-icon" aria-hidden="true"><AlumnoBannerMenuBookOutlined /></span><span>Mis Cursos</span></h1>
           <p>Gestiona tus cursos y accede al aula virtual</p>
         </div>
 

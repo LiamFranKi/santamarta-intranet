@@ -1132,3 +1132,25 @@
   padding-top: 0.25rem;
 }
 
+
+.docente-dashboard-premium {
+  max-width: 1680px;
+  padding: clamp(12px, 2vw, 28px);
+  color: var(--personal-text, #0b1e4d);
+}
+
+.docente-dashboard-premium .dashboard-section {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--personal-card-line, #d7e5fa);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 5px 16px rgb(16 47 86 / 8%);
+}
+
+.docente-dashboard-premium .section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.05rem;
+}

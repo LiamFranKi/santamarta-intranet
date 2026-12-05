@@ -1,3 +1,4 @@
+import PersonalBannerAssignmentOutlined from '@mui/icons-material/AssignmentOutlined';
 import React, { useEffect, useState, useCallback } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Alert, Box, Button, CircularProgress, Stack, TextField, Typography } from '@mui/material';
@@ -164,7 +165,7 @@ export default function DocentePsicologiaPiarDetalle() {
     <DashboardLayout>
       <div className="psi-doc-page" style={{ maxWidth: 860 }}>
         <div className="psi-doc-hero" style={{ textAlign: 'left' }}>
-          <h1>PIAR · plan y aula</h1>
+          <h1 className="sms-personal-banner-title"><span className="sms-personal-banner-icon" aria-hidden="true"><PersonalBannerAssignmentOutlined /></span><span>PIAR · plan y aula</span></h1>
           <p style={{ margin: 0 }}>
             <strong>{piar.alumno_nombre || 'Alumno'}</strong> — Año {piar.anio} · Versión {piar.numero_version} ·{' '}
             {PIAR_ESTADO_LABEL[piar.estado] || piar.estado}

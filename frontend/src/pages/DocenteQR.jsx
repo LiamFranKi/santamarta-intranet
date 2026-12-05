@@ -1,3 +1,4 @@
+import PersonalBannerBadgeOutlined from '@mui/icons-material/BadgeOutlined';
 import React, { useEffect, useState } from 'react';
 import DashboardLayout from '../components/DashboardLayout';
 import { useAuth } from '../context/AuthContext';
@@ -54,7 +55,7 @@ function DocenteQR() {
     <DashboardLayout>
       <div className="docente-qr">
         <div className="page-header">
-          <h1>Carnet QR</h1>
+          <h1 className="sms-personal-banner-title"><span className="sms-personal-banner-icon" aria-hidden="true"><PersonalBannerBadgeOutlined /></span><span>Carnet QR</span></h1>
           <p>Carné de personal para registrar la asistencia. Imprime el PDF al 100 %.</p>
         </div>
         {error && <p className="mi-qr-estado" role="alert">{error}</p>}

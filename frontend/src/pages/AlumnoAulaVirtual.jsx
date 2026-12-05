@@ -1,3 +1,4 @@
+import AlumnoBannerSchoolOutlined from '@mui/icons-material/SchoolOutlined';
 import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate, useSearchParams, useLocation } from 'react-router-dom';
 import { createPortal } from 'react-dom';
@@ -969,7 +970,7 @@ function AlumnoAulaVirtual({ cursoId: cursoIdProp, isApoderado = false, hijoId =
           }}>
             {modoSoloLectura && hijoId ? '← Volver' : '← Volver a Cursos'}
           </button>
-          <h1>🎓 Aula Virtual {modoSoloLectura && <span style={{ fontSize: '0.7em', color: '#6b7280', fontWeight: 'normal' }}>(Solo Lectura)</span>}</h1>
+          <h1 className="sms-personal-banner-title"><span className="sms-personal-banner-icon" aria-hidden="true"><AlumnoBannerSchoolOutlined /></span><span>Aula Virtual {modoSoloLectura && <span style={{ fontSize: '0.7em', color: '#6b7280', fontWeight: 'normal' }}>(Solo Lectura)</span>}</span></h1>
           <p>{curso?.curso_nombre || 'Curso'} - {curso?.docente_nombre || 'Docente'}</p>
           {modoSoloLectura && (
             <div style={{

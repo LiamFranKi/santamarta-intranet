@@ -1,3 +1,4 @@
+import PersonalBannerPsychologyOutlined from '@mui/icons-material/PsychologyOutlined';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Box, CircularProgress } from '@mui/material';
@@ -161,7 +162,7 @@ export default function DocentePsicologiaHub() {
       <div className="psi-doc-page">
         <div className="psi-doc-hero psi-doc-hero--hub">
           <p className="psi-doc-hero__kicker">Aula inclusiva</p>
-          <h1>Psicología</h1>
+          <h1 className="sms-personal-banner-title"><span className="sms-personal-banner-icon" aria-hidden="true"><PersonalBannerPsychologyOutlined /></span><span>Psicología</span></h1>
           <p>
             PIAR y derivaciones de los estudiantes de <strong>sus grupos o tutorías</strong>. El plan de apoyos y el
             aviso a psicología viven aquí, en la misma pantalla.

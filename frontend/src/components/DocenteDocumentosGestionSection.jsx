@@ -14,6 +14,7 @@ export default function DocenteDocumentosGestionSection({
   maxPorCategoria,
   verMasTo,
   heroTitle = 'Herramientas',
+  heroIcon = '📑',
   heroSubtitle = 'Documentos institucionales disponibles para tu perfil. Abre cada PDF en una nueva pestaña.',
 }) {
   const grupos = useMemo(() => {
@@ -36,7 +37,7 @@ export default function DocenteDocumentosGestionSection({
       <div className="docs-gestion-hero mundo-card">
         <div className="docs-gestion-hero-inner">
           <div className="docs-gestion-hero-icon" aria-hidden="true">
-            📑
+            {heroIcon}
           </div>
           <div className="docs-gestion-hero-text">
             <h2 className="section-title docs-gestion-hero-title">{heroTitle}</h2>

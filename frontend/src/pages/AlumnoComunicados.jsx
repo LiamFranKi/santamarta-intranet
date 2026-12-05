@@ -1,3 +1,4 @@
+import AlumnoBannerCampaignOutlined from '@mui/icons-material/CampaignOutlined';
 import React, { useState, useEffect } from 'react';
 import DashboardLayout from '../components/DashboardLayout';
 import api from '../services/api';
@@ -266,7 +267,7 @@ function AlumnoComunicados() {
     <DashboardLayout>
       <div className="docente-comunicados">
         <div className="page-header">
-          <h1>Comunicados</h1>
+          <h1 className="sms-personal-banner-title"><span className="sms-personal-banner-icon" aria-hidden="true"><AlumnoBannerCampaignOutlined /></span><span>Comunicados</span></h1>
           <p>Comunicados y anuncios oficiales del colegio.</p>
           <p className="page-header-lectura">
             Solo lectura: puedes ver el contenido y archivos adjuntos; no puedes crear ni modificar comunicados.

@@ -1,3 +1,5 @@
+import AlumnoBannerFactCheckOutlined from '@mui/icons-material/FactCheckOutlined';
+import AlumnoBannerHowToVoteOutlined from '@mui/icons-material/HowToVoteOutlined';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { CircularProgress } from '@mui/material';
@@ -87,7 +89,7 @@ export default function AlumnoEleccionVotar() {
   if (urna.ya_voto) {
     const wrap = (
       <div className="elcc-alum-hub" style={{ textAlign: 'center', paddingTop: '2rem' }}>
-        <h1>Voto registrado</h1>
+        <h1 className="sms-personal-banner-title"><span className="sms-personal-banner-icon" aria-hidden="true"><AlumnoBannerFactCheckOutlined /></span><span>Voto registrado</span></h1>
         <p className="elcc-alum-muted">Gracias por participar.</p>
         <button type="button" className="elcc-alum-btn elcc-alum-btn-primary" onClick={() => navigate(`${routeBase}/${pid}`)}>
           Volver
@@ -112,7 +114,7 @@ export default function AlumnoEleccionVotar() {
           ← Atrás
         </button>
         <header className="elcc-alum-hero" style={{ marginBottom: '1.75rem' }}>
-          <h1 style={{ margin: '0 0 0.5rem', fontSize: '1.5rem' }}>Urna: {urna.proceso.titulo}</h1>
+          <h1 style={{ margin: '0 0 0.5rem', fontSize: '1.5rem' }} className="sms-personal-banner-title"><span className="sms-personal-banner-icon" aria-hidden="true"><AlumnoBannerHowToVoteOutlined /></span><span>Urna: {urna.proceso.titulo}</span></h1>
           <p style={{ margin: 0 }}>
             Solo ves al candidato a alcalde y el logo de su lista. Toca una tarjeta para marcar tu voto. El botón «Ver plancha»
             muestra al equipo sin cambiar tu elección si ya marcaste otra antes.

@@ -29,7 +29,7 @@
   align-items: center;
   gap: 12px;
   padding: 14px;
-  background: linear-gradient(135deg, #174739, #245c49);
+  background: var(--birthday-header, linear-gradient(135deg, #174739, #245c49));
   color: #fff;
 }
 
@@ -407,15 +407,31 @@
   .birthday-widget-select { font-size: 16px; }
 }
 
-body:has(.sms-admin-shell[data-sms-theme='night']) .birthday-widget {
+body:has(.sms-admin-shell) .birthday-widget {
+  --birthday-header: var(--sms-sidebar);
+}
+
+body:has(.sms-profile-shell) .birthday-widget {
+  --birthday-header: var(--personal-menu);
+}
+
+body:has(:is(.sms-admin-shell, .sms-profile-shell)[data-sms-theme='night']) .birthday-widget {
   border: 2px solid #1a5694;
   box-shadow: 0 16px 44px rgb(16 46 86 / 28%);
 }
 
-body:has(.sms-admin-shell[data-sms-theme='night']) .birthday-widget-header {
-  background: linear-gradient(135deg, #102e56, #1a5694);
+body:has(:is(.sms-admin-shell, .sms-profile-shell)[data-sms-theme='night']) .birthday-widget-icon {
+  border-color: #1a5694;
 }
 
-body:has(.sms-admin-shell[data-sms-theme='night']) .birthday-widget-icon {
-  border-color: #1a5694;
+.sms-apoderado-shell .birthday-widget-icon {
+  border-color: var(--personal-line);
+  background: var(--personal-navbar);
+  box-shadow: 0 5px 16px rgb(38 24 65 / 22%);
+}
+
+@media (max-width: 600px) {
+  .sms-apoderado-shell .birthday-widget {
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  }
 }

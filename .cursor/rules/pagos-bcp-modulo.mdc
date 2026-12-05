@@ -1,12 +1,14 @@
 ---
-description: Módulo Pagos BCP (CREP/CDPG/Boletear/Historial) — análisis legacy y plan de migración a React/Node. Usar al implementar pagos con banco.
+description: Recaudación BCP por TXT (CREP/CDPG) ya implementada. Conservar el formato legado. Visión futura en docs/finanzas.
 globs: backend/**/*pagos*,frontend/**/*pagos*,frontend/**/*Pagos*
 alwaysApply: false
 ---
 
-# Módulo Pagos + BCP — contexto para migración
+# Módulo Pagos + BCP — formato vigente
 
-**Estado:** Análisis completo hecho (jun 2026). **Próximo paso:** implementar en React/Node replicando lógica legacy. **No inventar** formatos ni campos: misma BD MySQL.
+Antes de ampliar recaudación, pagos digitales o SUNAT, leer `docs/finanzas/ARQUITECTURA_FINANCIERA_MAESTRA.md`, `docs/finanzas/ROADMAP_FINANCIERO.md` y `docs/finanzas/DECISIONES_Y_PENDIENTES.md`.
+
+**Estado:** CREP, CDPG, historial y boleteo de impresiones ya están en React/Node sobre la misma BD. **No reimplementar** este flujo. **No cambiar** posiciones ni el identificador hasta contrastar un TXT oficial del banco. El boleteo actual registra impresiones; no emite ZIP ni llama a SUNAT.
 
 ## Menú legacy (referencia UI)
 
@@ -138,20 +140,22 @@ Totales: a pagar, pagado, adeuda, otros. Acciones: registrar, imprimir, boleta e
 - `impresiones`: boletas/notas por pago_id.
 - `colegios`: MESES, inicio_pensiones, total_pensiones, vencimientos, monto_adicional, pago_comedor.
 
-## Sistema nuevo — qué hay vs qué falta
+## Sistema nuevo — ya implementado
 
-**Ya existe (parcial):**
-- Página **Pagos escolares** con **3 tabs**: Buscar alumnos | Importar/Exportar BCP (incl. historial abajo) | Boletear (pendiente)
-- Tab BCP: `TabBcp.jsx` + API `/api/admin/pagos/bcp/*` (CREP, CDPG, Excel operación, historial paginado 10)
+No volver a construir este flujo. El orden de abajo era el plan de migración y ya quedó cubierto.
+
+- Página **Pagos escolares** con **3 tabs**: Buscar alumnos | Importar/Exportar BCP (incl. historial) | Boletear
+- Tab BCP: `TabBcp.jsx` + API `/api/admin/pagos/bcp/*` (CREP, CDPG, Excel operación, historial)
+- Boleteo: `TabBoletear.jsx` + `boletearPagos.js` (impresiones; sin ZIP y sin SUNAT)
 - Utils: `bcpFormat.js`, `bcpColegioConfig.js`, `bcpCrepExport.js`, `bcpCdpgImport.js`
 
-## Orden sugerido de implementación
+## Orden en que se migró (cerrado)
 
 1. Utils CREP (export) + endpoint descarga.
 2. Utils CDPG (import) + historial + manejo errores -2.
 3. UI Importar/Exportar BCP.
 4. Historial + imprimir lote.
-5. Boletear (grupo/todos/moras) + integración impresiones existente.
+5. Boletear (grupo/todos/moras) + impresiones.
 
 ## Archivos legacy fuente de verdad
 

@@ -1,3 +1,4 @@
+import PersonalBannerSchoolOutlined from '@mui/icons-material/SchoolOutlined';
 import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
@@ -3955,14 +3956,14 @@ function DocenteAulaVirtual({ tutorGrupoId = null, cursoIdTutor = null } = {}) {
           >
             {soloLecturaTutor ? '← Volver' : '← Volver a Cursos'}
           </button>
-          <h1>
-            🎓 Aula Virtual
+          <h1 className="sms-personal-banner-title"><span className="sms-personal-banner-icon" aria-hidden="true"><PersonalBannerSchoolOutlined /></span><span>
+            Aula Virtual
             {soloLecturaTutor ? (
               <span style={{ fontSize: '0.55em', color: '#6b7280', fontWeight: 'normal', marginLeft: 10 }}>
                 (Tutor · solo lectura)
               </span>
             ) : null}
-          </h1>
+          </span></h1>
           {curso ? <p>{subtituloAulaVirtualCurso(curso)}</p> : null}
         </div>
 

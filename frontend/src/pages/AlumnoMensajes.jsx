@@ -1,3 +1,4 @@
+import AlumnoBannerMailOutline from '@mui/icons-material/MailOutline';
 import React, { useState, useEffect, useCallback } from 'react';
 import { getPublicStaticBaseUrl, urlDeEsteColegio } from '../utils/staticUrl';
 import { createPortal } from 'react-dom';
@@ -742,9 +743,7 @@ function AlumnoMensajes() {
     <DashboardLayout>
       <div className="alumno-mensajes docente-mensajes">
         <header className="msg-hero">
-          <div className="msg-hero-icon" aria-hidden="true">
-            ✉
-          </div>
+          <div className="msg-hero-icon" aria-hidden="true"><AlumnoBannerMailOutline /></div>
           <div className="msg-hero-text">
             <h1>Mensajes</h1>
             <p>

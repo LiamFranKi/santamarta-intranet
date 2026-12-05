@@ -1,0 +1,32 @@
+---
+description: Visión financiera Santa Marta. Antes de cambiar pagos, ventas, recaudación, facturación o deudas, leer docs/finanzas.
+alwaysApply: true
+---
+
+# Arquitectura financiera — Santa Marta
+
+Antes de modificar pagos, pensiones, ventas, caja, recaudación, facturación o el esquema de deudas, leer:
+
+- `docs/finanzas/ARQUITECTURA_FINANCIERA_MAESTRA.md`
+- `docs/finanzas/ROADMAP_FINANCIERO.md`
+- `docs/finanzas/DECISIONES_Y_PENDIENTES.md`
+- `.cursor/rules/pagos-bcp-modulo.mdc` si el cambio toca CREP, CDPG o boleteo
+
+## Vigente hoy
+
+- La deuda educativa vive en `pagos`, ligada a `matriculas`. No crear otro libro de deudas.
+- BCP opera por TXT (CREP/CDPG). Ese canal se conserva. No hay interconexión en línea.
+- `boletas` es venta comercial interna (productos, stock, caja). No es comprobante SUNAT.
+- `impresiones` y el PDF de pago no sustituyen una boleta electrónica válida.
+- El bloqueo por deuda solo evalúa pensiones. Una deuda comercial no debe impedir pagar una pensión.
+
+## Prohibido sin fase autorizada por el propietario
+
+- Integrar BCP en línea, pasarelas o SUNAT, ni simular esas conexiones como si fueran reales.
+- Credenciales, certificados, cobros reales o comprobantes reales. Nada de eso va al repositorio.
+- Guardar PAN, CVV, OTP o claves de pasarela. No fiarse de la respuesta del navegador.
+- Continuar la serie EB01 del portal SUNAT sin verificación contable.
+- Microservicios, colas externas o cambios de las pantallas ya aprobadas.
+- Migraciones o borrado de pagos confirmados solo por adelantar esta visión.
+
+Los tres motores futuros (recaudación, pagos digitales, SUNAT) comparten un núcleo. RUC, series, banco y pasarela salen de configuración. Santa Marta no se convierte ahora en plataforma multiempresa.

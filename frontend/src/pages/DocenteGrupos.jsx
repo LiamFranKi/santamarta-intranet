@@ -1,3 +1,4 @@
+import PersonalBannerGroupsOutlined from '@mui/icons-material/GroupsOutlined';
 import React, { useState, useEffect } from 'react';
 import { useGrupoReportesConducta } from '../components/grupoReportes/useGrupoReportesConducta';
 import { createPortal } from 'react-dom';
@@ -126,7 +127,7 @@ function DocenteGrupos() {
     <DashboardLayout>
       <div className="docente-grupos">
         <div className="page-header">
-          <h1>Grupos Asignados</h1>
+          <h1 className="sms-personal-banner-title"><span className="sms-personal-banner-icon" aria-hidden="true"><PersonalBannerGroupsOutlined /></span><span>Grupos Asignados</span></h1>
           <p className="page-subtitle">Lista de grupos a tu cargo en el año académico actual</p>
         </div>
 

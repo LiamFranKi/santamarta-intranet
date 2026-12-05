@@ -1,0 +1,581 @@
+/* Los perfiles comparten estructura y tamaños. Cada perfil puede definir su paleta diurna. */
+:is(.sms-profile-shell, body:has(.sms-profile-shell)) {
+  --personal-ink: #59410f;
+  --personal-menu: linear-gradient(155deg, #80601a, #624710);
+  --personal-menu-active: #4f390c;
+  --personal-navbar: #fff6db;
+  --personal-line: #e5d39d;
+  --personal-action: #795816;
+  --personal-hover: #624710;
+}
+
+:is(.sms-profile-shell[data-sms-theme='night'], body:has(.sms-profile-shell[data-sms-theme='night'])) {
+  --personal-ink: #12345a;
+  --personal-menu: linear-gradient(155deg, #1a4e86, #123864);
+  --personal-menu-active: #0e2f56;
+  --personal-navbar: #d7ebfb;
+  --personal-line: #b9d4ee;
+  --personal-action: #15518b;
+  --personal-hover: #123864;
+}
+
+.sms-profile-shell .dashboard-sidebar {
+  --sidebar-text: #fff;
+  --sidebar-text-muted: #fff;
+  background: var(--personal-menu);
+}
+
+.sms-profile-shell .dashboard-sidebar :is(.sidebar-link, .sidebar-sublink) {
+  color: #fff;
+}
+
+.sms-profile-shell .dashboard-sidebar :is(.sidebar-link, .sidebar-sublink).active {
+  background: var(--personal-menu-active);
+  border-inline-start-color: var(--personal-line);
+}
+
+.sms-profile-shell .dashboard-header {
+  background: var(--personal-navbar);
+  border-color: var(--personal-line);
+  color: var(--personal-ink);
+}
+
+.sms-profile-shell .dashboard-header :is(.user-name, .user-role, .header-menu-btn) {
+  color: var(--personal-ink);
+}
+
+.sms-profile-shell .header-actions .sms-header-control {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--personal-menu);
+  color: #fff;
+  cursor: pointer;
+}
+
+.sms-profile-shell .header-actions .sms-header-control:hover {
+  background: var(--personal-hover);
+}
+
+.sms-profile-shell .header-actions .sms-header-control svg {
+  width: 19px;
+  height: 19px;
+  color: #fff;
+}
+
+.sms-personal-banner-icon { display: none; }
+
+.sms-profile-shell .dashboard-main :is(
+  .page-header:has(h1), .perfil-hero, .aula-virtual-header, .msg-hero,
+  .psi-doc-hero, .cneb-hero, .sgoi-hero, .hex-exam-hero, .hex-exam-realizar-hero,
+  .docente-dashboard-header
+) {
+  background: var(--personal-menu);
+  border-color: var(--personal-line);
+  border-radius: 14px;
+  color: #fff;
+}
+
+.sms-profile-shell .dashboard-main .page-header:has(h1) {
+  padding: clamp(12px, 2vw, 24px);
+}
+
+.sms-profile-shell .dashboard-main :is(
+  .page-header:has(h1), .perfil-hero, .aula-virtual-header, .msg-hero,
+  .psi-doc-hero, .cneb-hero, .sgoi-hero, .hex-exam-hero, .hex-exam-realizar-hero,
+  .docente-dashboard-header
+) :is(h1, h2, p, .perfil-hero-kicker, .perfil-hero-sub) {
+  color: #fff !important;
+}
+
+.sms-profile-shell .perfil-hero-bg {
+  background: radial-gradient(ellipse at 80% 0%, rgb(255 255 255 / 16%), transparent 65%);
+}
+
+:is(.sms-profile-shell, body:has(.sms-profile-shell) :is(.MuiDialog-root, .swal2-popup, [role='dialog']))
+:is(.btn-primary, .btn-submit-card, .btn-save, .btn-add, .btn-change-password,
+  .btn-crear-actividad, .msg-btn-nuevo, .MuiButton-containedPrimary, .mi-qr-descargar, .alumno-qr-exportar, .alumno-dashboard-tutor__btn-msg,
+  .btn-action-primary, .btn-enviar, .btn-enviar-mensaje, .btn-nuevo-item,
+  .btn-registrar-incidencia, .btn-responder-mensaje,
+  [class^='btn-guardar'], [class*=' btn-guardar'], .carnet-per-btn-pri,
+  [class$='-btn-primary'], [class$='-btn--primary'], [class$='-btn-primario'],
+  .swal2-confirm
+):not(:disabled, [aria-disabled='true'], .Mui-disabled, [class*='danger'], [class*='delete'],
+  .swal2-popup:has(.swal2-warning, .swal2-error) .swal2-confirm) {
+  background: var(--personal-action) !important;
+  border-color: var(--personal-action) !important;
+  color: #fff !important;
+}
+
+:is(.sms-profile-shell, body:has(.sms-profile-shell)) :is(
+  .swal2-popup, .MuiDialog-paper, .carnet-per-dialog, [role='dialog']:not(.swal2-popup)
+) {
+  border-top: 3px solid var(--personal-action);
+}
+
+body:has(.sms-profile-shell) :is(.modal-header-qr, .mensaje-modal-header, .carnet-per-dialog-head) :is(h2, h3),
+.sms-profile-shell .dashboard-main :is(.section-title, .card-amarillo-title) {
+  color: var(--personal-ink);
+}
+
+@media (max-width: 767px) {
+  .sms-profile-shell .dashboard-header {
+    gap: 6px;
+    padding-inline: 10px;
+  }
+  .sms-profile-shell .header-left { min-width: 0; }
+  .sms-profile-shell .header-actions { flex-shrink: 0; gap: 4px; }
+  .sms-profile-shell .header-actions .sms-header-control {
+    flex-basis: 30px;
+    width: 30px;
+    height: 30px;
+  }
+  .sms-profile-shell .header-user {
+    gap: 6px;
+    min-width: 0;
+    padding-inline: 0;
+  }
+  .sms-profile-shell .header-user .user-avatar { width: 32px; height: 32px; }
+  .sms-profile-shell .header-user .user-info { display: flex; min-width: 0; }
+  .sms-profile-shell .header-user .user-name {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    font-size: .78rem;
+    white-space: normal;
+  }
+  .sms-profile-shell .header-user .user-role { font-size: .64rem; }
+}
+
+.sms-profile-shell {
+  --personal-surface: #fff;
+  --personal-page: #f4f8ff;
+  --personal-text: #0b1e4d;
+  --personal-card-line: #d7e5fa;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.sms-profile-shell .dashboard-main {
+  min-width: 0;
+  background: var(--personal-page);
+}
+
+.sms-profile-shell .sidebar-header {
+  position: relative;
+  justify-content: center;
+  border-bottom-color: var(--personal-line);
+}
+
+.sms-profile-shell .sidebar-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-block: 10px;
+}
+
+.sms-profile-shell .sidebar-logo-image {
+  display: block;
+  width: 68px;
+  height: 68px;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+}
+
+:is(.sms-admin-shell, .sms-profile-shell)[data-sms-theme] .sidebar-logo-image--blanco {
+  filter: drop-shadow(0 1px 3px rgb(255 255 255 / 20%));
+}
+
+:is(.sms-admin-shell, .sms-profile-shell)[data-sms-theme] .sidebar-logo-image--respaldo {
+  filter: grayscale(1) brightness(1.7) drop-shadow(0 1px 3px rgb(255 255 255 / 20%));
+}
+
+.sms-profile-shell .sidebar-icon:has(> svg) {
+  color: #fff;
+  filter: none;
+}
+
+.sms-profile-shell .sidebar-icon > svg {
+  width: 21px;
+  height: 21px;
+}
+
+.sms-profile-shell :is(.sidebar-link, .sidebar-sublink):focus-visible,
+.sms-profile-shell .sms-profile-metrica:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.sms-profile-shell .dashboard-sidebar-right > :is(.calendario-widget, .publicaciones-widget-sidebar) {
+  border: 1px solid var(--personal-card-line);
+  border-radius: 16px;
+  box-shadow: 0 5px 16px rgb(16 47 86 / 8%);
+}
+
+.sms-profile-shell .dashboard-sidebar-right .calendario-widget {
+  background: var(--personal-surface);
+  color: var(--personal-text);
+}
+
+.sms-profile-shell .dashboard-sidebar-right .calendario-widget .dia.hoy {
+  background: var(--personal-action);
+}
+
+@media (max-width: 767px) {
+  .sms-profile-shell:has(.sms-dock-docente, .sms-dock-alumno, .sms-dock-apoderado) .dashboard-main {
+    padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Cabeceras del personal. El tamaño del título acompaña al icono y al ancho disponible. */
+.sms-profile-shell .dashboard-main {
+  --personal-banner-icon-size: clamp(32px, 5vw, 44px);
+  --personal-banner-title-size: clamp(1.25rem, 2.3vw, 1.75rem);
+}
+
+.sms-profile-shell .dashboard-main :is(
+  .page-header:has(h1), .actividades-header, .aula-virtual-header, .msg-hero,
+  .psi-doc-hero, .cneb-hero, .sgoi-hero, .hex-exam-hero, .hex-exam-realizar-hero
+) {
+  min-width: 0;
+  padding: clamp(12px, 2vw, 24px);
+  background: var(--personal-menu);
+  border: 1px solid var(--personal-line);
+  border-radius: 14px;
+}
+
+.sms-profile-shell .dashboard-main :is(
+  .sms-personal-banner-title, .page-header h1, .aula-virtual-header h1,
+  .msg-hero h1, .psi-doc-hero h1, .cneb-hero h1, .perfil-hero h1,
+  .sgoi-hero h1, .hex-exam-hero h1, .hex-exam-realizar-hero h1
+) {
+  min-width: 0;
+  margin: 0;
+  font-size: var(--personal-banner-title-size) !important;
+  line-height: 1.16;
+  font-weight: 800;
+  color: #fff !important;
+  overflow-wrap: anywhere;
+}
+
+.sms-profile-shell .dashboard-main .sms-personal-banner-title {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.5vw, 13px);
+}
+
+.sms-profile-shell .sms-personal-banner-title > span:last-child {
+  min-width: 0;
+}
+
+.sms-profile-shell .dashboard-main :is(
+  .sms-personal-banner-icon, .msg-hero-icon, .perfil-hero > .sms-banner-icon--added,
+  .sms-banner-icon-host:has(> .sms-banner-icon)
+) {
+  display: inline-grid;
+  place-items: center;
+  width: var(--personal-banner-icon-size);
+  height: var(--personal-banner-icon-size);
+  flex: 0 0 var(--personal-banner-icon-size);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 18%);
+  color: #fff;
+}
+
+.sms-profile-shell .dashboard-main .sms-banner-icon-host > .sms-banner-icon { display: inline-flex; }
+.sms-profile-shell .dashboard-main .sms-banner-icon-host > .sms-banner-icon-legacy { display: none; }
+.sms-profile-shell .dashboard-main :is(.sms-personal-banner-icon, .sms-banner-icon) svg {
+  width: 60%;
+  height: auto;
+  min-width: 18px;
+  color: #fff;
+}
+.sms-profile-shell .dashboard-main .sms-banner-icon-host > .sms-banner-icon svg { width: 20px; }
+.sms-profile-shell .dashboard-main .perfil-hero { position: relative; }
+.sms-profile-shell .dashboard-main .perfil-hero > .sms-banner-icon--added {
+  position: absolute;
+  inset: 12px auto auto 12px;
+  z-index: 2;
+}
+
+.sms-profile-shell .dashboard-main :is(
+  .page-header:has(h1), .actividades-header, .aula-virtual-header, .msg-hero,
+  .psi-doc-hero, .cneb-hero, .sgoi-hero, .hex-exam-hero, .hex-exam-realizar-hero
+) p {
+  margin-block: 6px 0;
+  color: rgb(255 255 255 / 94%) !important;
+  font-size: clamp(.82rem, 1.3vw, .96rem);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+  .sms-profile-shell .dashboard-main {
+    --personal-banner-icon-size: 33px;
+    --personal-banner-title-size: clamp(1.15rem, 4.6vw, 1.4rem);
+  }
+
+  .sms-profile-shell .dashboard-main :is(.page-header:has(h1), .actividades-header) .header-content {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sms-profile-shell .dashboard-main .perfil-hero-body {
+    gap: 10px;
+    padding: 14px 12px;
+  }
+
+  .sms-profile-shell .dashboard-main .perfil-hero-avatar-col { gap: 6px; }
+  .sms-profile-shell .dashboard-main .perfil-hero-avatar.foto-preview-wrapper,
+  .sms-profile-shell .dashboard-main .perfil-hero-avatar .foto-preview {
+    width: 76px;
+    height: 76px;
+  }
+
+  .sms-profile-shell .dashboard-main .perfil-hero-sub {
+    margin-block: 6px;
+    font-size: .86rem;
+    line-height: 1.4;
+  }
+}
+
+/* Los módulos compartidos conservan su icono de banner también al abrirse desde Personal. */
+.sms-profile-shell .dashboard-main :has(> .sms-banner-icon-host):has(h1, h2) {
+  background: var(--personal-menu);
+  border-color: var(--personal-line);
+  color: #fff;
+}
+
+.sms-profile-shell .dashboard-main :has(> .sms-banner-icon-host) :is(h1, h2) {
+  font-size: var(--personal-banner-title-size) !important;
+  line-height: 1.16;
+  color: #fff !important;
+  overflow-wrap: anywhere;
+}
+
+.sms-profile-metricas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.sms-profile-metrica {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  min-height: 110px;
+  min-width: 0;
+  padding: 14px 10px;
+  border: 1px solid var(--personal-card-line, #d7e5fa);
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fff 30%, color-mix(in srgb, var(--sms-tint) 45%, #fff));
+  color: var(--personal-text, #0b1e4d);
+  box-shadow: 0 5px 16px rgb(16 47 86 / 8%);
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+
+.sms-profile-metrica::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(50% - 21px);
+  width: 42px;
+  height: 4px;
+  border-radius: 0 0 5px 5px;
+  background: var(--sms-tone);
+}
+
+:is(a, button).sms-profile-metrica {
+  cursor: pointer;
+}
+
+.sms-profile-metrica:hover {
+  box-shadow: inset 0 0 0 1px var(--sms-tone), 0 5px 16px rgb(16 47 86 / 8%);
+}
+
+.sms-profile-metrica-label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: .84rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.sms-profile-metrica-label > span {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--sms-tint);
+  color: var(--sms-tone);
+}
+
+.sms-profile-metrica-label svg { font-size: 19px; }
+.sms-profile-metrica strong {
+  font-size: clamp(1.2rem, 2vw, 1.85rem);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+  .sms-profile-metricas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .sms-profile-metrica { min-height: 94px; gap: 7px; }
+  .sms-profile-metrica-label { font-size: .75rem; text-align: left; }
+  .sms-profile-metrica-label > span { width: 27px; height: 27px; flex-basis: 27px; }
+}
+
+:is(.sms-alumno-shell[data-sms-theme='day'], body:has(.sms-alumno-shell[data-sms-theme='day'])) {
+  --personal-ink: #641e3d;
+  --personal-menu: linear-gradient(155deg, #913454, #682440);
+  --personal-menu-active: #501930;
+  --personal-navbar: #fbeaf0;
+  --personal-line: #eac5d3;
+  --personal-action: #86304e;
+  --personal-hover: #682440;
+}
+
+.sms-alumno-shell .dashboard-main :is(.alumno-qr-header, .elcc-alum-hero, .avatar-hero) {
+  min-width: 0;
+  padding: clamp(12px, 2vw, 24px);
+  background: var(--personal-menu);
+  border: 1px solid var(--personal-line);
+  border-radius: 14px;
+  color: #fff;
+}
+
+.sms-alumno-shell .dashboard-main :is(.alumno-qr-header, .elcc-alum-hero, .avatar-hero) p {
+  color: #fff;
+}
+
+.sms-alumno-shell .dashboard-main .avatar-hero-bg {
+  background: radial-gradient(ellipse at 80% 0%, rgb(255 255 255 / 16%), transparent 65%);
+}
+
+.sms-alumno-shell .dashboard-main .avatar-hero-nombre { justify-content: center; }
+
+.sms-alumno-shell .dashboard-main :is(.avatar-titulo-principal, .elcc-alum-landing-nombre) {
+  color: var(--personal-ink) !important;
+}
+
+.sms-alumno-shell .dashboard-main :is(.avatar-titulo-principal, .elcc-alum-landing-nombre) .sms-personal-banner-icon {
+  background: var(--personal-action);
+}
+
+.sms-alumno-shell .dashboard-main .msg-hero-icon svg { width: 20px; height: 20px; }
+
+:is(.sms-alumno-shell, .sms-apoderado-shell) .alumno-dashboard {
+  max-width: 1680px;
+  padding: clamp(12px, 2vw, 28px);
+  color: var(--personal-text);
+}
+
+:is(.sms-alumno-shell, .sms-apoderado-shell) .alumno-dashboard-top-row { gap: 14px; margin-bottom: 16px; }
+
+:is(.sms-alumno-shell, .sms-apoderado-shell) .alumno-dashboard-pastel-card {
+  border-color: var(--personal-card-line);
+  background: var(--personal-surface);
+  color: var(--personal-text);
+  box-shadow: 0 5px 16px rgb(16 47 86 / 8%);
+}
+
+:is(.sms-alumno-shell, .sms-apoderado-shell) .alumno-dashboard .dashboard-section {
+  padding: clamp(12px, 2vw, 16px);
+  border: 1px solid var(--personal-card-line);
+  border-radius: 16px;
+  background: var(--personal-surface);
+  box-shadow: 0 5px 16px rgb(16 47 86 / 8%);
+}
+
+:is(.sms-alumno-shell, .sms-apoderado-shell) .alumno-dashboard .section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--personal-ink);
+  font-size: 1.05rem;
+}
+
+:is(.sms-alumno-shell, .sms-apoderado-shell) .sms-profile-metricas--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+@media (min-width: 1200px) {
+  :is(.sms-alumno-shell, .sms-apoderado-shell) .sms-profile-metricas--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+  :is(.sms-alumno-shell, .sms-apoderado-shell) .alumno-dashboard-top-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .sms-alumno-shell .alumno-qr-header { gap: 8px; }
+}
+
+:is(.sms-apoderado-shell[data-sms-theme='day'], body:has(.sms-apoderado-shell[data-sms-theme='day'])) {
+  --personal-ink: #482968;
+  --personal-menu: linear-gradient(155deg, #66458a, #463066);
+  --personal-menu-active: #38254f;
+  --personal-navbar: #f2eafa;
+  --personal-line: #d9c8e9;
+  --personal-action: #604082;
+  --personal-hover: #463066;
+}
+
+.sms-apoderado-shell .dashboard-main :is(.alumno-qr-header, .psi-hero, .psi-apod-hero-card, .re-hero, .th-hero, .docs-gestion-hero) {
+  min-width: 0;
+  padding: clamp(12px, 2vw, 24px);
+  background: var(--personal-menu);
+  border: 1px solid var(--personal-line);
+  border-radius: 14px;
+  color: #fff;
+}
+
+.sms-apoderado-shell .dashboard-main :is(.psi-hero, .psi-apod-hero-card, .re-hero, .th-hero, .docs-gestion-hero) :is(h1, h2, p) {
+  margin-block: 0;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+.sms-apoderado-shell .dashboard-main :is(.psi-hero, .psi-apod-hero-card, .re-hero, .th-hero, .docs-gestion-hero) :is(h1, h2) {
+  font-size: var(--personal-banner-title-size);
+  line-height: 1.16;
+}
+
+.sms-apoderado-shell .dashboard-main :is(.psi-hero, .psi-apod-hero-card, .re-hero, .th-hero, .docs-gestion-hero) p {
+  margin-top: 6px;
+  font-size: clamp(.82rem, 1.3vw, .96rem);
+  line-height: 1.4;
+}
+
+.sms-apoderado-shell .dashboard-main .psi-apod-hero-card__icon { display: none; }
+.sms-apoderado-shell .dashboard-main :is(.th-hero-icon, .docs-gestion-hero-icon) {
+  display: grid;
+  place-items: center;
+  width: var(--personal-banner-icon-size);
+  height: var(--personal-banner-icon-size);
+  flex: 0 0 var(--personal-banner-icon-size);
+  color: #fff;
+  background: rgb(255 255 255 / 18%);
+}
+
+.sms-apoderado-shell .cvf-fab {
+  color: #fff;
+  background: var(--personal-menu);
+  box-shadow: 0 6px 20px rgb(38 24 65 / 24%);
+}
+
+@media (max-width: 767px) {
+  .sms-apoderado-shell .cvf { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  .sms-apoderado-shell .alumno-qr-header { gap: 8px; }
+}

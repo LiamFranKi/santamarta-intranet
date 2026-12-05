@@ -1,3 +1,4 @@
+import { generarCarnetApoderado } from '../../utils/carnetQrApoderado';
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { fotoUsuarioAdmin } from '../../utils/adminUsuariosFoto';
@@ -42,35 +43,6 @@ async function cargarDatosCarnetAlumno(id) {
   };
 }
 
-async function cargarCarnetApoderado(id, sigueAbierto) {
-  const { data } = await api.get('/admin/usuarios/apoderados/' + id + '/detalle');
-  const hijos = (data.hijos || []).map((hijo) => ({
-    nombre: [hijo.nombres, hijo.apellido_paterno, hijo.apellido_materno].filter(Boolean).join(' '),
-    grupo: [hijo.nivel_nombre, hijo.grado && (hijo.grado + '°'), hijo.seccion].filter(Boolean).join(' '),
-  }));
-  const datos = {
-    perfil: 'apoderado',
-    qr: 'APODERADO-' + id,
-    nombres: data.nombres,
-    apellidos: [data.apellido_paterno, data.apellido_materno].filter(Boolean).join(' '),
-    dni: data.nro_documento,
-    telefono: data.telefono_celular || data.telefono_fijo,
-    foto_url: fotoUsuarioAdmin(data.foto),
-  };
-  const paginas = [];
-  const porPagina = 3;
-  const total = Math.max(1, Math.ceil(hijos.length / porPagina));
-  for (let pagina = 0; pagina < total && sigueAbierto(); pagina++) {
-    const inicio = pagina * porPagina;
-    paginas.push(await generarImagenCarnetPersonal({
-      ...datos,
-      hijos: hijos.slice(inicio, inicio + porPagina),
-      continuacion: pagina > 0,
-    }));
-  }
-  return paginas;
-}
-
 export default function CarnetQrPersonalModal({ persona, qr, perfil = 'personal', onClose }) {
   const { titulo, recurso, etiqueta } = perfiles[perfil];
   const [imagenes, setImagenes] = useState([]);
@@ -84,7 +56,10 @@ export default function CarnetQrPersonalModal({ persona, qr, perfil = 'personal'
         const datos = await cargarDatosCarnetAlumno(persona.id);
         return activa ? generarImagenCarnetPersonal(datos) : '';
       }
-      if (perfil === 'apoderado') return cargarCarnetApoderado(persona.id, () => activa);
+      if (perfil === 'apoderado') {
+        const { data } = await api.get('/admin/usuarios/apoderados/' + persona.id + '/detalle');
+        return generarCarnetApoderado(data, () => activa);
+      }
       const email = String(persona.email || '').trim();
       const celular = String(persona.telefono_celular || '').trim();
       const necesitaDetalle = esPersonal && (!email || !celular);

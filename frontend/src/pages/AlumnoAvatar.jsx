@@ -1,3 +1,5 @@
+import AlumnoBannerPersonOutline from '@mui/icons-material/PersonOutline';
+import AlumnoBannerAutoAwesomeOutlined from '@mui/icons-material/AutoAwesomeOutlined';
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import DashboardLayout from '../components/DashboardLayout';
@@ -215,7 +217,7 @@ function AlumnoAvatar() {
                     <div className="avatar-hero-placeholder">🎭</div>
                   )}
                 </div>
-                <h1 className="avatar-hero-nombre">{nombreMostrar}</h1>
+                <h1 className="avatar-hero-nombre sms-personal-banner-title"><span className="sms-personal-banner-icon" aria-hidden="true"><AlumnoBannerPersonOutline /></span><span>{nombreMostrar}</span></h1>
                 {descripcionBase && <p className="avatar-hero-descripcion">{descripcionBase}</p>}
                 {historiaBase && (
                   <blockquote className="avatar-hero-historia">{historiaBase}</blockquote>
@@ -307,7 +309,7 @@ function AlumnoAvatar() {
           </>
         ) : (
           <>
-            <h1 className="avatar-titulo-principal">Tu Avatar</h1>
+            <h1 className="avatar-titulo-principal sms-personal-banner-title"><span className="sms-personal-banner-icon" aria-hidden="true"><AlumnoBannerAutoAwesomeOutlined /></span><span>Tu Avatar</span></h1>
             <div className="avatar-tarjeta-centro">
               <div className="avatar-tarjeta-contenido">
                 <div

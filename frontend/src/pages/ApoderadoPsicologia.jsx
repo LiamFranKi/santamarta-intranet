@@ -1,3 +1,5 @@
+import ApodBannerPersonOutline from '@mui/icons-material/PersonOutline';
+import ApodBannerPsychologyOutlined from '@mui/icons-material/PsychologyOutlined';
 import React, { useEffect, useState, useCallback } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Alert, Box, CircularProgress, Typography } from '@mui/material';
@@ -101,7 +103,7 @@ export default function ApoderadoPsicologia() {
               👤
             </div>
             <div>
-              <h1 className="psi-apod-hero-card__name">{vista.alumno?.nombre || 'Estudiante'}</h1>
+              <h1 className="psi-apod-hero-card__name sms-personal-banner-title"><span className="sms-personal-banner-icon" aria-hidden="true"><ApodBannerPersonOutline /></span><span>{vista.alumno?.nombre || 'Estudiante'}</span></h1>
               <p className="psi-apod-hero-card__hint">
                 Documentación compartida con la familia (actas cerradas y plan PIAR activo). No incluye notas clínicas
                 de sesiones internas.
@@ -223,7 +225,7 @@ export default function ApoderadoPsicologia() {
     return (
       <div className="psi-page">
         <div className="psi-hero" style={{ marginBottom: '1.25rem' }}>
-          <h1>Psicología</h1>
+          <h1 className="sms-personal-banner-title"><span className="sms-personal-banner-icon" aria-hidden="true"><ApodBannerPsychologyOutlined /></span><span>Psicología</span></h1>
           <p>
             Consulte actas de reuniones ya cerradas y el PIAR activo de cada hijo. Puede escribir a la psicóloga del
             colegio desde aquí; para otros temas use también <strong>Mensajes</strong>.

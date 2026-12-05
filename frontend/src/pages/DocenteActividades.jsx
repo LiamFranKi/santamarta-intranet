@@ -1,3 +1,4 @@
+import PersonalBannerEventNoteOutlined from '@mui/icons-material/EventNoteOutlined';
 import React, { useState, useEffect, useCallback } from 'react';
 import DashboardLayout from '../components/DashboardLayout';
 import api from '../services/api';
@@ -190,10 +191,9 @@ function DocenteActividades() {
       <div className="docente-actividades">
         <div className="actividades-header">
           <div className="header-content">
-            <h1 className="actividades-title">
-              <span className="title-icon">📅</span>
+            <h1 className="actividades-title sms-personal-banner-title"><span className="sms-personal-banner-icon" aria-hidden="true"><PersonalBannerEventNoteOutlined /></span><span>
               Calendario de Actividades
-            </h1>
+            </span></h1>
             <p className="actividades-subtitle">Año Académico {anio}</p>
           </div>
         </div>

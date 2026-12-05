@@ -1,5 +1,6 @@
+import { AccessTimeOutlined, AccountBalanceWalletOutlined, CalendarMonthOutlined, GroupsOutlined, MailOutline, MenuBookOutlined, SchoolOutlined } from '@mui/icons-material';
 import React, { useState, useEffect, useMemo } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import DashboardLayout from '../components/DashboardLayout';
 import useIsMobileViewport from '../hooks/useIsMobileViewport';
 import api from '../services/api';
@@ -364,152 +365,41 @@ function DocenteDashboard() {
     }
   };
 
-  // Colores pasteles distintos para cada card del dashboard
-  const coloresPastelesDashboard = [
-    'linear-gradient(135deg, #ffe0f0 0%, #ffcce5 100%)', // Rosa pastel
-    'linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%)', // Cyan pastel
-    'linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%)', // Verde pastel
-    'linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%)', // Naranja pastel
-    'linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%)', // Púrpura pastel
-    'linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%)', // Azul pastel
-    'linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%)', // Rosa claro pastel
-  ];
+  const abrirAsistencias = () => window.dispatchEvent(new CustomEvent('vanguard:abrir-asistencias'));
+  const descuento = new Intl.NumberFormat('es-PE', {
+    style: 'currency', currency: 'PEN', minimumFractionDigits: 2,
+  }).format(estadisticas?.descuentoMesActual || 0);
+  const metricas = [
+    tieneAsignaciones.tiene_grupos && { label: 'Grupos asignados', value: estadisticas?.gruposAsignados, icon: GroupsOutlined, tone: 'violet', to: '/docente/grupos' },
+    tieneAsignaciones.tiene_cursos && { label: 'Cursos asignados', value: estadisticas?.cursosAsignados, icon: MenuBookOutlined, tone: 'blue', to: '/docente/cursos' },
+    (tieneAsignaciones.tiene_grupos || tieneAsignaciones.tiene_cursos) && { label: 'Estudiantes', value: estadisticas?.estudiantes, icon: SchoolOutlined, tone: 'green' },
+    { label: 'Tardanzas de ' + mesActual + ' (min)', value: estadisticas?.tardanzasMesActual, icon: AccessTimeOutlined, tone: 'yellow', action: abrirAsistencias },
+    { label: 'Descuento de ' + mesActual, value: descuento, icon: AccountBalanceWalletOutlined, tone: 'red', action: abrirAsistencias },
+    { label: 'Mensajes no leídos', value: estadisticas?.mensajesNoLeidos, icon: MailOutline, tone: 'blue', to: '/docente/mensajes' },
+  ].filter(Boolean);
 
   return (
     <DashboardLayout>
-      <div className="docente-dashboard">
+      <div className="docente-dashboard docente-dashboard-premium">
         <EleccionesCampanaBanner />
-
-        {/* Tarjetas de estadísticas */}
-        <div className="stats-grid">
-          {/* Card Grupos Asignados - Solo mostrar si tiene grupos */}
-          {tieneAsignaciones.tiene_grupos && (
-            <div 
-              className="stat-card mundo-card stat-card-clickable" 
-              onClick={() => navigate('/docente/grupos')}
-              style={{ cursor: 'pointer', background: coloresPastelesDashboard[0] }}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  navigate('/docente/grupos');
-                }
-              }}
-            >
-              <div className="stat-icon">🎓</div>
-              <div className="stat-content">
-                <div className="stat-number">{estadisticas?.gruposAsignados || 0}</div>
-                <div className="stat-label">Grupos Asignados</div>
-              </div>
-            </div>
-          )}
-
-          {/* Card Cursos Asignados - Solo mostrar si tiene cursos */}
-          {tieneAsignaciones.tiene_cursos && (
-            <div 
-              className="stat-card mundo-card stat-card-clickable" 
-              onClick={() => navigate('/docente/cursos')}
-              style={{ cursor: 'pointer', background: coloresPastelesDashboard[1] }}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  navigate('/docente/cursos');
-                }
-              }}
-            >
-              <div className="stat-icon">📚</div>
-              <div className="stat-content">
-                <div className="stat-number">{estadisticas?.cursosAsignados || 0}</div>
-                <div className="stat-label">Cursos Asignados</div>
-              </div>
-            </div>
-          )}
-
-          {/* Card Estudiantes - Solo mostrar si tiene grupos o cursos */}
-          {(tieneAsignaciones.tiene_grupos || tieneAsignaciones.tiene_cursos) && (
-            <div className="stat-card mundo-card" style={{ background: coloresPastelesDashboard[2] }}>
-              <div className="stat-icon">👥</div>
-              <div className="stat-content">
-                <div className="stat-number">{estadisticas?.estudiantes || 0}</div>
-                <div className="stat-label">Estudiantes</div>
-              </div>
-            </div>
-          )}
-
-          <div
-            className="stat-card mundo-card stat-card-clickable"
-            style={{ background: coloresPastelesDashboard[3], cursor: 'pointer' }}
-            role="button"
-            tabIndex={0}
-            title="Ver detalle de tardanzas del mes"
-            onClick={() => window.dispatchEvent(new CustomEvent('vanguard:abrir-asistencias'))}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                window.dispatchEvent(new CustomEvent('vanguard:abrir-asistencias'));
-              }
-            }}
-          >
-            <div className="stat-icon">⏰</div>
-            <div className="stat-content">
-              <div className="stat-number">{estadisticas?.tardanzasMesActual || 0}</div>
-              <div className="stat-label">Tardanzas de {mesActual} (min)</div>
-            </div>
-          </div>
-
-          <div
-            className="stat-card mundo-card stat-card-clickable"
-            style={{ background: coloresPastelesDashboard[4], cursor: 'pointer' }}
-            role="button"
-            tabIndex={0}
-            title="Ver detalle de tardanzas del mes"
-            onClick={() => window.dispatchEvent(new CustomEvent('vanguard:abrir-asistencias'))}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                window.dispatchEvent(new CustomEvent('vanguard:abrir-asistencias'));
-              }
-            }}
-          >
-            <div className="stat-icon">💰</div>
-            <div className="stat-content">
-              <div className="stat-number">
-                {estadisticas?.descuentoMesActual
-                  ? new Intl.NumberFormat('es-PE', {
-                      style: 'currency',
-                      currency: 'PEN',
-                      minimumFractionDigits: 2
-                    }).format(estadisticas.descuentoMesActual)
-                  : 'S/. 0.00'}
-              </div>
-              <div className="stat-label">Descuento de {mesActual}</div>
-            </div>
-          </div>
-
-          <div 
-            className="stat-card mundo-card stat-card-clickable" 
-            onClick={() => navigate('/docente/mensajes')}
-            style={{ cursor: 'pointer', background: coloresPastelesDashboard[5] }}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                navigate('/docente/mensajes');
-              }
-            }}
-          >
-            <div className="stat-icon">✉️</div>
-            <div className="stat-content">
-              <div className="stat-number">{estadisticas?.mensajesNoLeidos || 0}</div>
-              <div className="stat-label">Mensajes No Leídos</div>
-            </div>
-          </div>
-        </div>
+        <section className="sms-profile-metricas" aria-label="Resumen del docente">
+          {metricas.map(({ label, value, icon: Icon, tone, to, action }) => {
+            const clase = 'sms-profile-metrica sms-tone-' + tone;
+            const contenido = (
+              <>
+                <span className="sms-profile-metrica-label"><span aria-hidden="true"><Icon /></span>{label}</span>
+                <strong>{value ?? 0}</strong>
+              </>
+            );
+            if (to) return <Link key={label} className={clase} to={to}>{contenido}</Link>;
+            if (action) return <button key={label} type="button" className={clase} onClick={action}>{contenido}</button>;
+            return <article key={label} className={clase}>{contenido}</article>;
+          })}
+        </section>
 
         {/* Próximos Eventos */}
         <div className="dashboard-section">
-          <h2 className="section-title">📅 Próximos Eventos</h2>
+          <h2 className="section-title"><CalendarMonthOutlined aria-hidden="true" /> Próximos eventos</h2>
           {todosEventos.length > 0 ? (
             <>
               <div className="eventos-grid">

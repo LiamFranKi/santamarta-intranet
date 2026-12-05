@@ -1,3 +1,4 @@
+import AlumnoBannerPersonOutline from '@mui/icons-material/PersonOutline';
 import React, { useState, useEffect } from 'react';
 import { getPublicStaticBaseUrl, urlDeEsteColegio } from '../utils/staticUrl';
 import { useNavigate } from 'react-router-dom';
@@ -511,7 +512,7 @@ function AlumnoPerfil() {
     <DashboardLayout>
       <div className="alumno-perfil">
         <div className="page-header">
-          <h1>Mi Perfil</h1>
+          <h1 className="sms-personal-banner-title"><span className="sms-personal-banner-icon" aria-hidden="true"><AlumnoBannerPersonOutline /></span><span>Mi Perfil</span></h1>
           <p>Gestiona tu información personal y foto de perfil</p>
         </div>
 

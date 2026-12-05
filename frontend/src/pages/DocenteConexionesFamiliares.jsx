@@ -1,3 +1,4 @@
+import PersonalBannerFamilyRestroomOutlined from '@mui/icons-material/FamilyRestroomOutlined';
 import React, { useState, useEffect, useRef } from 'react';
 import { getPublicStaticBaseUrl, urlDeEsteColegio } from '../utils/staticUrl';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
@@ -286,7 +287,7 @@ function DocenteConexionesFamiliares() {
             <span className="btn-icon">←</span>
             Volver
           </button>
-          <h1>Conexiones Familiares</h1>
+          <h1 className="sms-personal-banner-title"><span className="sms-personal-banner-icon" aria-hidden="true"><PersonalBannerFamilyRestroomOutlined /></span><span>Conexiones Familiares</span></h1>
           <p className="grupo-subtitle">
             {grupo.grado}° {grupo.seccion} — {grupo.nivel_nombre} — {grupo.turno_nombre}
           </p>

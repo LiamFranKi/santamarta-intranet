@@ -1,3 +1,6 @@
+import PersonalBannerMenuBookOutlined from '@mui/icons-material/MenuBookOutlined';
+import PersonalBannerCalendarMonthOutlined from '@mui/icons-material/CalendarMonthOutlined';
+import PersonalBannerSchoolOutlined from '@mui/icons-material/SchoolOutlined';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate, useLocation } from 'react-router-dom';
@@ -3132,7 +3135,7 @@ function DocenteTutoria({
           <div className="page-header">
             <div className="header-content">
               <div>
-                <h1>📚 Cursos Asignados</h1>
+                <h1 className="sms-personal-banner-title"><span className="sms-personal-banner-icon" aria-hidden="true"><PersonalBannerMenuBookOutlined /></span><span>Cursos Asignados</span></h1>
                 <p>Cursos del grupo {grupoSeleccionadoCursos?.nombre}</p>
               </div>
               <button 
@@ -3901,7 +3904,7 @@ function DocenteTutoria({
             <div className="page-header">
               <div className="header-content">
                 <div>
-                  <h1>📅 Mi Horario</h1>
+                  <h1 className="sms-personal-banner-title"><span className="sms-personal-banner-icon" aria-hidden="true"><PersonalBannerCalendarMonthOutlined /></span><span>Mi Horario</span></h1>
                   <p>Horario de {grupoParaHorario.grado}° {grupoParaHorario.seccion} - {grupoParaHorario.nivel_nombre} - Año académico actual</p>
                 </div>
                 <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
@@ -3996,7 +3999,7 @@ function DocenteTutoria({
         {!selectedGrupo ? (
           <>
             <div className="page-header">
-              <h1>🎓 {titulo}</h1>
+              <h1 className="sms-personal-banner-title"><span className="sms-personal-banner-icon" aria-hidden="true"><PersonalBannerSchoolOutlined /></span><span>{titulo}</span></h1>
               <p>{subtitulo}</p>
               {soloLectura && (
                 <p className="tutoria-solo-lectura-aviso" style={{ marginTop: '0.5rem', color: '#6b7280', fontSize: '0.9rem' }}>

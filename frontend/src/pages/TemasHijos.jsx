@@ -1,3 +1,4 @@
+import TopicOutlined from '@mui/icons-material/TopicOutlined';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import Swal from 'sweetalert2';
@@ -266,7 +267,7 @@ function TemasHijosPage() {
     <DashboardLayout>
       <div className="th-root">
         <div className="th-hero">
-          <div className="th-hero-icon">📚</div>
+          <div className="th-hero-icon" aria-hidden="true"><TopicOutlined /></div>
           <div className="th-hero-text">
             <h1>Temas & Fichas</h1>
             <p>

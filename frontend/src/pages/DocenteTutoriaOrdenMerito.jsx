@@ -1,3 +1,4 @@
+import PersonalBannerAssessmentOutlined from '@mui/icons-material/AssessmentOutlined';
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import DashboardLayout from '../components/DashboardLayout';
@@ -42,12 +43,17 @@ function DocenteTutoriaOrdenMerito() {
             <span className="btn-icon">←</span>
             Volver a Tutoría
           </button>
-          <h1 className="section-title-blue">Reporte de Orden de Mérito</h1>
-          {grupo && (
-            <p className="grupo-subtitle">
-              {grupo.grado}° {grupo.seccion} — {grupo.nivel_nombre} — Año {grupo.anio}
-            </p>
-          )}
+          <header className="page-header">
+            <h1 className="sms-personal-banner-title">
+              <span className="sms-personal-banner-icon" aria-hidden="true"><PersonalBannerAssessmentOutlined /></span>
+              <span>Reporte de Orden de Mérito</span>
+            </h1>
+            {grupo && (
+              <p className="grupo-subtitle">
+                {grupo.grado}° {grupo.seccion} - {grupo.nivel_nombre} - Año {grupo.anio}
+              </p>
+            )}
+          </header>
 
           {loading && <div className="docente-tutoria-loading">Cargando...</div>}
           {error && (
