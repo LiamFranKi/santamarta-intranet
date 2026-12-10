@@ -381,3 +381,55 @@
   font-weight: 450;
   letter-spacing: .23em;
 }
+
+/* Tablet táctil: el fondo cubre toda la pantalla y el formulario crece con su contenido. */
+@media (min-width: 761px) and (max-width: 1366px) and (hover: none) and (pointer: coarse) {
+  .santa-login {
+    min-height: 100dvh;
+    padding: max(20px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right))
+      max(32px, calc(env(safe-area-inset-bottom) + 24px)) max(24px, env(safe-area-inset-left));
+  }
+
+  .santa-login::before {
+    inset: 0;
+    background-image: linear-gradient(145deg, #052958a8, #06255052 55%, #061e45bf), var(--santa-campus);
+    background-position: center, center;
+    background-size: cover;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .santa-login__layout {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+    grid-template-rows: auto auto;
+    grid-template-areas: 'intro theme' 'intro card';
+    gap: 12px clamp(24px, 5vw, 64px);
+  }
+
+  .santa-login__intro {
+    grid-area: intro;
+    align-self: center;
+    padding-top: 0;
+  }
+
+  .santa-login__theme { grid-area: theme; }
+  .santa-login__card { grid-area: card; min-width: 0; }
+}
+
+@media (min-width: 761px) and (max-width: 1366px) and (hover: none) and (pointer: coarse) and (orientation: portrait) {
+  .santa-login__layout {
+    max-width: 540px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    grid-template-areas: 'theme' 'intro' 'card';
+    gap: 16px;
+  }
+
+  .santa-login__intro { text-align: center; }
+  .santa-login__eyebrow { justify-content: center; }
+  .santa-login__card {
+    width: min(100%, 420px);
+    justify-self: center;
+  }
+}
